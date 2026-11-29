@@ -214,17 +214,11 @@ struct WeeklyStatsView: View {
                 .minimumScaleFactor(0.7)
 
             VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text("\(stats.days)일")
-                        .font(.title2)
-                        .fontWeight(.bold)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
-                    Text("기록")
-                        .foregroundColor(.secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                }
+                Text("\(stats.days)일")
+                    .font(.title2)
+                    .fontWeight(.bold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
 
                 GeometryReader { geometry in
                     ZStack(alignment: .leading) {
@@ -294,17 +288,11 @@ struct MonthlyStatsView: View {
                 .minimumScaleFactor(0.7)
 
             VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text("\(stats.days)일")
-                        .font(.title2)
-                        .fontWeight(.bold)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
-                    Text("기록")
-                        .foregroundColor(.secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                }
+                Text("\(stats.days)일")
+                    .font(.title2)
+                    .fontWeight(.bold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
 
                 GeometryReader { geometry in
                     ZStack(alignment: .leading) {
@@ -423,7 +411,8 @@ struct StreakAndGoalView: View {
     private var totalDays: Int { mealStore.getTotalRecordedDays() }
 
     // 회복 프레임: 끊김을 실패로 두지 않고 '다시 시작'을 격려하는 한 줄
-    private var encouragement: String {
+    // 3일 넘게 이어지는 중이면 위 숫자가 이미 말하므로 한 줄을 더 얹지 않는다
+    private var encouragement: String? {
         if totalDays == 0 {
             return String(localized: "오늘 한 끼만 남겨도 시작이에요 🌱", comment: "Stats encouragement: no records yet")
         } else if currentStreak == 0 {
@@ -431,7 +420,7 @@ struct StreakAndGoalView: View {
         } else if currentStreak < 3 {
             return String(localized: "좋아요, 다시 이어가는 중이에요", comment: "Stats encouragement: short streak")
         } else {
-            return String(localized: "\(currentStreak)일째 이어가는 중이에요 🔥", comment: "Stats encouragement: streak of N days")
+            return nil
         }
     }
 
@@ -481,12 +470,13 @@ struct StreakAndGoalView: View {
             }
 
             // 회복 프레임: 끊겨도 자책 없이 다시 시작하도록 격려
-            Text(encouragement)
-                .font(.footnote)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
-                .accessibilityLabel(encouragement)
+            if let encouragement {
+                Text(encouragement)
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+            }
         }
         .padding(16)
         .background(Color(.systemBackground))

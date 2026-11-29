@@ -56,16 +56,10 @@ struct CaredMealsPromptView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                VStack(spacing: 8) {
-                    Text("어떤 식사를 챙기고 싶어요?")
-                        .font(.title3.weight(.bold))
-                        .multilineTextAlignment(.center)
-                    Text("고른 식사만 살짝 알려드릴게요.\n나머지는 부담 없이, 기록하고 싶을 때만.")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
-                }
-                .padding(.top, 8)
+                Text("어떤 식사를 챙기고 싶어요?")
+                    .font(.title3.weight(.bold))
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 8)
 
                 MealCareSelector()
 

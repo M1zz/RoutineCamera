@@ -415,16 +415,6 @@ struct PhotoDetailView: View {
 
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu {
-                        // 식단 분석 버튼 (식단 모드 + 식전 사진만)
-                        if SettingsManager.shared.albumType == .diet && currentPage == 0 {
-                            Button(action: {
-                                analyzeFoodWithVision()
-                            }) {
-                                Label(analyzingFood ? "분석 중..." : "식단 분석", systemImage: "sparkles")
-                            }
-                            .disabled(analyzingFood)
-                        }
-
                         Button(action: {
                             saveCurrentPhotoToAlbum()
                         }) {
@@ -460,7 +450,6 @@ struct PhotoDetailView: View {
                             .scaledFont(size: 20)
                     }
                     .accessibilityLabel("더 보기")
-                    .accessibilityHint("분석, 저장, 사진 추가, 메모, 날짜 변경, 삭제 메뉴를 엽니다")
                 }
             }
     }

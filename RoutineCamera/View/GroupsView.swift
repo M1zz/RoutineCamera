@@ -377,20 +377,11 @@ struct CreateGroupSheet: View {
 
     private var inputContent: some View {
         VStack(spacing: 24) {
-            VStack(spacing: 12) {
-                Image(systemName: "person.3.sequence")
-                    .font(.system(size: 56))
-                    .foregroundColor(.purple)
-
-                Text("그룹 만들기")
-                    .scaledFont(size: 24, weight: .bold)
-
-                Text("그룹을 만들면 6자리 초대 코드가 생겨요.\n코드를 받은 사람은 누구나 참여할 수 있습니다.")
-                    .scaledFont(size: 14)
-                    .foregroundColor(.secondary)
-                    .multilineTextAlignment(.center)
-            }
-            .padding(.top, 40)
+            Text("그룹을 만들면 6자리 초대 코드가 생겨요.\n코드를 받은 사람은 누구나 참여할 수 있습니다.")
+                .scaledFont(size: 14)
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.top, 16)
 
             TextField("예: 우리 회사 점심팀", text: $name)
                 .scaledFont(size: 18)

@@ -866,20 +866,11 @@ struct AddFriendSheet: View {
     private var inputView: some View {
         ScrollView {
         VStack(spacing: 24) {
-            VStack(spacing: 12) {
-                Image(systemName: "person.badge.plus")
-                    .font(.system(size: 60))
-                    .foregroundColor(.blue)
-
-                Text("친구 요청 보내기")
-                    .scaledFont(size: 24, weight: .bold)
-
-                Text("친구가 공유한 6자리 코드를 입력하세요.\n상대가 수락해야 서로의 기록을 볼 수 있어요.\n여러 명은 쉼표나 줄바꿈으로 구분해 한 번에 보낼 수 있습니다.")
-                    .scaledFont(size: 14)
-                    .foregroundColor(.secondary)
-                    .multilineTextAlignment(.center)
-            }
-            .padding(.top, 40)
+            Text("친구가 공유한 6자리 코드를 입력하세요.\n상대가 수락해야 서로의 기록을 볼 수 있어요.\n여러 명은 쉼표나 줄바꿈으로 구분해 한 번에 보낼 수 있습니다.")
+                .scaledFont(size: 14)
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal)
 
             TextField("예: ABC123, DEF456", text: $friendCode, axis: .vertical)
                 // 고정폭에는 아랍 글자가 없어 안내 글이 깨진다
@@ -1733,7 +1724,6 @@ struct FriendMealCard: View {
 struct AccountSettingsSheet: View {
     let onDeleteAccount: () -> Void
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var friendManager = FriendManager.shared
     @ObservedObject var settingsManager = SettingsManager.shared
 
     // 타이핑하는 동안은 로컬 값만 바꾸고, 편집을 마칠 때 한 번 반영한다
@@ -1743,26 +1733,6 @@ struct AccountSettingsSheet: View {
     var body: some View {
         NavigationView {
             List {
-                // 계정 정보 섹션
-                Section {
-                    HStack {
-                        Image(systemName: "person.circle.fill")
-                            .font(.system(size: 40))
-                            .foregroundColor(.blue)
-
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("iCloud 계정")
-                                .scaledFont(size: 18, weight: .semibold)
-
-                            Text(friendManager.myUserId.isEmpty ? "" : "연결됨")
-                                .scaledFont(size: 14)
-                                .foregroundColor(.secondary)
-                        }
-                        .padding(.leading, 8)
-                    }
-                    .padding(.vertical, 8)
-                }
-
                 // 친구에게 보이는 이름
                 Section {
                     HStack {
@@ -1778,38 +1748,6 @@ struct AccountSettingsSheet: View {
                     Text("친구에게 보이는 이름")
                 } footer: {
                     Text("친구·그룹 화면에서 상대에게 이 이름으로 보입니다. 최대 20자.")
-                }
-
-                // 내 친구 코드
-                Section {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("내 친구 코드")
-                                .scaledFont(size: 14)
-                                .foregroundColor(.secondary)
-
-                            Text(friendManager.myUserCode)
-                                .scaledFont(size: 20, weight: .bold, design: .monospaced)
-                                .foregroundColor(.blue)
-                        }
-
-                        Spacer()
-
-                        Button(action: {
-                            UIPasteboard.general.string = friendManager.myUserCode
-                        }) {
-                            Image(systemName: "doc.on.doc")
-                                .foregroundColor(.blue)
-                        }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel("친구 코드 복사")
-                    }
-
-                    if !friendManager.myUserCode.isEmpty {
-                        ShareLink(item: FriendInvite.message(code: friendManager.myUserCode)) {
-                            Label("친구 초대하기", systemImage: "square.and.arrow.up")
-                        }
-                    }
                 }
 
                 // 회원 탈퇴

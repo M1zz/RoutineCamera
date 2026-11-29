@@ -3,7 +3,7 @@
 //  RoutineCamera
 //
 //  설정 화면 — 위계별로 정돈: 요금제와 응원(맨 위) → 화면/기록 → 챙길 식사/알림 → 목표/저장 →
-//  계정 → 음식 분석 → 정보/지원 → 개발용. 섹션마다 머리말을 단다.
+//  계정 → 음식 분석 → 지원 → 개발용. 섹션마다 머리말을 단다.
 //
 
 import SwiftUI
@@ -34,12 +34,6 @@ struct SettingsView: View {
     @State private var nicknameDraft = ""
     @FocusState private var isNicknameFocused: Bool
 
-    private var appVersion: String {
-        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
-        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
-        return "\(version) (\(build))"
-    }
-
     var body: some View {
         NavigationView {
             Form {
@@ -55,8 +49,6 @@ struct SettingsView: View {
                 ICloudBackupSection()
                 accountSection
                 advancedSection
-                infoSection
-                DeveloperContactSection()
                 supportSection
                 #if DEBUG
                 devSection
@@ -205,7 +197,7 @@ struct SettingsView: View {
                 mealTimeRow("🌅 \(MealType.breakfast.displayName)", $notificationManager.breakfastTime)
                 mealTimeRow("☀️ \(MealType.lunch.displayName)", $notificationManager.lunchTime)
                 mealTimeRow("🌙 \(MealType.dinner.displayName)", $notificationManager.dinnerTime)
-                caption("챙길 식사로 고른 끼니만, 먹기 전에 사진을 찍으라고 알려요. 이미 기록한 끼니는 알리지 않아요.")
+                caption("이미 기록한 끼니는 알리지 않아요.")
             } else if !notificationManager.notificationsEnabled {
                 caption("알림 권한이 꺼져 있어요. 설정 앱 → 세끼 → 알림에서 허용하면 켤 수 있어요.")
             }
@@ -434,8 +426,7 @@ struct SettingsView: View {
                                  ? String(localized: "모든 기능을 쓸 수 있어요.")
                                  : String(localized: "프로로 올리면 식사 지도, 주간 리포트, 내보내기까지 써요.")))
                 } else {
-                    Text("세끼 플러스 · 프로")
-                        .font(.headline)
+                    // 이름은 바로 아래 단추가 말한다 — 여기는 무엇을 얻는지만
                     caption("그룹 여러 개, 자세한 통계, Face ID 잠금, 식사 지도, 내보내기")
                 }
             }
@@ -501,17 +492,7 @@ struct SettingsView: View {
         }
     }
 
-    // MARK: - 정보 · 지원
-
-    @ViewBuilder private var infoSection: some View {
-        Section(header: Text("정보")) {
-            HStack {
-                Text("버전")
-                Spacer()
-                Text(appVersion).foregroundColor(.secondary)
-            }
-        }
-    }
+    // MARK: - 지원
 
     @ViewBuilder private var supportSection: some View {
         Section(header: Text("지원")) {
@@ -621,28 +602,6 @@ private struct SettingsGiftView: View {
         }
     }
 }
-
-// MARK: - AI 음식 분석 (설정 하위 페이지)
-
-struct DeveloperContactSection: View {
-    var body: some View {
-        Section {
-            Link(destination: URL(string: "mailto:leeo@kakao.com")!) {
-                Label("이메일로 문의하기", systemImage: "envelope")
-            }
-            Link(destination: URL(string: "https://instagram.com/lee25_ios")!) {
-                Label("인스타그램 DM (@lee25_ios)", systemImage: "paperplane")
-            }
-        } header: {
-            Text("개발자에게 문의")
-        } footer: {
-            Text("버그 제보와 기능 제안을 환영합니다.")
-        }
-    }
-}
-
-// PreferenceKey for tracking row positions
-// 스크롤 오프셋을 추적하기 위한 PreferenceKey
 
 // MARK: - iCloud 백업
 
