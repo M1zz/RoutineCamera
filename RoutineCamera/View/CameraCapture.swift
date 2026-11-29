@@ -99,8 +99,10 @@ nonisolated enum MealAlbumSaver {
     }
 
     /// 이미 JPEG 로 가진 사진은 풀지 않고 그대로 넣는다 (여러 장을 한꺼번에 저장할 때 — 메모리 · 화질)
-    static func save(_ data: Data, toAlbum albumName: String, location: CLLocation? = nil, completion: (@MainActor @Sendable (Bool) -> Void)? = nil) {
-        save(.data(data), toAlbum: albumName, location: location, completion: completion)
+    /// creationDate 를 주면 사진앱에서 그날 사진으로 놓인다 (지난 끼니를 여울로 넘길 때 — 여울이 그날 사진을 찾는다)
+    static func save(_ data: Data, toAlbum albumName: String, location: CLLocation? = nil, creationDate: Date? = nil,
+                     completion: (@MainActor @Sendable (Bool) -> Void)? = nil) {
+        save(.data(data), toAlbum: albumName, location: location, creationDate: creationDate, completion: completion)
     }
 
     /// 사진앱에 넣을 것: 화면에서 막 찍은 그림, 또는 저장해 둔 JPEG
@@ -109,7 +111,8 @@ nonisolated enum MealAlbumSaver {
         case data(Data)
     }
 
-    private static func save(_ image: Photo, toAlbum albumName: String, location: CLLocation?, completion: (@MainActor @Sendable (Bool) -> Void)?) {
+    private static func save(_ image: Photo, toAlbum albumName: String, location: CLLocation?, creationDate: Date? = nil,
+                             completion: (@MainActor @Sendable (Bool) -> Void)?) {
         let finish: @Sendable (Bool) -> Void = { success in
             DispatchQueue.main.async { completion?(success) }
         }
@@ -117,12 +120,12 @@ nonisolated enum MealAlbumSaver {
         // 권한 묻기부터 메인 밖에서 한다. requestAuthorization 은 콜백형이어도 부르는 스레드에서
         // 사진 서비스와 동기로 왕복해, "사용하기" 를 누른 순간 메인이 막혀 워치독에 죽었다(1.2.2).
         DispatchQueue.global(qos: .utility).async {
-            requestAuthorizationAndSave(image, toAlbum: albumName, location: location, finish: finish)
+            requestAuthorizationAndSave(image, toAlbum: albumName, location: location, creationDate: creationDate, finish: finish)
         }
     }
 
     private static func requestAuthorizationAndSave(_ image: Photo, toAlbum albumName: String, location: CLLocation?,
-                                                    finish: @escaping @Sendable (Bool) -> Void) {
+                                                    creationDate: Date?, finish: @escaping @Sendable (Bool) -> Void) {
         PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
             guard status == .authorized || status == .limited else {
                 Log.camera.info("사진 라이브러리 접근 권한이 없습니다.")
@@ -134,7 +137,7 @@ nonisolated enum MealAlbumSaver {
             let fetchOptions = PHFetchOptions()
             fetchOptions.predicate = NSPredicate(format: "title = %@", albumName)
             if let album = PHAssetCollection.fetchAssetCollections(with: .album, subtype: .any, options: fetchOptions).firstObject {
-                add(image, to: album, location: location, finish: finish)
+                add(image, to: album, location: location, creationDate: creationDate, finish: finish)
                 return
             }
 
@@ -151,12 +154,13 @@ nonisolated enum MealAlbumSaver {
                     finish(false)
                     return
                 }
-                add(image, to: album, location: location, finish: finish)
+                add(image, to: album, location: location, creationDate: creationDate, finish: finish)
             }
         }
     }
 
-    private static func add(_ image: Photo, to album: PHAssetCollection, location: CLLocation?, finish: @escaping @Sendable (Bool) -> Void) {
+    private static func add(_ image: Photo, to album: PHAssetCollection, location: CLLocation?, creationDate: Date?,
+                            finish: @escaping @Sendable (Bool) -> Void) {
         PHPhotoLibrary.shared().performChanges({
             let assetRequest: PHAssetChangeRequest
             switch image {
@@ -168,6 +172,7 @@ nonisolated enum MealAlbumSaver {
                 assetRequest = creation
             }
             assetRequest.location = location
+            if let creationDate { assetRequest.creationDate = creationDate }
             guard let placeholder = assetRequest.placeholderForCreatedAsset else { return }
             PHAssetCollectionChangeRequest(for: album)?.addAssets([placeholder] as NSArray)
         }) { success, error in

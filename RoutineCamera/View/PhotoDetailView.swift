@@ -435,6 +435,13 @@ struct PhotoDetailView: View {
                             Label("사진앱에 저장", systemImage: "arrow.down.circle")
                         }
 
+                        // 이 끼니를 여울 타임라인의 한 순간으로 (여울은 아이폰 · 아이패드에서 넘겨받는다)
+                        #if !targetEnvironment(macCatalyst)
+                        Button(action: keepInYeoul) {
+                            Label("여울에 남기기", systemImage: "arrow.up.forward.app")
+                        }
+                        #endif
+
                         Button(action: {
                             selectedPhotoType = currentPage == 0 ? .before : .after
                             showingAddPhotoSheet = true
@@ -735,6 +742,16 @@ struct PhotoDetailView: View {
             } label: {
                 Label(String(localized: "Google 지도에서 열기", comment: "Menu item: open the meal's place in Google Maps"), systemImage: "globe")
             }
+            // 밖에서 먹은 끼니를 인생맛집의 다녀온 곳으로 (식단만 · 인생맛집은 Mac 에 없다)
+            #if !targetEnvironment(macCatalyst)
+            if SettingsManager.shared.albumType == .diet {
+                Button {
+                    logVisitInRestaurantMap(at: place)
+                } label: {
+                    Label(String(localized: "인생맛집에 다녀온 곳으로 남기기", comment: "Menu item on a meal's place: open the sibling app Insaeng (restaurant visit log) with this meal's date and place filled in. 인생맛집 is an app name."), systemImage: "fork.knife")
+                }
+            }
+            #endif
             Divider()
             Button(role: .destructive) {
                 mealStore.updatePlace(date: date, mealType: mealType, place: nil)
@@ -756,6 +773,60 @@ struct PhotoDetailView: View {
         .buttonStyle(.plain)
         .accessibilityLabel(Text("찍은 곳: \(place.name ?? String(localized: "지도에서 보기"))"))
         .accessibilityHint(Text("지도 앱에서 엽니다"))
+    }
+
+    // MARK: - 내 다른 앱으로 넘기기
+
+    /// 이 끼니의 날짜를 넘길 주소. 받는 앱은 이 값으로 바로 저장하지 않고 채워진 입력 화면을 연다.
+    private func handoffLink(scheme: String, path: String, day: Date, items: [URLQueryItem]) -> URL? {
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        var link = URLComponents()
+        link.scheme = scheme
+        link.host = "handoff"
+        link.path = path
+        link.queryItems = [URLQueryItem(name: "date", value: formatter.string(from: day))] + items
+        return link.url
+    }
+
+    /// 그 앱을 연다. 없으면 App Store 의 그 앱으로.
+    private func openSibling(_ url: URL?, appStoreID: String) {
+        guard let url else { return }
+        UIApplication.shared.open(url) { opened in
+            if !opened, let store = URL(string: "https://apps.apple.com/app/id\(appStoreID)") {
+                UIApplication.shared.open(store)
+            }
+        }
+    }
+
+    /// 인생맛집: 먹은 날과 자리를 채운 '방문 기록 추가'(저장해 둔 식당) 또는 '식당 추가' 가 열린다.
+    private func logVisitInRestaurantMap(at place: MealPlace) {
+        let day = currentRecord?.capturedAt ?? date
+        openSibling(handoffLink(scheme: "com.ysoup.restaurantmap", path: "/visit", day: day, items: [
+            URLQueryItem(name: "lat", value: String(place.latitude)),
+            URLQueryItem(name: "lon", value: String(place.longitude)),
+        ]), appStoreID: "6755934548")
+    }
+
+    /// 여울: 먹은 날과 메모를 채운 '순간 추가' 가 열린다. 사진은 주소에 실을 수 없어 사진앱에 그날 사진으로
+    /// 넣어 두고 연다. 여울이 그날 사진을 찾아 보여 준다 (권한이 없어 못 넣어도 날짜와 메모는 넘어간다).
+    private func keepInYeoul() {
+        guard let record = currentRecord else { return }
+        let day = record.capturedAt ?? date
+        let memo = (record.memo ?? "").split(whereSeparator: \.isNewline).first.map { String($0.prefix(80)) } ?? ""
+        let link = handoffLink(scheme: "com.leeo.yeoul", path: "/moment", day: day,
+                               items: [URLQueryItem(name: "title", value: memo)])
+        let showsAfter = SettingsManager.shared.albumType == .diet && currentPage == 1
+        guard let photo = showsAfter ? record.afterImageData : record.beforeImageData else {
+            openSibling(link, appStoreID: "6808471728")
+            return
+        }
+        let location = record.place.map { CLLocation(latitude: $0.latitude, longitude: $0.longitude) }
+        MealAlbumSaver.save(photo, toAlbum: albumName, location: location, creationDate: day) { _ in
+            openSibling(link, appStoreID: "6808471728")
+        }
     }
 
     private var albumName: String {
