@@ -177,20 +177,6 @@ struct FriendsView: View {
 
                 // 받은 요청 · 보낸 요청 · 친구
                 List {
-                    // 오늘 친구들이 무엇을 올렸는지 사진으로 한눈에
-                    if !friendManager.friends.isEmpty {
-                        Section {
-                            FriendsTodayStrip(
-                                friends: friendManager.friends,
-                                mealsByFriend: todayMeals,
-                                isLoading: isLoadingTodayMeals,
-                                notifyFriendMeals: $friendManager.notifyFriendMeals,
-                                onSelect: { selectedFriend = $0 }
-                            )
-                            .listRowInsets(EdgeInsets(top: 12, leading: 0, bottom: 12, trailing: 0))
-                        }
-                    }
-
                     if !friendManager.incomingRequests.isEmpty {
                         Section("받은 친구 요청") {
                             ForEach(friendManager.incomingRequests) { request in
@@ -232,7 +218,7 @@ struct FriendsView: View {
                         }
                     }
 
-                    Section("친구") {
+                    Section {
                         if friendManager.isLoadingSocial && friendManager.friends.isEmpty {
                             HStack(spacing: 10) {
                                 ProgressView()
@@ -248,6 +234,8 @@ struct FriendsView: View {
                                 friendRow(friend)
                             }
                         }
+                    } header: {
+                        friendsHeader
                     }
                 }
                 .listStyle(.insetGrouped)
@@ -423,6 +411,39 @@ struct FriendsView: View {
         .listRowSeparator(.hidden)
     }
 
+    /// "친구" 머리글 — 친구가 있으면 친구 기록 알림을 켜고 끄는 종이 함께 선다.
+    private var friendsHeader: some View {
+        HStack(spacing: 8) {
+            Text("친구")
+            if isLoadingTodayMeals {
+                ProgressView().scaleEffect(0.7)
+            }
+            Spacer()
+            if !friendManager.friends.isEmpty {
+                Button {
+                    friendManager.notifyFriendMeals.toggle()
+                } label: {
+                    Image(systemName: friendManager.notifyFriendMeals ? "bell.fill" : "bell.slash")
+                        .font(.system(size: 17))
+                        .foregroundColor(friendManager.notifyFriendMeals ? .orange : .secondary)
+                        .frame(width: 36, height: 36)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("친구 기록 알림")
+                .accessibilityValue(friendManager.notifyFriendMeals ? "켜짐" : "꺼짐")
+                .accessibilityHint("두 번 탭하면 친구가 기록을 올릴 때 알림을 받을지 바꿉니다")
+            }
+        }
+    }
+
+    /// 친구가 오늘 가장 최근에 올린 기록의 사진 (사진 없이 남긴 기록이면 nil)
+    private func todayPhoto(of friend: Friend) -> (key: String, data: Data)? {
+        let latest = todayMeals[friend.id]?.values.max { ($0.capturedAt ?? $0.date) < ($1.capturedAt ?? $1.date) }
+        guard let latest, let data = latest.afterImageData ?? latest.beforeImageData else { return nil }
+        // 사진이 바뀌었을 때만 다시 푼다
+        return ("\(friend.id)_\(latest.mealType)_\(latest.capturedAt?.timeIntervalSince1970 ?? 0)", data)
+    }
+
     /// 친구 한 명 행
     private func friendRow(_ friend: Friend) -> some View {
         Button(action: {
@@ -454,6 +475,14 @@ struct FriendsView: View {
                 }
 
                 Spacer()
+
+                // 오늘 올린 가장 최근 사진 — 들어가 보지 않고도 무엇을 먹었는지 보인다
+                if let photo = todayPhoto(of: friend) {
+                    MealThumbnail(id: photo.key, data: photo.data, maxPixel: 48 * 3) { Color(.systemGray6) }
+                        .frame(width: 48, height: 48)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .accessibilityHidden(true)
+                }
 
                 Image(systemName: "chevron.forward")
                     .scaledFont(size: 14)
@@ -553,185 +582,6 @@ struct MealDotsView: View {
         .accessibilityLabel(recorded.isEmpty
                             ? String(localized: "오늘 기록 없음", comment: "VoiceOver: friend logged nothing today")
                             : String(localized: "오늘 기록: \(MealType.allCases.filter { recorded.contains($0) }.map(\.displayName).formatted(.list(type: .and)))", comment: "VoiceOver: meals a friend logged today, e.g. 'Logged today: breakfast and lunch'"))
-    }
-}
-
-/// 친구 목록 맨 위 — 오늘 누가 무엇을 올렸는지 사진으로 한눈에
-struct FriendsTodayStrip: View {
-    let friends: [Friend]
-    let mealsByFriend: [String: [MealType: MealRecord]]
-    let isLoading: Bool
-    @Binding var notifyFriendMeals: Bool
-    let onSelect: (Friend) -> Void
-
-    /// 오늘 가장 최근에 올린 기록
-    private func latest(_ friend: Friend) -> MealRecord? {
-        mealsByFriend[friend.id]?.values.max { ($0.capturedAt ?? $0.date) < ($1.capturedAt ?? $1.date) }
-    }
-
-    /// 올린 사람 먼저(최근 순), 아직 안 올린 사람은 이름순으로 뒤에.
-    /// 비교할 때마다 최근 기록을 다시 찾지 않도록 한 번만 계산해 둔다.
-    private var sortedFriends: [(friend: Friend, latest: MealRecord?)] {
-        friends.map { ($0, latest($0)) }.sorted { lhs, rhs in
-            let lhsTime = lhs.latest.map { $0.capturedAt ?? $0.date }
-            let rhsTime = rhs.latest.map { $0.capturedAt ?? $0.date }
-            switch (lhsTime, rhsTime) {
-            case let (l?, r?): return l > r
-            case (.some, nil): return true
-            case (nil, .some): return false
-            case (nil, nil): return lhs.friend.name.localizedCaseInsensitiveCompare(rhs.friend.name) == .orderedAscending
-            }
-        }
-    }
-
-    private var recordedCount: Int {
-        friends.filter { !(mealsByFriend[$0.id]?.isEmpty ?? true) }.count
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
-                Text("오늘 친구들")
-                    .scaledFont(size: 17, weight: .bold)
-                Text("\(recordedCount)/\(friends.count)명 기록")
-                    .scaledFont(size: 13)
-                    .foregroundColor(.secondary)
-                if isLoading {
-                    ProgressView().scaleEffect(0.7)
-                }
-                Spacer()
-                Button {
-                    notifyFriendMeals.toggle()
-                } label: {
-                    Image(systemName: notifyFriendMeals ? "bell.fill" : "bell.slash")
-                        .font(.system(size: 17))
-                        .foregroundColor(notifyFriendMeals ? .orange : .secondary)
-                        .frame(width: 36, height: 36)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("친구 기록 알림")
-                .accessibilityValue(notifyFriendMeals ? "켜짐" : "꺼짐")
-                .accessibilityHint("두 번 탭하면 친구가 기록을 올릴 때 알림을 받을지 바꿉니다")
-            }
-            .padding(.horizontal, 16)
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: 12) {
-                    ForEach(sortedFriends, id: \.friend.id) { item in
-                        Button {
-                            onSelect(item.friend)
-                        } label: {
-                            FriendTodayCard(friend: item.friend,
-                                            meals: mealsByFriend[item.friend.id] ?? [:],
-                                            latest: item.latest)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .padding(.horizontal, 16)
-            }
-        }
-    }
-}
-
-/// 친구 한 명의 오늘 — 가장 최근 사진, 올린 끼니, 마지막 기록 시각
-struct FriendTodayCard: View {
-    let friend: Friend
-    let meals: [MealType: MealRecord]
-    let latest: MealRecord?
-
-    private let size: CGFloat = 112
-
-    private static let timeFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.setLocalizedDateFormatFromTemplate("jmm")
-        return formatter
-    }()
-
-    private var hasRecord: Bool { latest != nil }
-
-    private var photoData: Data? { latest?.afterImageData ?? latest?.beforeImageData }
-
-    /// 사진이 바뀌었을 때만 다시 푼다
-    private var photoKey: String {
-        guard let latest, let photoData else { return friend.id }
-        return "\(friend.id)_\(latest.mealType)_\(latest.capturedAt?.timeIntervalSince1970 ?? 0)_\(photoData.count)"
-    }
-
-    private var placeholderTile: some View {
-        Rectangle()
-            .fill(hasRecord ? Color.green.opacity(0.15) : Color(.systemGray6))
-            .frame(width: size, height: size)
-            .overlay(
-                VStack(spacing: 4) {
-                    Text(String(friend.name.prefix(1)))
-                        .scaledFont(size: 30, weight: .bold)
-                        .foregroundColor(hasRecord ? .green : .secondary)
-                    Text(hasRecord ? String(localized: "friend.loggedNoPhoto", defaultValue: "사진 없이 기록", comment: "Friend status: logged a meal without a photo") : String(localized: "아직 기록 전"))
-                        .scaledFont(size: 11)
-                        .foregroundColor(.secondary)
-                }
-            )
-    }
-
-    private var timeText: String? {
-        latest?.capturedAt.map { Self.timeFormatter.string(from: $0) }
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            ZStack(alignment: .bottomLeading) {
-                // 사진은 공용 썸네일(메인 밖에서 풀고 기억해 둠)로. 사진이 없으면 이름 첫 글자 칸
-                if let photoData {
-                    MealThumbnail(id: photoKey, data: photoData, maxPixel: size * 3) { placeholderTile }
-                        .frame(width: size, height: size)
-                        .clipped()
-                } else {
-                    placeholderTile
-                }
-
-                // 가장 최근 끼니
-                if let latest {
-                    HStack(spacing: 3) {
-                        Image(systemName: latest.mealType.symbolName)
-                        Text(latest.mealType.displayName)
-                    }
-                        .scaledFont(size: 11, weight: .semibold)
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background(.ultraThinMaterial, in: Capsule())
-                        .padding(6)
-                }
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 14))
-            .overlay(
-                RoundedRectangle(cornerRadius: 14)
-                    .stroke(hasRecord ? Color.green.opacity(0.6) : Color.clear, lineWidth: 2)
-            )
-
-            Text(friend.name)
-                .scaledFont(size: 13, weight: .semibold)
-                .foregroundColor(.primary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
-
-            HStack(spacing: 6) {
-                MealDotsView(recorded: Set(meals.keys))
-                Spacer(minLength: 0)
-                Text(timeText ?? " ")
-                    .scaledFont(size: 11)
-                    .foregroundColor(.secondary)
-                    .lineLimit(1)
-            }
-        }
-        .frame(width: size)
-        .opacity(hasRecord ? 1 : 0.7)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(hasRecord
-                            ? (timeText.map { String(localized: "\(friend.name), 오늘 \(meals.count)끼 기록, 마지막 \($0)", comment: "VoiceOver: friend name, meals logged today, time of the last one") }
-                               ?? String(localized: "\(friend.name), 오늘 \(meals.count)끼 기록", comment: "VoiceOver: friend name, meals logged today"))
-                            : String(localized: "\(friend.name), 오늘 아직 기록 없음", comment: "VoiceOver: friend has not logged today"))
-        .accessibilityHint("두 번 탭하여 \(friend.name)님의 기록 보기")
     }
 }
 

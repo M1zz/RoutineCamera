@@ -357,43 +357,51 @@ struct MomentsView: View {
                     }
                 }
 
-                HStack(spacing: 6) {
-                    if isExercise {
-                        // 운동은 음식 태그 대신 완료 표시
-                        tag("완료", system: "checkmark.circle.fill", color: .green)
-                    } else {
-                        // 상태는 하나만 — 마감된 식사 / 다 먹음 / 어떤 사진이 비었는지 명시
-                        // 식후 사진을 쓰지 않는 설정에서는 사진 한 장이 곧 마감이라 미마감 상태가 없다
-                        if record.hasBeforeAfterComparison {
-                            tag("식사 완료", system: "checkmark.circle.fill", color: .green)
-                        } else if record.ateAll {
-                            tag("다 먹음", system: "checkmark.circle.fill", color: .green)
-                        } else if !SettingsManager.shared.useAfterPhoto {
-                            tag("기록 완료", system: "checkmark.circle.fill", color: .green)
-                        } else if record.isEatingInProgressToday {
+                // 피드에 있다는 것이 곧 남겼다는 뜻이라 "완료" 는 적지 않는다 — 남은 일 · 줄인 양 · 메모만 말한다.
+                let pending = pendingWork(record)
+                // 양은 줄인 끼니만 표시한다
+                let portion: MealPortion? = isExercise || record.portion == .all ? nil : record.portion
+                let hasMemo = !(record.memo ?? "").isEmpty
+                if pending != nil || portion != nil || hasMemo {
+                    HStack(spacing: 6) {
+                        switch pending {
+                        case .afterPhotoToday:
                             // 식전만 찍힌 오늘 기록 — 무엇이 비었는지 그대로 말해준다
                             tag("식후 사진 필요", system: "hourglass", color: .orange)
-                        } else if record.needsRecordCompletion {
+                        case .afterPhoto:
                             tag("식후 사진 필요", system: "pencil.circle", color: .gray)
-                        } else if record.needsBeforePhoto {
+                        case .beforePhoto:
                             tag("식전 사진 필요", system: "pencil.circle", color: .gray)
+                        case nil:
+                            EmptyView()
+                        }
+                        if let portion {
+                            tag(LocalizedStringKey(portion.tagTitle), system: "chart.pie.fill", color: .purple)
+                        }
+                        if hasMemo {
+                            tag("메모", system: "note.text", color: .orange)
                         }
                     }
-                    // 양은 줄인 끼니만 표시한다 — "다"는 '다 먹음'과 겹쳐 보인다
-                    if !isExercise, let portion = record.portion, portion != .all {
-                        tag(LocalizedStringKey(portion.tagTitle), system: "chart.pie.fill", color: .purple)
-                    }
-                    if let memo = record.memo, !memo.isEmpty {
-                        tag("메모", system: "note.text", color: .orange)
-                    }
+                    // 좁은 화면에서 표시가 "…" 로 잘리지 않게 한 줄에 맞춰 줄인다
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 }
-                // 좁은 화면에서 표시가 "…" 로 잘리지 않게 한 줄에 맞춰 줄인다
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
         }
         .contentShape(Rectangle())
+    }
+
+    private enum PendingWork { case afterPhotoToday, afterPhoto, beforePhoto }
+
+    /// 이 기록에 남은 일. 마친 기록(식전 · 식후 비교, 다 먹음, 식후 사진을 쓰지 않는 설정)과 운동은 남은 일이 없다.
+    private func pendingWork(_ record: MealRecord) -> PendingWork? {
+        guard !isExercise, !record.hasBeforeAfterComparison, !record.ateAll,
+              SettingsManager.shared.useAfterPhoto else { return nil }
+        if record.isEatingInProgressToday { return .afterPhotoToday }
+        if record.needsRecordCompletion { return .afterPhoto }
+        if record.needsBeforePhoto { return .beforePhoto }
+        return nil
     }
 
     // MARK: - 고스트 셀 (곧 다가올 끼니의 자리)
@@ -416,22 +424,16 @@ struct MomentsView: View {
                             .foregroundColor(meal.symbolColor.opacity(0.5))
                     )
 
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 6) {
-                        Image(systemName: meal.symbolName)
-                            .scaledFont(size: 13)
-                            .foregroundColor(meal.symbolColor.opacity(0.6))
-                        Text(meal.displayName)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundColor(.secondary)
-                        Text(timeLabel(at))
-                            .font(.caption)
-                            .foregroundColor(.secondary.opacity(0.7))
-                    }
-
-                    (now < at ? Text("곧 \(meal.displayName) 시간이에요") : Text("지금 남기면 여기에 들어가요"))
-                        .scaledFont(size: 12)
-                        .foregroundColor(.secondary.opacity(0.8))
+                HStack(spacing: 6) {
+                    Image(systemName: meal.symbolName)
+                        .scaledFont(size: 13)
+                        .foregroundColor(meal.symbolColor.opacity(0.6))
+                    Text(meal.displayName)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundColor(.secondary)
+                    Text(timeLabel(at))
+                        .font(.caption)
+                        .foregroundColor(.secondary.opacity(0.7))
                 }
                 Spacer(minLength: 0)
             }
