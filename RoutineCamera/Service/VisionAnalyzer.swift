@@ -37,120 +37,138 @@ nonisolated final class VisionAnalyzer: Sendable {
 
     private init() {}
 
-    // 영어 음식 이름을 한국어로 변환하는 딕셔너리
-    private let foodNameTranslations: [String: String] = [
-        // 주식
-        "rice": String(localized: "밥", comment: "Food name recognized in a meal photo"),
-        "bread": String(localized: "빵", comment: "Food name recognized in a meal photo"),
-        "noodle": String(localized: "국수", comment: "Food name recognized in a meal photo"),
-        "pasta": String(localized: "파스타", comment: "Food name recognized in a meal photo"),
-        "pizza": String(localized: "피자", comment: "Food name recognized in a meal photo"),
-        "sandwich": String(localized: "샌드위치", comment: "Food name recognized in a meal photo"),
-        "burger": String(localized: "버거", comment: "Food name recognized in a meal photo"),
-        "hamburger": String(localized: "햄버거", comment: "Food name recognized in a meal photo"),
-        "hot dog": String(localized: "핫도그", comment: "Food name recognized in a meal photo"),
-        "taco": String(localized: "타코", comment: "Food name recognized in a meal photo"),
-        "burrito": String(localized: "부리또", comment: "Food name recognized in a meal photo"),
-        "sushi": String(localized: "초밥", comment: "Food name recognized in a meal photo"),
-        "ramen": String(localized: "라면", comment: "Food name recognized in a meal photo"),
+    /// Vision 이름표 → 음식 이름. **여기 있는 이름표만 음식으로 친다.**
+    ///
+    /// Vision 분류기는 사진에 보이는 것을 다 말한다(table · chopsticks · wood_natural …).
+    /// 예전에는 그걸 그대로 적어서 식단에 "테이블, 젓가락, 나무" 가 남았다. 음식만 남긴다.
+    /// 이름표는 `VNClassifyImageRequest().supportedIdentifiers()` 가 내는 것 그대로다.
+    private let foodNames: [String: String] = {
+        let groups: [(name: String, labels: [String])] = [
+            (String(localized: "밥", comment: "Food name recognized in a meal photo"), ["rice", "risotto", "paella", "biryani"]),
+            (String(localized: "빵", comment: "Food name recognized in a meal photo"), ["bread", "white_bread", "baked_goods", "pastry", "naan", "pita", "tortilla", "biscuit", "scone"]),
+            (String(localized: "베이글", comment: "Food name recognized in a meal photo"), ["bagel"]),
+            (String(localized: "크루아상", comment: "Food name recognized in a meal photo"), ["croissant"]),
+            (String(localized: "파스타", comment: "Food name recognized in a meal photo"), ["pasta", "spaghetti"]),
+            (String(localized: "라면", comment: "Food name recognized in a meal photo"), ["ramen"]),
+            (String(localized: "피자", comment: "Food name recognized in a meal photo"), ["pizza"]),
+            (String(localized: "샌드위치", comment: "Food name recognized in a meal photo"), ["sandwich"]),
+            (String(localized: "햄버거", comment: "Food name recognized in a meal photo"), ["hamburger"]),
+            (String(localized: "핫도그", comment: "Food name recognized in a meal photo"), ["hotdog"]),
+            (String(localized: "타코", comment: "Food name recognized in a meal photo"), ["taco"]),
+            (String(localized: "부리또", comment: "Food name recognized in a meal photo"), ["burrito"]),
+            (String(localized: "초밥", comment: "Food name recognized in a meal photo"), ["sushi"]),
+            (String(localized: "고기", comment: "Food name recognized in a meal photo"), ["meat"]),
+            (String(localized: "소고기", comment: "Food name recognized in a meal photo"), ["beef"]),
+            (String(localized: "스테이크", comment: "Food name recognized in a meal photo"), ["steak"]),
+            (String(localized: "갈비", comment: "Food name recognized in a meal photo"), ["spareribs"]),
+            (String(localized: "베이컨", comment: "Food name recognized in a meal photo"), ["bacon"]),
+            (String(localized: "소시지", comment: "Food name recognized in a meal photo"), ["sausage", "salami", "pepperoni"]),
+            (String(localized: "햄", comment: "Food name recognized in a meal photo"), ["ham"]),
+            (String(localized: "미트볼", comment: "Food name recognized in a meal photo"), ["meatball"]),
+            (String(localized: "꼬치", comment: "Food name recognized in a meal photo"), ["kebab", "satay", "souvlaki"]),
+            (String(localized: "후라이드 치킨", comment: "Food name recognized in a meal photo"), ["fried_chicken"]),
+            (String(localized: "닭고기", comment: "Food name recognized in a meal photo"), ["grilled_chicken", "poultry"]),
+            (String(localized: "생선", comment: "Food name recognized in a meal photo"), ["fish", "mackerel", "sardine", "anchovy", "trout", "seabass", "snapper"]),
+            (String(localized: "연어", comment: "Food name recognized in a meal photo"), ["salmon"]),
+            (String(localized: "참치", comment: "Food name recognized in a meal photo"), ["tuna"]),
+            (String(localized: "해산물", comment: "Food name recognized in a meal photo"), ["seafood", "shellfish", "shellfish_prepared", "lobster"]),
+            (String(localized: "게", comment: "Food name recognized in a meal photo"), ["crab"]),
+            (String(localized: "굴", comment: "Food name recognized in a meal photo"), ["oyster"]),
+            (String(localized: "조개", comment: "Food name recognized in a meal photo"), ["clam", "mussel", "scallop"]),
+            (String(localized: "해조류", comment: "Food name recognized in a meal photo"), ["seaweed"]),
+            (String(localized: "튀김", comment: "Food name recognized in a meal photo"), ["tempura"]),
+            (String(localized: "볶음", comment: "Food name recognized in a meal photo"), ["stir_fry"]),
+            (String(localized: "카레", comment: "Food name recognized in a meal photo"), ["curry"]),
+            (String(localized: "수프", comment: "Food name recognized in a meal photo"), ["soup"]),
+            (String(localized: "만두", comment: "Food name recognized in a meal photo"), ["dumpling", "gyoza", "wonton", "pierogi"]),
+            (String(localized: "스프링롤", comment: "Food name recognized in a meal photo"), ["springroll"]),
+            (String(localized: "감자튀김", comment: "Food name recognized in a meal photo"), ["fries"]),
+            (String(localized: "계란", comment: "Food name recognized in a meal photo"), ["egg", "fried_egg", "scrambled_eggs", "yolk"]),
+            (String(localized: "오믈렛", comment: "Food name recognized in a meal photo"), ["omelet"]),
+            (String(localized: "팬케이크", comment: "Food name recognized in a meal photo"), ["pancake", "crepe"]),
+            (String(localized: "와플", comment: "Food name recognized in a meal photo"), ["waffle"]),
+            (String(localized: "치즈", comment: "Food name recognized in a meal photo"), ["cheese"]),
+            (String(localized: "요거트", comment: "Food name recognized in a meal photo"), ["yogurt"]),
+            (String(localized: "시리얼", comment: "Food name recognized in a meal photo"), ["cereal"]),
+            (String(localized: "오트밀", comment: "Food name recognized in a meal photo"), ["oatmeal"]),
+            (String(localized: "샐러드", comment: "Food name recognized in a meal photo"), ["salad", "coleslaw", "caprese", "tabbouleh"]),
+            (String(localized: "채소", comment: "Food name recognized in a meal photo"), ["vegetable", "arugula", "asparagus", "artichoke", "beet", "cauliflower", "celery", "daikon", "green_beans", "leek", "radish", "kohlrabi", "bell_pepper", "pepper_veggie", "garlic", "bean", "edamame", "pea"]),
+            (String(localized: "토마토", comment: "Food name recognized in a meal photo"), ["tomato"]),
+            (String(localized: "감자", comment: "Food name recognized in a meal photo"), ["potato"]),
+            (String(localized: "당근", comment: "Food name recognized in a meal photo"), ["carrot"]),
+            (String(localized: "양파", comment: "Food name recognized in a meal photo"), ["onion"]),
+            (String(localized: "상추", comment: "Food name recognized in a meal photo"), ["lettuce"]),
+            (String(localized: "브로콜리", comment: "Food name recognized in a meal photo"), ["broccoli"]),
+            (String(localized: "오이", comment: "Food name recognized in a meal photo"), ["cucumber"]),
+            (String(localized: "옥수수", comment: "Food name recognized in a meal photo"), ["corn"]),
+            (String(localized: "버섯", comment: "Food name recognized in a meal photo"), ["mushroom"]),
+            (String(localized: "호박", comment: "Food name recognized in a meal photo"), ["pumpkin", "zucchini"]),
+            (String(localized: "시금치", comment: "Food name recognized in a meal photo"), ["spinach"]),
+            (String(localized: "가지", comment: "Food name recognized in a meal photo"), ["eggplant"]),
+            (String(localized: "아보카도", comment: "Food name recognized in a meal photo"), ["avocado"]),
+            (String(localized: "과일", comment: "Food name recognized in a meal photo"), ["fruit", "apricot", "berry", "blackberry", "raspberry", "cranberry", "citrus_fruit", "grapefruit", "lime", "fig", "plum", "nectarine", "pomegranate", "papaya", "guava", "lychee", "coconut", "passionfruit", "starfruit", "durian", "mangosteen", "rambutan"]),
+            (String(localized: "사과", comment: "Food name recognized in a meal photo"), ["apple"]),
+            (String(localized: "바나나", comment: "Food name recognized in a meal photo"), ["banana"]),
+            (String(localized: "오렌지", comment: "Food name recognized in a meal photo"), ["oranges"]),
+            (String(localized: "귤", comment: "Food name recognized in a meal photo"), ["mandarine"]),
+            (String(localized: "딸기", comment: "Food name recognized in a meal photo"), ["strawberry"]),
+            (String(localized: "포도", comment: "Food name recognized in a meal photo"), ["grape"]),
+            (String(localized: "수박", comment: "Food name recognized in a meal photo"), ["watermelon"]),
+            (String(localized: "복숭아", comment: "Food name recognized in a meal photo"), ["peach"]),
+            (String(localized: "배", comment: "Food name recognized in a meal photo"), ["pear"]),
+            (String(localized: "망고", comment: "Food name recognized in a meal photo"), ["mango"]),
+            (String(localized: "파인애플", comment: "Food name recognized in a meal photo"), ["pineapple"]),
+            (String(localized: "키위", comment: "Food name recognized in a meal photo"), ["kiwi"]),
+            (String(localized: "레몬", comment: "Food name recognized in a meal photo"), ["lemon"]),
+            (String(localized: "체리", comment: "Food name recognized in a meal photo"), ["cherry"]),
+            (String(localized: "블루베리", comment: "Food name recognized in a meal photo"), ["blueberry"]),
+            (String(localized: "멜론", comment: "Food name recognized in a meal photo"), ["melon", "cantaloupe", "honeydew"]),
+            (String(localized: "감", comment: "Food name recognized in a meal photo"), ["persimmon"]),
+            (String(localized: "견과류", comment: "Food name recognized in a meal photo"), ["nut", "almond", "cashew", "peanut", "pecan", "pistachio", "macadamia", "chestnut"]),
+            (String(localized: "커피", comment: "Food name recognized in a meal photo"), ["coffee"]),
+            (String(localized: "차", comment: "Food name recognized in a meal photo"), ["tea_drink"]),
+            (String(localized: "버블티", comment: "Food name recognized in a meal photo"), ["bubble_tea", "tapioca_pearls"]),
+            (String(localized: "주스", comment: "Food name recognized in a meal photo"), ["juice"]),
+            (String(localized: "스무디", comment: "Food name recognized in a meal photo"), ["smoothie"]),
+            (String(localized: "밀크셰이크", comment: "Food name recognized in a meal photo"), ["milkshake"]),
+            (String(localized: "탄산음료", comment: "Food name recognized in a meal photo"), ["soda"]),
+            (String(localized: "맥주", comment: "Food name recognized in a meal photo"), ["beer"]),
+            (String(localized: "와인", comment: "Food name recognized in a meal photo"), ["wine", "red_wine", "white_wine", "sparkling_wine"]),
+            (String(localized: "칵테일", comment: "Food name recognized in a meal photo"), ["cocktail", "margarita", "martini", "mojito", "sangria"]),
+            (String(localized: "술", comment: "Food name recognized in a meal photo"), ["liquor", "tequila"]),
+            (String(localized: "케이크", comment: "Food name recognized in a meal photo"), ["cake", "cake_regular", "birthday_cake", "wedding_cake", "cheesecake", "fruitcake", "cupcake"]),
+            (String(localized: "쿠키", comment: "Food name recognized in a meal photo"), ["cookie", "biscotti", "gingerbread"]),
+            (String(localized: "아이스크림", comment: "Food name recognized in a meal photo"), ["ice_cream", "frozen_dessert", "popsicle"]),
+            (String(localized: "초콜릿", comment: "Food name recognized in a meal photo"), ["chocolate", "chocolate_chip"]),
+            (String(localized: "사탕", comment: "Food name recognized in a meal photo"), ["candy", "candy_other", "candy_cane", "lollipop", "caramel", "taffy", "marshmallow"]),
+            (String(localized: "파이", comment: "Food name recognized in a meal photo"), ["pie", "strudel"]),
+            (String(localized: "도넛", comment: "Food name recognized in a meal photo"), ["donut"]),
+            (String(localized: "머핀", comment: "Food name recognized in a meal photo"), ["muffin"]),
+            (String(localized: "팝콘", comment: "Food name recognized in a meal photo"), ["popcorn"]),
+            (String(localized: "디저트", comment: "Food name recognized in a meal photo"), ["dessert", "pudding", "flan", "jello", "souffle", "baklava", "tiramisu", "brownie"]),
+            (String(localized: "간식", comment: "Food name recognized in a meal photo"), ["nachos", "pretzel"]),
+            (String(localized: "요리", comment: "Food name recognized in a meal photo"), ["casserole", "quesadilla", "falafel", "hummus", "guacamole", "shawarma", "antipasti", "tapas", "bruschetta", "fondue", "teriyaki", "samosa"]),
+        ]
+        return groups.reduce(into: [:]) { map, group in
+            group.labels.forEach { map[$0] = group.name }
+        }
+    }()
 
-        // 고기류
-        "meat": String(localized: "고기", comment: "Food name recognized in a meal photo"),
-        "beef": String(localized: "소고기", comment: "Food name recognized in a meal photo"),
-        "pork": String(localized: "돼지고기", comment: "Food name recognized in a meal photo"),
-        "chicken": String(localized: "닭고기", comment: "Food name recognized in a meal photo"),
-        "fish": String(localized: "생선", comment: "Food name recognized in a meal photo"),
-        "steak": String(localized: "스테이크", comment: "Food name recognized in a meal photo"),
-        "bacon": String(localized: "베이컨", comment: "Food name recognized in a meal photo"),
-        "sausage": String(localized: "소시지", comment: "Food name recognized in a meal photo"),
-        "fried chicken": String(localized: "후라이드 치킨", comment: "Food name recognized in a meal photo"),
-
-        // 채소/과일
-        "salad": String(localized: "샐러드", comment: "Food name recognized in a meal photo"),
-        "vegetable": String(localized: "채소", comment: "Food name recognized in a meal photo"),
-        "fruit": String(localized: "과일", comment: "Food name recognized in a meal photo"),
-        "apple": String(localized: "사과", comment: "Food name recognized in a meal photo"),
-        "banana": String(localized: "바나나", comment: "Food name recognized in a meal photo"),
-        "orange": String(localized: "오렌지", comment: "Food name recognized in a meal photo"),
-        "strawberry": String(localized: "딸기", comment: "Food name recognized in a meal photo"),
-        "tomato": String(localized: "토마토", comment: "Food name recognized in a meal photo"),
-        "potato": String(localized: "감자", comment: "Food name recognized in a meal photo"),
-        "carrot": String(localized: "당근", comment: "Food name recognized in a meal photo"),
-        "onion": String(localized: "양파", comment: "Food name recognized in a meal photo"),
-        "lettuce": String(localized: "상추", comment: "Food name recognized in a meal photo"),
-        "cabbage": String(localized: "양배추", comment: "Food name recognized in a meal photo"),
-
-        // 음료
-        "coffee": String(localized: "커피", comment: "Food name recognized in a meal photo"),
-        "tea": String(localized: "차", comment: "Food name recognized in a meal photo"),
-        "juice": String(localized: "주스", comment: "Food name recognized in a meal photo"),
-        "milk": String(localized: "우유", comment: "Food name recognized in a meal photo"),
-        "water": String(localized: "물", comment: "Food name recognized in a meal photo"),
-        "soda": String(localized: "탄산음료", comment: "Food name recognized in a meal photo"),
-        "beer": String(localized: "맥주", comment: "Food name recognized in a meal photo"),
-        "wine": String(localized: "와인", comment: "Food name recognized in a meal photo"),
-
-        // 디저트
-        "cake": String(localized: "케이크", comment: "Food name recognized in a meal photo"),
-        "cookie": String(localized: "쿠키", comment: "Food name recognized in a meal photo"),
-        "ice cream": String(localized: "아이스크림", comment: "Food name recognized in a meal photo"),
-        "chocolate": String(localized: "초콜릿", comment: "Food name recognized in a meal photo"),
-        "candy": String(localized: "사탕", comment: "Food name recognized in a meal photo"),
-        "pie": String(localized: "파이", comment: "Food name recognized in a meal photo"),
-        "donut": String(localized: "도넛", comment: "Food name recognized in a meal photo"),
-        "muffin": String(localized: "머핀", comment: "Food name recognized in a meal photo"),
-
-        // 한식
-        "kimchi": String(localized: "김치", comment: "Food name recognized in a meal photo"),
-        "bibimbap": String(localized: "비빔밥", comment: "Food name recognized in a meal photo"),
-        "bulgogi": String(localized: "불고기", comment: "Food name recognized in a meal photo"),
-        "tteokbokki": String(localized: "떡볶이", comment: "Food name recognized in a meal photo"),
-
-        // 기타
-        "egg": String(localized: "계란", comment: "Food name recognized in a meal photo"),
-        "soup": String(localized: "수프", comment: "Food name recognized in a meal photo"),
-        "curry": String(localized: "카레", comment: "Food name recognized in a meal photo"),
-        "fried rice": String(localized: "볶음밥", comment: "Food name recognized in a meal photo"),
-        "dumpling": String(localized: "만두", comment: "Food name recognized in a meal photo"),
-        "spring roll": String(localized: "스프링롤", comment: "Food name recognized in a meal photo"),
-        "french fries": String(localized: "감자튀김", comment: "Food name recognized in a meal photo"),
-        "cheese": String(localized: "치즈", comment: "Food name recognized in a meal photo"),
-        "yogurt": String(localized: "요거트", comment: "Food name recognized in a meal photo"),
-        "cereal": String(localized: "시리얼", comment: "Food name recognized in a meal photo"),
-        "oatmeal": String(localized: "오트밀", comment: "Food name recognized in a meal photo"),
-
-        // 일반 분류
-        "food": String(localized: "음식", comment: "Food name recognized in a meal photo"),
-        "meal": String(localized: "식사", comment: "Food name recognized in a meal photo"),
-        "dish": String(localized: "요리", comment: "Food name recognized in a meal photo"),
-        "snack": String(localized: "간식", comment: "Food name recognized in a meal photo"),
-        "dessert": String(localized: "디저트", comment: "Food name recognized in a meal photo"),
-        "appetizer": String(localized: "애피타이저", comment: "Food name recognized in a meal photo"),
-        "main course": String(localized: "메인 요리", comment: "Food name recognized in a meal photo"),
-        "side dish": String(localized: "반찬", comment: "Food name recognized in a meal photo"),
-        "breakfast": String(localized: "아침식사", comment: "Food name recognized in a meal photo"),
-        "lunch": String(localized: "점심식사", comment: "Food name recognized in a meal photo"),
-        "dinner": String(localized: "저녁식사", comment: "Food name recognized in a meal photo")
+    /// 더 자세한 이름이 함께 잡히면 빼는 큰 갈래 — "과일, 사과" 가 아니라 "사과".
+    private let broadLabels: Set<String> = [
+        "meat", "fish", "seafood", "vegetable", "fruit", "nut", "bread", "baked_goods", "dessert", "liquor"
     ]
 
-    // 영어 레이블을 한국어로 변환
-    private func translateToKorean(_ englishLabel: String) -> String {
-        let lowercased = englishLabel.lowercased().replacingOccurrences(of: "_", with: " ")
-
-        // 정확히 일치하는 경우
-        if let translation = foodNameTranslations[lowercased] {
-            return translation
-        }
-
-        // 부분 일치 검색 (예: "grilled chicken" -> "닭고기")
-        for (key, value) in foodNameTranslations {
-            if lowercased.contains(key) {
-                return value
-            }
-        }
-
-        // 번역을 찾지 못한 경우 원문 반환 (첫 글자만 대문자로)
-        return lowercased.capitalized
+    /// 믿을 만한 이름표 가운데 음식만, 같은 이름은 한 번만, 많아야 다섯 개.
+    func foodItems(from labels: [(identifier: String, confidence: Float)]) -> [String] {
+        let foods = labels.filter { $0.confidence > 0.25 && foodNames[$0.identifier] != nil }
+        let specific = foods.filter { !broadLabels.contains($0.identifier) }
+        var seen = Set<String>()
+        return (specific.isEmpty ? foods : specific)
+            .compactMap { foodNames[$0.identifier] }
+            .filter { seen.insert($0).inserted }
+            .prefix(5)
+            .map { $0 }
     }
 
     // 음식 + 텍스트 종합 분석
@@ -192,11 +210,7 @@ nonisolated final class VisionAnalyzer: Sendable {
         }
         let observations = request.results ?? []
 
-        // 상위 5개 결과 (신뢰도 25% 이상)을 한국어로
-        let items = observations
-            .filter { $0.confidence > 0.25 }
-            .prefix(5)
-            .map { translateToKorean($0.identifier) }
+        let items = foodItems(from: observations.map { ($0.identifier, $0.confidence) })
         let confidence = observations.first?.confidence ?? 0
 
         Log.analysis.info("이미지 분류 결과: \(items.joined(separator: ", ")) (신뢰도: \(confidence))")
