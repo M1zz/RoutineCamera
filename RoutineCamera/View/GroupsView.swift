@@ -183,11 +183,6 @@ struct GroupsView: View {
                 .scaledFont(size: 18, weight: .semibold)
                 .foregroundColor(.secondary)
 
-            Text("그룹을 만들어 초대 코드를 공유하거나\n받은 코드로 참여해보세요")
-                .scaledFont(size: 14)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
-
             HStack(spacing: 12) {
                 Button {
                     startCreatingGroup()
@@ -606,9 +601,6 @@ struct JoinGroupSheet: View {
                 Image(systemName: "person.badge.key")
                     .font(.system(size: 56))
                     .foregroundColor(.purple)
-
-                Text("그룹 코드 입력")
-                    .scaledFont(size: 24, weight: .bold)
 
                 Text("공유받은 6자리 그룹 코드를 입력하세요.")
                     .scaledFont(size: 14)
@@ -1206,10 +1198,6 @@ struct GroupMemberSection: View {
                     .scaledFont(size: 16, weight: .semibold)
 
                 Spacer()
-
-                Text("\(meals.count)개")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
             }
             .padding(.horizontal)
 

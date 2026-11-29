@@ -27,13 +27,16 @@ struct DayCheckInCard: View {
                      : String(localized: "이날 챙긴 것", comment: "Check-in card title for a past day"))
                     .font(.subheadline.weight(.semibold))
                 Spacer()
-                Button {
-                    showingStampManager = true
-                } label: {
-                    Text("스탬프 고르기", comment: "Button: choose which stamps to show")
-                        .font(.subheadline)
+                // 스탬프가 없을 때는 아래 "스탬프를 골라 보세요" 가 같은 시트를 연다
+                if !habits.stamps.isEmpty {
+                    Button {
+                        showingStampManager = true
+                    } label: {
+                        Text("스탬프 고르기", comment: "Button: choose which stamps to show")
+                            .font(.subheadline)
+                    }
+                    .buttonStyle(.borderless)
                 }
-                .buttonStyle(.borderless)
             }
 
             stamps

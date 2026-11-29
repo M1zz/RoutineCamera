@@ -138,9 +138,11 @@ struct FriendsView: View {
                         }
                     }
 
-                    Text(friendManager.myUserCode.isEmpty ? "친구 코드 생성 중..." : "이 코드를 친구에게 공유하세요")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
+                    if friendManager.myUserCode.isEmpty {
+                        Text("친구 코드 생성 중...")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
 
                     // 내 코드가 서버에서 검색되지 않을 때 안내 (친구 쪽 "존재하지 않는 코드" 예방)
                     if let warning = friendManager.codeStatusWarning {
@@ -1681,10 +1683,6 @@ struct FriendMealCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-            } else {
-                Text("메모 없음")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
             }
 
             // 응원 남기기 (타임라인에서도 바로 피드백 가능)

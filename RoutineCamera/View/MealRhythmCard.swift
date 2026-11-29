@@ -80,7 +80,6 @@ struct MealRhythmCard: View {
                             .foregroundColor(Calendar.current.isDateInToday(day) ? .primary : .secondary)
                             .frame(maxWidth: .infinity)
                     }
-                    Color.clear.frame(width: 1, height: 1)
                 }
 
                 ForEach(meals) { meal in
@@ -94,10 +93,6 @@ struct MealRhythmCard: View {
                                 isToday: Calendar.current.isDateInToday(day))
                                 .frame(maxWidth: .infinity)
                         }
-                        Text("\(count)/\(dayCount)")
-                            .font(.body.monospacedDigit())
-                            .foregroundColor(.secondary)
-                            .gridColumnAlignment(.trailing)
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(meal.displayName), 최근 7일 중 \(count)일 기록")

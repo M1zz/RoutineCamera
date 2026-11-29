@@ -372,29 +372,30 @@ struct PhotoDetailView: View {
                             }
                         }
 
-                        // 피드백 섹션
-                        Divider()
-                            .padding(.vertical, 8)
+                        // 피드백 섹션 — 받은 응원이 있을 때만 선다
+                        if !feedbacks.isEmpty {
+                            Divider()
+                                .padding(.vertical, 8)
 
-                        VStack(alignment: .leading, spacing: 16) {
-                            HStack {
-                                Text("피드백")
-                                    .scaledFont(size: 14, weight: .semibold)
-                                    .foregroundColor(.secondary)
-                                Spacer()
-                                if isLoadingFeedbacks {
-                                    ProgressView()
-                                        .scaleEffect(0.7)
+                            VStack(alignment: .leading, spacing: 16) {
+                                HStack {
+                                    Text("피드백")
+                                        .scaledFont(size: 14, weight: .semibold)
+                                        .foregroundColor(.secondary)
+                                    Spacer()
+                                    if isLoadingFeedbacks {
+                                        ProgressView()
+                                            .scaleEffect(0.7)
+                                    }
                                 }
-                            }
 
-                            // 이 끼니에 달린 응원 전부 — 이모지 반응은 위에 모이고 글은 시간순으로 쌓인다
-                            FeedbackThreadView(
-                                feedbacks: feedbacks,
-                                myUserId: FriendManager.shared.myUserId,
-                                isLoading: isLoadingFeedbacks,
-                                emptyText: String(localized: "아직 받은 응원이 없습니다", comment: "Empty state: no cheers received yet")
-                            )
+                                // 이 끼니에 달린 응원 전부 — 이모지 반응은 위에 모이고 글은 시간순으로 쌓인다
+                                FeedbackThreadView(
+                                    feedbacks: feedbacks,
+                                    myUserId: FriendManager.shared.myUserId,
+                                    isLoading: isLoadingFeedbacks
+                                )
+                            }
                         }
                     }
                     .padding()
@@ -792,13 +793,6 @@ struct MemoEditorView: View {
                     .padding(8)
                     .background(Color(.systemGray6))
                     .cornerRadius(12)
-                    .padding(.horizontal)
-
-                Text("음식 이름이나 느낀 점을 간단히 메모해보세요")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.8)
                     .padding(.horizontal)
 
                 Spacer()

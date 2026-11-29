@@ -381,7 +381,6 @@ struct SettingsView: View {
                     .submitLabel(.done)
                     .onSubmit { commitNickname() }
             }
-            caption("친구·그룹 화면에서 상대에게 이 이름으로 보입니다.")
 
             NavigationLink {
                 MealBackfillView()

@@ -300,13 +300,16 @@ struct FriendFeedbackSection: View {
 
             // 지금까지 오간 응원 (내가 남긴 것도 여기 보인다)
             VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Text("남긴 응원")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                    Spacer()
-                    if isLoadingThread && !feedbacks.isEmpty {
-                        ProgressView().scaleEffect(0.6)
+                // 응원이 없을 때는 아래 빈 문구가 같은 말을 한다
+                if !feedbacks.isEmpty {
+                    HStack {
+                        Text("남긴 응원")
+                            .font(.subheadline)
+                            .foregroundColor(.secondary)
+                        Spacer()
+                        if isLoadingThread {
+                            ProgressView().scaleEffect(0.6)
+                        }
                     }
                 }
 
