@@ -32,6 +32,8 @@ struct PhotoDetailView: View {
     @State private var analyzingFood = false // 식단 분석 중
     @State private var analysisResult: FoodAnalysisResult? = nil // 분석 결과
     @State private var showingAnalysisResult = false // 결과 표시
+    /// 마지막 분석을 하기 전의 분석. "되돌리기" 가 이것으로 돌아간다 (없으면 분석이 없던 상태로).
+    @State private var analysisBeforeLast: VisionAnalysisData?
     @State private var showFullAnalysis = false // 전체 분석 보기
     @State private var feedbacks: [MealFeedback] = [] // 받은 피드백 목록
     @State private var isLoadingFeedbacks = false // 피드백 로딩 중
@@ -284,8 +286,15 @@ struct PhotoDetailView: View {
                                             .scaledFont(size: 14, weight: .semibold)
                                             .foregroundColor(.secondary)
                                         Spacer()
-                                        // 다시 분석하기 버튼 (식전 사진만 — 기기 안에서 무료로 분석)
+                                        // 되돌리기 · 다시 분석하기 (식전 사진만 — 기기 안에서 무료로 분석)
                                         if currentPage == 0 {
+                                            Button(action: undoAnalysis) {
+                                                Label("되돌리기", systemImage: "arrow.uturn.backward")
+                                                    .scaledFont(size: 13)
+                                                    .foregroundColor(.blue)
+                                            }
+                                            .disabled(analyzingFood)
+                                            .padding(.trailing, 8)
                                             Button(action: {
                                                 analyzeFoodWithVision()
                                             }) {
@@ -516,6 +525,7 @@ struct PhotoDetailView: View {
             Button("메모에 추가") {
                 addAnalysisResultToMemo()
             }
+            Button("되돌리기", role: .destructive, action: undoAnalysis)
         } message: {
             if let result = analysisResult {
                 Text(result.summary)
@@ -531,6 +541,18 @@ struct PhotoDetailView: View {
             // 시뮬레이터 검증용: OPEN_DATE_EDITOR_FOR_TEST=1 이면 날짜·시간 바꾸기 시트를 바로 연다
             if ProcessInfo.processInfo.environment["OPEN_DATE_EDITOR_FOR_TEST"] == "1" {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { showingDateTimeEditor = true }
+            }
+            // 시뮬레이터 검증용: ANALYZE_FOR_TEST=1 이면 바로 분석하고, undo 면 분석한 뒤 되돌린다 (clear 는 되돌리기만)
+            if let mode = ProcessInfo.processInfo.environment["ANALYZE_FOR_TEST"] {
+                if mode != "clear" {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { analyzeFoodWithVision() }
+                }
+                if mode != "1" {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 6.0) {
+                        showingAnalysisResult = false
+                        undoAnalysis()
+                    }
+                }
             }
             #endif
         }
@@ -586,7 +608,8 @@ struct PhotoDetailView: View {
                         description: nil
                     )
 
-                    // 저장
+                    // 저장 (되돌릴 수 있게 앞의 분석을 잡아 둔다)
+                    self.analysisBeforeLast = self.currentRecord?.visionAnalysis
                     self.mealStore.updateVisionAnalysis(date: self.date, mealType: self.mealType, analysis: visionData)
 
                     // 알림용으로도 설정
@@ -647,6 +670,12 @@ struct PhotoDetailView: View {
                 Log.friends.error("피드백 읽음 처리 실패: \(error.localizedDescription)")
             }
         }
+    }
+
+    /// 분석이 이상할 때 — 마지막 분석을 하기 전으로 돌아간다. 앞의 분석이 없었으면 분석을 지운다.
+    private func undoAnalysis() {
+        mealStore.updateVisionAnalysis(date: date, mealType: mealType, analysis: analysisBeforeLast)
+        analysisBeforeLast = nil
     }
 
     // 분석 결과를 메모에 추가
