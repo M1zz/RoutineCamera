@@ -27,64 +27,105 @@ struct StatisticsView: View {
             : String(localized: "식단 통계", comment: "Stats screen title (meals album)")
     }
 
-    var body: some View {
-        NavigationView {
-            ScrollView {
-                VStack(spacing: 16) {
-                    // 연속 기록 및 목표
-                    StreakAndGoalView(mealStore: mealStore)
+    // MARK: - 카드 (아이폰 한 줄 · Mac 여러 단이 같은 카드를 쓴다)
 
-                    // 업적 섹션
-                    AchievementsSectionView()
+    private var isDiet: Bool { SettingsManager.shared.albumType == .diet }
 
-                    // Before/After 비교 버튼 (식단 모드에서만)
-                    if SettingsManager.shared.albumType == .diet {
-                        BeforeAfterComparisonButton(isLocked: !insightsUnlocked) {
-                            if insightsUnlocked {
-                                showingBeforeAfterComparison = true
-                            } else {
-                                paywallLead = .insights
-                                showingPaywall = true
-                            }
-                        }
-                    }
-
-                    // 식사 속도 — 천천히 먹는 습관 (식단 모드에서만)
-                    if SettingsManager.shared.albumType == .diet {
-                        MealPaceCard(mealStore: mealStore)
-                    }
-
-                    // 주간 통계
-                    WeeklyStatsView(mealStore: mealStore)
-
-                    // 월간 통계
-                    MonthlyStatsView(mealStore: mealStore)
-
-                    // 식사별 통계 (식단 모드에서만)
-                    if SettingsManager.shared.albumType == .diet {
-                        MealTypeStatsView(mealStore: mealStore)
-                    }
-
-                    // 음식 소비 통계 (식단 모드에서만)
-                    if SettingsManager.shared.albumType == .diet {
-                        if insightsUnlocked {
-                            FoodConsumptionStatsView(mealStore: mealStore)
-                        } else {
-                            ProLockedStatsCard(title: "자주 먹은 음식",
-                                               detail: "이번 주, 이번 달에 많이 먹은 음식을 모아 봐요.") {
-                                paywallLead = .insights
-                                showingPaywall = true
-                            }
-                        }
-                    }
-
-                    // 기록 꺼내 보기 — 지도 · 주간 리포트 · PDF · 사진 한꺼번에 저장 (세끼 프로)
-                    ProToolsCard(mealStore: mealStore) { feature in
-                        paywallLead = feature
-                        showingPaywall = true
-                    }
+    // Before/After 비교 버튼 (식단 모드에서만)
+    @ViewBuilder private var beforeAfterCard: some View {
+        if isDiet {
+            BeforeAfterComparisonButton(isLocked: !insightsUnlocked) {
+                if insightsUnlocked {
+                    showingBeforeAfterComparison = true
+                } else {
+                    paywallLead = .insights
+                    showingPaywall = true
                 }
-                .padding(.horizontal, 12)
+            }
+        }
+    }
+
+    // 식사 속도 — 천천히 먹는 습관 (식단 모드에서만)
+    @ViewBuilder private var paceCard: some View {
+        if isDiet { MealPaceCard(mealStore: mealStore) }
+    }
+
+    // 식사별 통계 (식단 모드에서만)
+    @ViewBuilder private var mealTypeCard: some View {
+        if isDiet { MealTypeStatsView(mealStore: mealStore) }
+    }
+
+    // 음식 소비 통계 (식단 모드에서만)
+    @ViewBuilder private var foodCard: some View {
+        if isDiet {
+            if insightsUnlocked {
+                FoodConsumptionStatsView(mealStore: mealStore)
+            } else {
+                ProLockedStatsCard(title: "자주 먹은 음식",
+                                   detail: "이번 주, 이번 달에 많이 먹은 음식을 모아 봐요.") {
+                    paywallLead = .insights
+                    showingPaywall = true
+                }
+            }
+        }
+    }
+
+    // 기록 꺼내 보기 — 지도 · 주간 리포트 · PDF · 사진 한꺼번에 저장 (세끼 프로)
+    private var proToolsCard: some View {
+        ProToolsCard(mealStore: mealStore) { feature in
+            paywallLead = feature
+            showingPaywall = true
+        }
+    }
+
+    /// 아이폰: 위에서 아래로 한 줄
+    private var phoneColumn: some View {
+        VStack(spacing: 16) {
+            StreakAndGoalView(mealStore: mealStore)
+            AchievementsSectionView()
+            beforeAfterCard
+            paceCard
+            WeeklyStatsView(mealStore: mealStore)
+            MonthlyStatsView(mealStore: mealStore)
+            mealTypeCard
+            foodCard
+            proToolsCard
+        }
+    }
+
+    /// Mac: 지난 기록을 돌아보는 화면이다. 맨 위에 쌓인 숫자, 그 아래 두 단 —
+    /// 왼쪽은 흐름(이번 주 · 이번 달 · 식사 속도), 오른쪽은 무엇을 먹었나와 꺼내 보는 도구.
+    private var macDashboard: some View {
+        VStack(spacing: 16) {
+            StreakAndGoalView(mealStore: mealStore)
+            HStack(alignment: .top, spacing: 16) {
+                VStack(spacing: 16) {
+                    WeeklyStatsView(mealStore: mealStore)
+                    MonthlyStatsView(mealStore: mealStore)
+                    paceCard
+                    AchievementsSectionView()
+                }
+                .frame(maxWidth: .infinity)
+                VStack(spacing: 16) {
+                    mealTypeCard
+                    foodCard
+                    beforeAfterCard
+                    proToolsCard
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .frame(maxWidth: 1080)
+        .frame(maxWidth: .infinity)
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                Group {
+                    if Platform.isMac { macDashboard } else { phoneColumn }
+                }
+                .padding(.horizontal, Platform.isMac ? 20 : 12)
                 .padding(.vertical, 16)
             }
             .background(Color(.systemGroupedBackground))
@@ -578,7 +619,7 @@ struct AllAchievementsView: View {
     @Environment(\.dismiss) var dismiss
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
                 LazyVStack(spacing: 12) {
                     ForEach(achievementManager.achievements) { achievement in
@@ -707,7 +748,7 @@ struct BeforeAfterComparisonView: View {
     }
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
                     // 기간 선택

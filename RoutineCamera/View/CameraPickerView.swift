@@ -109,67 +109,81 @@ struct CameraPickerView: View {
             }
             .background(Color(.systemBackground))
 
-            // 사진 촬영/선택 모드
-            TabView(selection: $selectedTab) {
-                // 카메라 탭
-                CustomCameraView(selectedImage: $selectedImage, capturedLocation: $capturedLocation,
-                                 capturedStampBacking: $capturedStampBacking, isActive: selectedTab == 0,
-                                 stampDate: stampDate)
-                    .tag(0)
-
-                // 사진앨범 탭
+            if Platform.isMac {
+                // Mac 은 찍지 않는다 — 보관함에서 고르거나 창에 끌어다 놓는다
                 ImagePicker(selectedImage: $selectedImage, sourceType: .photoLibrary)
-                    .tag(1)
-            }
-            .tabViewStyle(.page(indexDisplayMode: .never))
+            } else {
+                // 사진 촬영/선택 모드
+                TabView(selection: $selectedTab) {
+                    // 카메라 탭
+                    CustomCameraView(selectedImage: $selectedImage, capturedLocation: $capturedLocation,
+                                     capturedStampBacking: $capturedStampBacking, isActive: selectedTab == 0,
+                                     stampDate: stampDate)
+                        .tag(0)
 
-            // 하단 탭바
-            HStack(spacing: 0) {
-                Button(action: {
-                    selectedTab = 0
-                }) {
-                    VStack(spacing: 4) {
-                        // 고른 쪽은 채운 아이콘 — 색을 구별하지 못해도 보인다
-                        Image(systemName: "camera")
-                            .symbolVariant(selectedTab == 0 ? .fill : .none)
-                            .scaledFont(size: 24)
-                            .accessibilityHidden(true)
-                        Text("카메라")
-                            .scaledFont(size: 12)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                    .foregroundColor(selectedTab == 0 ? .blue : .gray)
+                    // 사진앨범 탭
+                    ImagePicker(selectedImage: $selectedImage, sourceType: .photoLibrary)
+                        .tag(1)
                 }
-                // 보이스오버에서도 지금 보고 있는 쪽을 '선택됨' 으로 알린다
-                .accessibilityAddTraits(selectedTab == 0 ? .isSelected : [])
+                .tabViewStyle(.page(indexDisplayMode: .never))
 
-                Button(action: {
-                    selectedTab = 1
-                }) {
-                    VStack(spacing: 4) {
-                        Image(systemName: "photo.on.rectangle")
-                            .symbolVariant(selectedTab == 1 ? .fill : .none)
-                            .scaledFont(size: 24)
-                            .accessibilityHidden(true)
-                        Text("사진앨범")
-                            .scaledFont(size: 12)
+                // 하단 탭바
+                HStack(spacing: 0) {
+                    Button(action: {
+                        selectedTab = 0
+                    }) {
+                        VStack(spacing: 4) {
+                            // 고른 쪽은 채운 아이콘 — 색을 구별하지 못해도 보인다
+                            Image(systemName: "camera")
+                                .symbolVariant(selectedTab == 0 ? .fill : .none)
+                                .scaledFont(size: 24)
+                                .accessibilityHidden(true)
+                            Text("카메라")
+                                .scaledFont(size: 12)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .foregroundColor(selectedTab == 0 ? .blue : .gray)
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                    .foregroundColor(selectedTab == 1 ? .blue : .gray)
+                    // 보이스오버에서도 지금 보고 있는 쪽을 '선택됨' 으로 알린다
+                    .accessibilityAddTraits(selectedTab == 0 ? .isSelected : [])
+
+                    Button(action: {
+                        selectedTab = 1
+                    }) {
+                        VStack(spacing: 4) {
+                            Image(systemName: "photo.on.rectangle")
+                                .symbolVariant(selectedTab == 1 ? .fill : .none)
+                                .scaledFont(size: 24)
+                                .accessibilityHidden(true)
+                            Text("사진앨범")
+                                .scaledFont(size: 12)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .foregroundColor(selectedTab == 1 ? .blue : .gray)
+                    }
+                    .accessibilityAddTraits(selectedTab == 1 ? .isSelected : [])
                 }
-                .accessibilityAddTraits(selectedTab == 1 ? .isSelected : [])
+                .background(Color(.systemBackground))
+                .overlay(
+                    Rectangle()
+                        .frame(height: 0.5)
+                        .foregroundColor(Color(.separator)),
+                    alignment: .top
+                )
             }
-            .background(Color(.systemBackground))
-            .overlay(
-                Rectangle()
-                    .frame(height: 0.5)
-                    .foregroundColor(Color(.separator)),
-                alignment: .top
-            )
         }
         .ignoresSafeArea(edges: .bottom)
+        // Mac: Finder · 사진 앱에서 사진을 끌어다 놓으면 그 사진으로 기록한다
+        .onDrop(of: [.image], isTargeted: nil) { providers in
+            guard let provider = providers.first, provider.canLoadObject(ofClass: UIImage.self) else { return false }
+            _ = provider.loadObject(ofClass: UIImage.self) { object, _ in
+                guard let image = object as? UIImage else { return }
+                Task { @MainActor in selectedImage = image }
+            }
+            return true
+        }
         .onChange(of: selectedImage) { oldValue, newValue in
             guard let image = newValue else { return }
             // 2048px 사진을 JPEG 로 굽는 일은 메인 밖에서 한다. 메인에서 구우면 "사용하기" 를 누를 때마다 화면이 멈췄다.

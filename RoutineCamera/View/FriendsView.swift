@@ -130,8 +130,9 @@ struct FriendsView: View {
                         ShareLink(item: FriendInvite.message(code: friendManager.myUserCode)) {
                             Label("친구 초대하기", systemImage: "square.and.arrow.up")
                                 .scaledFont(size: 15, weight: .semibold)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 10)
+                                .frame(maxWidth: Platform.isMac ? nil : .infinity)
+                                .padding(.horizontal, Platform.isMac ? 16 : 0)
+                                .padding(.vertical, Platform.isMac ? 6 : 10)
                                 .background(Color.blue)
                                 .foregroundColor(.white)
                                 .cornerRadius(10)
@@ -844,7 +845,7 @@ struct AddFriendSheet: View {
     }
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Group {
                 if case .finished(let sent, let failures) = phase {
                     resultView(sent: sent, failures: failures)
@@ -1055,7 +1056,7 @@ struct FriendMealsView: View {
     static let maxLookbackDays = 365
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack(spacing: 0) {
                 // 무엇을 볼지 — 음식 / 운동
                 Picker("보기", selection: $album) {
@@ -1474,7 +1475,7 @@ struct FriendMealDetailView: View {
     @Environment(\.dismiss) var dismiss
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
                     // 식전 사진
@@ -1729,7 +1730,7 @@ struct AccountSettingsSheet: View {
     @FocusState private var isNicknameFocused: Bool
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             List {
                 // 친구에게 보이는 이름
                 Section {
@@ -1873,7 +1874,7 @@ struct QuickFeedbackView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(spacing: 8) {

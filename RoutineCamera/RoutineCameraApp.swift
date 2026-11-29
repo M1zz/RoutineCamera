@@ -39,6 +39,10 @@ struct RoutineCameraApp: App {
                 // 창 크기로 접힘을 재서 아래로 흘린다. 시트 · 알림창도 접힌 선을 비킨다 (LeeoKit Fold).
                 .foldAware()
         }
+        #if targetEnvironment(macCatalyst)
+        .defaultSize(width: 1040, height: 720)
+        .commands { MacCommands() }
+        #endif
         .onChange(of: scenePhase) { _, phase in
             if phase == .active || phase == .background {
                 Task { await MealRecordEntity.reindex() }

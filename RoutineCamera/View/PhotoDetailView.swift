@@ -40,6 +40,8 @@ struct PhotoDetailView: View {
 
     // 화면에 그릴 때 푸는 사진의 긴 변 (예전에 저장된 48MP 사진을 원본 크기로 풀면 한 장에 수백 MB)
     static let displayMaxPixel: CGFloat = 1600
+    /// Mac 에서 사진과 그 아래 정보가 서는 단의 폭
+    static let macColumnWidth: CGFloat = 560
 
     // "식후 사진 없이 마치기"처럼 이 화면에서 기록을 바꾸면 바로 보이도록, 넘겨받은 값보다 저장소의 최신 기록을 우선한다
     private var currentRecord: MealRecord? {
@@ -214,7 +216,7 @@ struct PhotoDetailView: View {
                     }
                     }
                     .frame(maxWidth: .infinity)
-                    .frame(height: fold.appWidth)
+                    .frame(height: Platform.isMac ? Self.macColumnWidth : fold.appWidth)
 
                     // 정보 영역
                     VStack(alignment: .leading, spacing: 16) {
@@ -411,6 +413,8 @@ struct PhotoDetailView: View {
                     .background(Color(.systemBackground))
                 }
             }
+            // Mac 의 넓은 창에서 사진이 창 폭만큼 커지지 않게 가운데 한 단으로
+            .macReadableColumn(Self.macColumnWidth)
           }
             .navigationTitle(dateFormatter.string(from: date))
             .navigationBarTitleDisplayMode(.inline)
@@ -467,7 +471,7 @@ struct PhotoDetailView: View {
     var body: some View {
         Group {
             if embedInNavigation {
-                NavigationView { detailBody }
+                NavigationStack { detailBody }
             } else {
                 detailBody
             }
@@ -802,7 +806,7 @@ struct MemoEditorView: View {
     @State private var memoText: String = ""
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack(spacing: 16) {
                 HStack {
                     Image(systemName: mealType.symbolName)

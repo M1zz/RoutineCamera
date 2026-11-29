@@ -256,12 +256,30 @@ struct MomentsView: View {
         }
         #endif
         // 기록 버튼은 하단 고정 (스크롤해도 항상 보임)
+        // Mac 은 화면 아래 큰 버튼 대신 도구 막대의 + 와 ⌘N 이다
         .safeAreaInset(edge: .bottom) {
-            recordButton
-                .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 6)
-                .background(.bar)
+            if !Platform.isMac {
+                recordButton
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
+                    .padding(.bottom, 6)
+                    .background(.bar)
+            }
+        }
+        .toolbar {
+            if Platform.isMac {
+                ToolbarItem(placement: .primaryAction) {
+                    Button(action: startRecording) {
+                        Label(recordButtonTitle, systemImage: "plus")
+                    }
+                    .help(Text(verbatim: recordButtonTitle))
+                }
+            }
+        }
+        .onChange(of: MacCommandCenter.shared.wantsNewRecord, initial: true) { _, wants in
+            guard wants else { return }
+            MacCommandCenter.shared.wantsNewRecord = false
+            startRecording()
         }
         .sheet(item: $recordingMealType) { mealType in
             CameraPickerView(
@@ -270,24 +288,27 @@ struct MomentsView: View {
                 mealStore: mealStore,
                 selectedPhotoType: $recordingPhotoType
             )
+            .macSheet(width: 640, height: 640)
         }
     }
 
     // MARK: - 기록하기 버튼
 
+    private func startRecording() {
+        // 식전만 남긴 끼니가 기다리고 있으면 그 끼니의 식후로 연다
+        if let meal = pendingAfterMeal {
+            recordingPhotoType = .after
+            recordingMealType = meal
+            return
+        }
+        recordingPhotoType = .before
+        // 식단·운동 모두 "지금 시각"으로 슬롯을 정한다.
+        // (운동을 늘 .breakfast에 넣던 탓에 저녁 운동도 아침 칸에 들어가고 하루 한 번만 기록됐다)
+        recordingMealType = nextMealType
+    }
+
     private var recordButton: some View {
-        Button {
-            // 식전만 남긴 끼니가 기다리고 있으면 그 끼니의 식후로 연다
-            if let meal = pendingAfterMeal {
-                recordingPhotoType = .after
-                recordingMealType = meal
-                return
-            }
-            recordingPhotoType = .before
-            // 식단·운동 모두 "지금 시각"으로 슬롯을 정한다.
-            // (운동을 늘 .breakfast에 넣던 탓에 저녁 운동도 아침 칸에 들어가고 하루 한 번만 기록됐다)
-            recordingMealType = nextMealType
-        } label: {
+        Button(action: startRecording) {
             HStack(spacing: 10) {
                 Image(systemName: isExercise ? "figure.run" : "camera.fill")
                     .scaledFont(size: 17, weight: .semibold)

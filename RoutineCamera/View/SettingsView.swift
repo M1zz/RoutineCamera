@@ -35,7 +35,7 @@ struct SettingsView: View {
     @FocusState private var isNicknameFocused: Bool
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 // 요금제 · 응원 · 선물을 한 칸에. 돈 이야기는 맨 위 여기에만 있다.
                 planSection

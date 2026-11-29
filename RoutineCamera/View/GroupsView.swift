@@ -31,7 +31,7 @@ struct GroupsView: View {
     }
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             content
                 .navigationTitle("그룹")
                 .navigationBarTitleDisplayMode(.inline)
@@ -335,7 +335,7 @@ struct CreateGroupSheet: View {
     }
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Group {
                 if case .done(let group) = phase {
                     successView(group)
@@ -561,7 +561,7 @@ struct JoinGroupSheet: View {
     }
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Group {
                 if case .done(let group) = phase {
                     successView(group)

@@ -19,6 +19,8 @@ struct ContentView: View {
     @Environment(\.foldLayout) private var fold
     @AppStorage("showsMealRhythm") private var showsRhythm = false // 끼니 피드 위 7일 리듬 카드
     @AppStorage("feedShowsPhotoGrid") private var showsPhotoGrid = false // 끼니 피드를 사진 격자로 보기
+    @Bindable private var mac = MacCommandCenter.shared   // Mac: 사이드바에서 고른 화면 · 메뉴 막대 명령
+    @State private var macSelection: MacSection? = MacCommandCenter.shared.section   // 사이드바에서 고른 줄 (mac.section 과 같이 움직인다)
     @State private var showingPaywallForTest = false   // DEBUG 훅 · App Store 세일 링크
     @State private var showingSettings = false
     @State private var showingFriends = false
@@ -124,6 +126,29 @@ struct ContentView: View {
         return nil
     }
 
+    /// 통계 · 친구 · 달력 · 설정을 연다. 아이폰은 시트(친구는 밀어 넣기), Mac 은 사이드바의 그 화면(설정은 시트).
+    private enum Screen { case friends, stats, calendar, settings }
+    private func show(_ screen: Screen) {
+        if Platform.isMac {
+            switch screen {
+            case .friends: mac.section = .friends
+            case .stats: mac.section = .stats
+            case .calendar: mac.section = .calendar
+            case .settings: mac.showingSettings = true
+            }
+            return
+        }
+        switch screen {
+        case .friends: showingFriends = true
+        case .stats: showingStatistics = true
+        case .calendar: showingHabitCalendar = true
+        case .settings: showingSettings = true
+        }
+    }
+
+    /// 설정이 열려 있는가 (닫힐 때 날짜 목록을 새로 만든다)
+    private var settingsOpen: Bool { Platform.isMac ? mac.showingSettings : showingSettings }
+
     // 운동 앨범은 보기 설정과 상관없이 3열 사진 격자로 보여준다
     private var showsExerciseGrid: Bool {
         settingsManager.albumType == .exercise
@@ -137,6 +162,7 @@ struct ContentView: View {
     // 네이티브 내비게이션 바 타이틀
     private var navTitle: String {
         if showsExerciseGrid { return AlbumType.exercise.displayName }
+        if Platform.isMac, mac.section == .photos { return String(localized: "사진", comment: "Mac sidebar: meal photos as a grid") }
         if showsMomentsFeed { return AlbumType.diet.displayName }
         let f = DateFormatter()
         f.setLocalizedDateFormatFromTemplate("MMMdE")
@@ -156,8 +182,8 @@ struct ContentView: View {
                     Label(settingsManager.albumType.displayName, systemImage: settingsManager.albumType.symbolName)
                 }
             }
-            // 끼니 피드를 목록 ↔ 사진 격자로 바꿔 본다
-            if showsMomentsFeed {
+            // 끼니 피드를 목록 ↔ 사진 격자로 바꿔 본다 (Mac 은 사이드바의 식단 · 사진)
+            if showsMomentsFeed, !Platform.isMac {
                 Button {
                     withAnimation(.easeInOut(duration: 0.2)) { showsPhotoGrid.toggle() }
                 } label: {
@@ -168,14 +194,25 @@ struct ContentView: View {
                                     : Text("사진 격자로 보기", comment: "Toolbar button: show the meal feed as a photo grid"))
             }
             // 스탬프 · 물 · 카페인 · 먹은 양을 달력으로 돌아본다 (식단만)
-            if settingsManager.albumType == .diet {
-                Button { showingHabitCalendar = true } label: {
+            if settingsManager.albumType == .diet, !Platform.isMac {
+                Button { show(.calendar) } label: {
                     Image(systemName: "calendar")
                 }
                 .accessibilityLabel(Text("달력", comment: "Title: habit calendar"))
             }
             // 친구는 메뉴에 숨기지 않는다 — 받은 요청이 있으면 점으로 알린다
-            FriendsToolbarButton { showingFriends = true }
+            if !Platform.isMac {
+                FriendsToolbarButton { show(.friends) }
+            }
+            // Mac 은 통계 · 설정이 사이드바와 메뉴 막대에 있어, 남는 것은 리듬 카드 하나다
+            if Platform.isMac {
+                if showsMomentsFeed {
+                    Toggle(isOn: $showsRhythm.animation(.easeInOut(duration: 0.25))) {
+                        Label("최근 7일 식사 리듬", systemImage: "circle.grid.3x3")
+                    }
+                    .help(Text("최근 7일 식사 리듬"))
+                }
+            } else {
             Menu {
                 // 끼니 피드의 7일 리듬 카드 — 기본은 숨김, 고르면 꺼낸다
                 if showsMomentsFeed {
@@ -185,13 +222,14 @@ struct ContentView: View {
                 }
                 // 아이폰 듀오를 펴면 통계는 결과 쪽 판에 늘 서 있다
                 if !fold.isUnfolded {
-                    Button { showingStatistics = true } label: { Label("통계", systemImage: "chart.bar.fill") }
+                    Button { show(.stats) } label: { Label("통계", systemImage: "chart.bar.fill") }
                 }
-                Button { showingSettings = true } label: { Label("설정", systemImage: "gearshape.fill") }
+                Button { show(.settings) } label: { Label("설정", systemImage: "gearshape.fill") }
             } label: {
                 Image(systemName: "ellipsis.circle")
             }
             .accessibilityLabel("더 보기")
+            }
         }
     }
 
@@ -226,6 +264,82 @@ struct ContentView: View {
     }
 
     var body: some View {
+        if Platform.isMac { macRoot } else { phoneRoot }
+    }
+
+    // MARK: - Mac: 사이드바 + 고른 화면
+
+    private var macSections: [MacSection] {
+        // 운동 앨범은 늘 사진 격자라 '사진' 이 따로 없다
+        MacSection.allCases.filter { showsExerciseGrid ? $0 != .photos && $0 != .calendar : true }
+    }
+
+    private var macRoot: some View {
+        NavigationSplitView {
+            List(selection: $macSelection) {
+                ForEach(macSections) { section in
+                    if section == .meals {
+                        Label(settingsManager.albumType.displayName, systemImage: settingsManager.albumType.symbolName)
+                    } else {
+                        Label(section.title, systemImage: section.symbol)
+                    }
+                }
+            }
+            .listStyle(.sidebar)
+            .navigationTitle(Text(verbatim: RoutineCameraSpec.appName))
+            .navigationSplitViewColumnWidth(min: 170, ideal: 200, max: 260)
+        } detail: {
+            switch mac.section {
+            case .meals, .photos: mealScreen
+            case .calendar: NavigationStack { HabitCalendarView(mealStore: mealStore) }
+            case .stats: StatisticsView(mealStore: mealStore, showsDone: false)
+            case .friends: NavigationStack { FriendsView() }
+            }
+        }
+        .frame(minWidth: 760, minHeight: 520)
+        // Mac 은 모양을 따로 정하지 않은 버튼에 테두리 상자를 두른다. 이 앱의 버튼은 제 모양(카드 · 칩)을 그리므로 상자를 벗긴다
+        .buttonStyle(.borderless)
+        .onChange(of: macSelection) { _, picked in
+            if let picked, picked != mac.section { mac.section = picked }
+        }
+        #if DEBUG
+        // 검증용 훅은 식단 화면에 산다 — Mac 의 첫 화면은 통계라, 훅이 걸려 있으면 그 화면으로 먼저 간다
+        .onAppear {
+            let env = ProcessInfo.processInfo.environment
+            switch env["OPEN_SCREEN_FOR_TEST"] {
+            case "settings": mac.showingSettings = true
+            case "friends": mac.section = .friends
+            case "calendar": mac.section = .calendar
+            case "grid": mac.section = .photos
+            case "feed": mac.section = .meals
+            default: break
+            }
+            if env["OPEN_CAMERA_SHEET_FOR_TEST"] == "1" || env["OPEN_FIRST_DETAIL_FOR_TEST"] == "1" { mac.section = .meals }
+        }
+        #endif
+        // 사이드바의 식단 · 사진이 곧 목록 ↔ 격자다
+        .onChange(of: mac.section, initial: true) { _, section in
+            if macSelection != section { macSelection = section }
+            if section == .meals { showsPhotoGrid = false }
+            if section == .photos { showsPhotoGrid = true }
+        }
+        .onChange(of: settingsManager.albumType) { _, _ in
+            if !macSections.contains(mac.section) { mac.section = .meals }
+        }
+        // 알림을 눌러 들어온 기록 · 리포트는 식단 화면이 받는다
+        .onReceive(notificationManager.$requestedCameraMeal) { if $0 != nil { mac.section = .meals } }
+        .onReceive(notificationManager.$requestedWeeklyReport) { if $0 { mac.section = .meals } }
+        .onChange(of: MealRouter.shared.recordID) { _, id in if id != nil { mac.section = .meals } }
+        .sheet(isPresented: $mac.showingSettings) {
+            SettingsView(notificationManager: notificationManager, goalManager: goalManager, mealStore: mealStore, settingsManager: settingsManager)
+                .macSheet(width: 600, height: 680)
+        }
+    }
+
+    // MARK: - 아이폰
+
+    @ViewBuilder
+    private var phoneRoot: some View {
         // 아이폰 듀오를 펴면 고르는 쪽(가로면 왼쪽, 세로면 아래)에 끼니 기록, 결과 쪽(오른쪽, 위)에 통계.
         // 접혀 있거나 보통 아이폰이면 기록 화면만 — 지금 화면 그대로.
         FoldSplitView {
@@ -263,7 +377,7 @@ struct ContentView: View {
                         ExerciseGridView(mealStore: mealStore)
                     } else if settingsManager.useMomentsFeed {
                         // 순간 컬렉션 피드 (슬롯 없는 사진 일기)
-                        MomentsView(mealStore: mealStore, openCalendar: { showingHabitCalendar = true })
+                        MomentsView(mealStore: mealStore, openCalendar: { show(.calendar) })
                     } else {
                     ScrollView {
                         LazyVStack(spacing: 0, pinnedViews: []) {
@@ -325,11 +439,11 @@ struct ContentView: View {
                     }
                     // 스크린샷용: OPEN_SCREEN_FOR_TEST=stats|settings|friends 로 그 화면을 바로 연다
                     switch ProcessInfo.processInfo.environment["OPEN_SCREEN_FOR_TEST"] {
-                    case "stats": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { showingStatistics = true }
-                    case "settings": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { showingSettings = true }
-                    case "friends": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { showingFriends = true }
-                    case "grid": showsPhotoGrid = true
-                    case "calendar": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { showingHabitCalendar = true }
+                    case "stats": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { show(.stats) }
+                    case "settings": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { show(.settings) }
+                    case "friends": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { show(.friends) }
+                    case "grid": if Platform.isMac { mac.section = .photos } else { showsPhotoGrid = true }
+                    case "calendar": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { show(.calendar) }
                     // 프로 기능 화면: OPEN_SCREEN_FOR_TEST=mealMap|weeklyReport|pdfExport|bulkSave
                     case let raw?: if let tool = ProFeature(rawValue: raw) {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { openedProTool = tool }
@@ -406,7 +520,7 @@ struct ContentView: View {
                     // 친구 기록 알림을 눌러 들어오면 친구 화면을 연다
                     guard requested else { return }
                     notificationManager.requestedFriendsScreen = false
-                    showingFriends = true
+                    show(.friends)
                 }
                 .onChange(of: MealRouter.shared.recordID, initial: true) { _, id in
                     // Siri · Spotlight 에서 식사 기록을 누르면 그 기록을 연다 (식단 기록이라 식단 앨범으로)
@@ -462,7 +576,7 @@ struct ContentView: View {
             .navigationDestination(isPresented: $showingFriends) {
                 FriendsView()
             }
-            .onChange(of: showingSettings) { oldValue, newValue in
+            .onChange(of: settingsOpen) { oldValue, newValue in
                 // 설정 창이 닫힐 때 dateList 재초기화
                 if oldValue == true && newValue == false {
                     // 상태 초기화
@@ -528,9 +642,17 @@ struct ContentView: View {
                     mealStore: mealStore,
                     selectedPhotoType: $autoOpenPhotoType
                 )
+                .macSheet(width: 640, height: 640)
             }
             // 위젯 · 단축어로 마친 식사가 길게 재졌으면 앱을 열 때 묻는다
             .mealPaceConfirmation(mealStore)
+            // Mac ⌘N — 끼니 피드는 제 버튼과 같은 길로 받고(MomentsView), 격자 · 운동 화면은 여기서 지금 시각의 칸으로 연다
+            .onChange(of: mac.wantsNewRecord, initial: true) { _, wants in
+                guard wants, showsExerciseGrid || !settingsManager.useMomentsFeed else { return }
+                mac.wantsNewRecord = false
+                autoOpenPhotoType = .before
+                autoOpenMealType = mealStore.recordableMealType(at: Date())
+            }
         }
         }
     }

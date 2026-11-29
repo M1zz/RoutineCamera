@@ -506,7 +506,7 @@ struct EmptyMealFeedbackSheet: View {
     }
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
                 // 이모지 반응은 위에 모아 세고, 글은 시간순으로 쌓는다
                 FeedbackThreadView(

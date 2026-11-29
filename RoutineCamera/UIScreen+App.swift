@@ -21,6 +21,8 @@ extension FoldLayout {
     /// 목록 칸 크기를 잴 폭. 접혀 있으면 지금처럼 화면 폭, 아이폰 듀오를 폈으면 고르는 쪽 판 폭.
     /// 가로로 폈을 때 화면 폭으로 재면 칸이 접힌 선을 넘는다.
     var appWidth: CGFloat {
-        isUnfolded ? choosePaneSize.width : UIScreen.appWidth
+        // Mac 은 화면(모니터) 폭이 아니라 창 안의 한 단 폭으로 잰다 — 모니터 폭으로 재면 칸이 창보다 커진다
+        if Platform.isMac { return 640 }
+        return isUnfolded ? choosePaneSize.width : UIScreen.appWidth
     }
 }
