@@ -86,7 +86,7 @@ struct MealPhotoGrid<Header: View>: View {
             Color.clear
                 .aspectRatio(1, contentMode: .fit)
                 .overlay { thumbnail(record) }
-                .overlay(alignment: .topLeading) { dateBadge(record.date) }   // 사진 왼쪽 아래에는 날짜 도장이 새겨져 있어 위에 둔다
+                .overlay(alignment: .topLeading) { dateBadge(record) }   // 사진 왼쪽 아래에는 날짜 도장이 새겨져 있어 위에 둔다
                 .clipped()
                 .contentShape(Rectangle())
         }
@@ -124,14 +124,23 @@ struct MealPhotoGrid<Header: View>: View {
         }
     }
 
-    private func dateBadge(_ date: Date) -> some View {
-        Text(dateLabel(date))
-            .scaledFont(size: 12, weight: .semibold)
-            .foregroundColor(.white)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 3)
-            .background(Capsule().fill(Color.black.opacity(0.45)))
-            .padding(5)
+    /// 날짜. Mac 은 사진이 크고 한 화면에 여럿이라, 어느 끼니인지도 함께 적는다.
+    private func dateBadge(_ record: MealRecord) -> some View {
+        HStack(spacing: 5) {
+            if Platform.isMac && !isExercise {
+                Image(systemName: record.mealType.symbolName)
+                    .foregroundColor(record.mealType.symbolColor)
+                Text(verbatim: "\(record.mealType.displayName) · \(dateLabel(record.date))")
+            } else {
+                Text(dateLabel(record.date))
+            }
+        }
+        .scaledFont(size: 12, weight: .semibold)
+        .foregroundColor(.white)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 3)
+        .background(Capsule().fill(Color.black.opacity(Platform.isMac ? 0.6 : 0.45)))
+        .padding(5)
     }
 
     private func monthHeader(_ month: Date, count: Int) -> some View {

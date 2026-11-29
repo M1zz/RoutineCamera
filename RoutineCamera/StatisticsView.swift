@@ -391,6 +391,20 @@ struct MealTypeStatsView: View {
         return (recorded, denom, min(Double(recorded) / Double(denom), 1.0))
     }
 
+    /// 한 줄 = 한 끼니. 간식1 · 2 · 3… 은 저장용 구분이라 화면에서는 "간식" 한 줄로 모은다
+    /// (예전엔 똑같은 "간식" 줄이 셋 나왔다).
+    private var rows: [(meal: MealType, recorded: Int, ratio: Double)] {
+        var rows = [MealType.breakfast, .lunch, .dinner].map { meal -> (meal: MealType, recorded: Int, ratio: Double) in
+            let stats = getMealTypeStats(mealType: meal)
+            return (meal, stats.recorded, stats.ratio)
+        }
+        let snacks = MealType.snacks.map { getMealTypeStats(mealType: $0) }
+        let snackCount = snacks.reduce(0) { $0 + $1.recorded }
+        let days = max(snacks.first?.daysSoFar ?? 1, 1)
+        rows.append((.snack1, snackCount, min(Double(snackCount) / Double(days), 1.0)))
+        return rows
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("식사별 기록 (이번 달)")
@@ -399,42 +413,49 @@ struct MealTypeStatsView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
 
-            ForEach(MealType.standardCases, id: \.self) { mealType in
-                let stats = getMealTypeStats(mealType: mealType)
+            ForEach(rows, id: \.meal) { row in
+                let mealType = row.meal
 
-                VStack(spacing: 8) {
-                    HStack {
-                        Image(systemName: mealType.symbolName)
-                            .foregroundColor(mealType.symbolColor)
-                        Text(mealType.displayName)
-                            .fontWeight(.semibold)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                        Spacer()
-                        Text("\(stats.recorded)번")
-                            .fontWeight(.semibold)
-                            .foregroundColor(.secondary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                    }
+                HStack(spacing: 12) {
+                    // 끼니마다 제 색 동그라미 — 글자를 읽기 전에 어느 끼니인지 보인다
+                    Image(systemName: mealType.symbolName)
+                        .font(.body.weight(.semibold))
+                        .foregroundColor(.white)
+                        .frame(width: 34, height: 34)
+                        .background(Circle().fill(mealType.symbolColor))
 
-                    GeometryReader { geometry in
-                        ZStack(alignment: .leading) {
-                            RoundedRectangle(cornerRadius: 6)
-                                .fill(Color(.systemGray5))
-                                .frame(height: 8)
-
-                            // 신호등(빨강/주황/초록) 대신 식사 고유색으로 중립 표시
-                            RoundedRectangle(cornerRadius: 6)
-                                .fill(mealType.symbolColor.opacity(0.7))
-                                .frame(width: geometry.size.width * CGFloat(stats.ratio), height: 8)
+                    VStack(spacing: 6) {
+                        HStack {
+                            Text(mealType.displayName)
+                                .font(.headline)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                            Spacer()
+                            Text("\(row.recorded)번")
+                                .fontWeight(.semibold)
+                                .foregroundColor(.secondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
                         }
+
+                        GeometryReader { geometry in
+                            ZStack(alignment: .leading) {
+                                RoundedRectangle(cornerRadius: 6)
+                                    .fill(Color(.systemGray5))
+                                    .frame(height: 8)
+
+                                // 신호등(빨강/주황/초록) 대신 식사 고유색으로 중립 표시
+                                RoundedRectangle(cornerRadius: 6)
+                                    .fill(mealType.symbolColor.opacity(0.7))
+                                    .frame(width: geometry.size.width * CGFloat(row.ratio), height: 8)
+                            }
+                        }
+                        .frame(height: 8)
                     }
-                    .frame(height: 8)
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(mealType.displayName)
-                .accessibilityValue("이번 달 \(stats.recorded)번 기록")
+                .accessibilityValue("이번 달 \(row.recorded)번 기록")
             }
         }
         .padding(16)

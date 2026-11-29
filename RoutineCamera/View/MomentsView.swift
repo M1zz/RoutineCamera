@@ -168,6 +168,8 @@ struct MomentsView: View {
                             .padding(.horizontal, 16)
                             .padding(.vertical, 8)
                         }
+                    } else if Platform.isMac && !isExercise {
+                        macMealTable
                     } else {
                         List {
                             // 최근 7일 사진 띠 — 어제 사진 옆에 오늘 자리가 보인다. 누르면 달력
@@ -325,6 +327,119 @@ struct MomentsView: View {
         .buttonStyle(.plain)
         .accessibilityLabel(recordButtonTitle)
         .accessibilityHint("두 번 탭하여 사진으로 기록")
+    }
+
+    // MARK: - Mac: 끼니 표
+    //
+    // 넓은 창에서는 날짜가 한 줄, 그 안에 아침 · 점심 · 저녁 · 간식이 늘 같은 자리에 선다 — 어느 끼니인지는 자리로 안다.
+    // 남기지 않은 끼니는 그냥 비워 둔다(빈 칸 표시로 압박하지 않는다).
+
+    private static let macDayWidth: CGFloat = 92
+    private static let macMeals: [MealType] = [.breakfast, .lunch, .dinner]
+
+    private var macMealTable: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
+                VStack(spacing: 12) {
+                    WeekPhotoStrip(mealStore: mealStore, now: now, action: openCalendar)
+                    if showsCheckIn { DayCheckInCard(date: now) }
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+
+                Section {
+                    ForEach(mealStore.feedDays, id: \.day) { day in
+                        macDayRow(day.day, records: day.records)
+                        Divider().padding(.leading, 16)
+                    }
+                } header: {
+                    macColumnHeader
+                }
+            }
+        }
+    }
+
+    private var macColumnHeader: some View {
+        HStack(spacing: 12) {
+            Color.clear.frame(width: Self.macDayWidth, height: 1)
+            ForEach(Self.macMeals + [.snack1], id: \.self) { meal in
+                Label(meal.displayName, systemImage: meal.symbolName)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundColor(meal.symbolColor)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .background(.bar)
+        .accessibilityHidden(true)   // 칸마다 끼니 이름을 따로 읽어 준다
+    }
+
+    private func macDayRow(_ day: Date, records: [MealRecord]) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text(dayLabel(day))
+                .font(.headline)
+                .frame(width: Self.macDayWidth, alignment: .leading)
+            ForEach(Self.macMeals, id: \.self) { meal in
+                VStack(spacing: 8) {
+                    if let record = records.first(where: { $0.mealType == meal }) { macMealCell(record) }
+                }
+                .frame(maxWidth: .infinity, alignment: .top)
+            }
+            // 간식은 하루에 여러 번일 수 있다 — 이른 것부터 아래로 쌓는다
+            VStack(spacing: 8) {
+                ForEach(records.filter { $0.mealType.isSnack }.reversed()) { macMealCell($0) }
+            }
+            .frame(maxWidth: .infinity, alignment: .top)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+    }
+
+    private func macMealCell(_ record: MealRecord) -> some View {
+        NavigationLink {
+            PhotoDetailView(date: record.date, mealType: record.mealType, mealRecord: record,
+                            mealStore: mealStore, embedInNavigation: false)
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Color(.tertiarySystemBackground)
+                    .aspectRatio(4 / 3, contentMode: .fit)
+                    .overlay {
+                        if let data = record.thumbnailImageData {
+                            MealThumbnail(id: record.id, data: data, maxPixel: 640) { Color(.tertiarySystemBackground) }
+                        } else {
+                            Image(systemName: record.ateAll ? "checkmark.circle.fill" : record.mealType.symbolName)
+                                .scaledFont(size: 26)
+                                .foregroundColor(record.ateAll ? .green : record.mealType.symbolColor.opacity(0.6))
+                        }
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                HStack(spacing: 6) {
+                    if let t = record.capturedAt {
+                        Text(timeLabel(t)).font(.caption).foregroundColor(.secondary)
+                    }
+                    if let portion = record.portion, portion != .all {
+                        tag(LocalizedStringKey(portion.tagTitle), system: "chart.pie.fill", color: .purple)
+                    }
+                    if !(record.memo ?? "").isEmpty {
+                        tag("메모", system: "note.text", color: .orange)
+                    }
+                }
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            Button(role: .destructive) {
+                mealStore.deleteMeal(date: record.date, mealType: record.mealType)
+            } label: {
+                Label("삭제", systemImage: "trash")
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(dayLabel(record.date)), \(record.mealType.displayName)"))
     }
 
     // MARK: - 일자 헤더

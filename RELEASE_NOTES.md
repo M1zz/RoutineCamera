@@ -1,5 +1,182 @@
 # 릴리스 노트
 
+## 2026.49.1
+
+### 앱스토어 (한국어)
+
+Mac에서도 세끼를 쓸 수 있어요
+넓은 화면에서 통계를 한눈에 봐요
+식단 분석이 음식만 알아봐요
+분석이 이상하면 되돌릴 수 있어요
+
+### App Store (English)
+
+Sekki is now on Mac
+See your stats on a bigger screen
+Food analysis now names only food
+Undo an analysis that looks off
+
+### App Store (en-GB)
+
+Sekki is now on Mac
+See your stats on a bigger screen
+Food analysis now names only food
+Undo an analysis that looks off
+
+### App Store (zh-Hans)
+
+现在可以在 Mac 上使用了
+在大屏幕上一眼看清统计
+饮食分析只识别食物了
+分析结果不对时可以撤销
+
+### App Store (zh-Hant)
+
+現在可以在 Mac 上使用了
+在大螢幕上一眼看清統計
+飲食分析只辨識食物了
+分析結果不對時可以還原
+
+### App Store (Japanese)
+
+Macでも使えるようになりました
+大きな画面で統計をひと目で確認
+食事分析が食べ物だけを認識します
+分析が変なときは元に戻せます
+
+### App Store (Russian)
+
+Теперь приложение есть и на Mac
+Статистика на большом экране
+Анализ распознаёт только еду
+Неудачный анализ можно отменить
+
+### App Store (Spanish)
+
+Ahora también en Mac
+Tus estadísticas en pantalla grande
+El análisis solo reconoce comida
+Deshaz un análisis que no encaje
+
+### App Store (German)
+
+Jetzt auch auf dem Mac
+Statistiken auf dem großen Bildschirm
+Die Analyse erkennt nur noch Essen
+Unpassende Analyse rückgängig machen
+
+### App Store (French)
+
+Désormais disponible sur Mac
+Vos statistiques sur grand écran
+L’analyse ne reconnaît que les plats
+Annulez une analyse peu fiable
+
+### App Store (Italian)
+
+Ora disponibile anche su Mac
+Le statistiche sul grande schermo
+L’analisi riconosce solo il cibo
+Annulla un’analisi poco convincente
+
+### App Store (pt-BR)
+
+Agora também no Mac
+Suas estatísticas na tela grande
+A análise reconhece só comida
+Desfaça uma análise estranha
+
+### App Store (Thai)
+
+ใช้บน Mac ได้แล้ว
+ดูสถิติบนจอใหญ่ได้ในพริบตา
+การวิเคราะห์จะบอกเฉพาะอาหาร
+ผลดูแปลกก็เลิกทำได้
+
+### App Store (Vietnamese)
+
+Giờ đã có trên Mac
+Xem thống kê trên màn hình lớn
+Phân tích chỉ nhận diện món ăn
+Hoàn tác khi kết quả chưa đúng
+
+### App Store (Czech)
+
+Nově i na Macu
+Statistiky na velké obrazovce
+Analýza rozpozná jen jídlo
+Nepovedenou analýzu vrátíte zpět
+
+### App Store (Danish)
+
+Nu også på Mac
+Se din statistik på en stor skærm
+Analysen genkender kun mad
+Fortryd en analyse, der ser forkert ud
+
+### App Store (Greek)
+
+Τώρα και στο Mac
+Τα στατιστικά σας σε μεγάλη οθόνη
+Η ανάλυση αναγνωρίζει μόνο φαγητό
+Αναιρέστε μια ανάλυση που δεν ταιριάζει
+
+### App Store (Finnish)
+
+Nyt myös Macilla
+Tilastot isolla näytöllä
+Analyysi tunnistaa vain ruoan
+Kumoa analyysi, joka näyttää oudolta
+
+### App Store (Indonesian)
+
+Kini tersedia di Mac
+Lihat statistik di layar besar
+Analisis hanya mengenali makanan
+Urungkan analisis yang terasa aneh
+
+### App Store (Norwegian)
+
+Nå også på Mac
+Se statistikken på stor skjerm
+Analysen gjenkjenner bare mat
+Angre en analyse som ser rar ut
+
+### App Store (Dutch)
+
+Nu ook op de Mac
+Je statistieken op een groot scherm
+De analyse herkent alleen eten
+Herstel een analyse die niet klopt
+
+### App Store (Polish)
+
+Teraz także na Macu
+Statystyki na dużym ekranie
+Analiza rozpoznaje tylko jedzenie
+Cofnij analizę, która wygląda źle
+
+### App Store (Swedish)
+
+Nu även på Mac
+Se din statistik på stor skärm
+Analysen känner bara igen mat
+Ångra en analys som ser konstig ut
+
+### App Store (Turkish)
+
+Artık Mac’te de var
+İstatistiklerin büyük ekranda
+Analiz artık yalnızca yemeği tanıyor
+Tuhaf görünen analizi geri al
+
+### App Store (Arabic)
+
+متوفر الآن على Mac
+إحصاءاتك على شاشة أكبر
+التحليل يتعرّف على الطعام فقط
+تراجع عن تحليل لا يبدو صحيحًا
+
 ## 1.2.9
 
 ### 앱스토어 (한국어)
