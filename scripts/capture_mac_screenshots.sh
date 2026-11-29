@@ -87,8 +87,13 @@ for lang in "${LANGS[@]}"; do
       "$BIN" -AppleLanguages "($lang)" -AppleLocale "$(locale_for "$lang")" >/dev/null 2>&1 &
     pid=$!; disown $pid 2>/dev/null || true
     sleep "$WAIT"
-    osascript -e 'tell application "System Events" to set frontmost of (first process whose bundle identifier is "com.ysoup.RoutineCamera") to true' 2>/dev/null || true
-    sleep 1
+    # 창이 뒤에 있으면 사이드바 · 신호등이 흐리게 찍힌다 — 맨 앞에 온 것을 확인하고 찍는다
+    for _ in 1 2 3 4 5; do
+      osascript -e 'tell application "System Events" to set frontmost of (first process whose bundle identifier is "com.ysoup.RoutineCamera") to true' 2>/dev/null || true
+      sleep 1
+      front="$(osascript -e 'tell application "System Events" to get bundle identifier of first process whose frontmost is true' 2>/dev/null || true)"
+      [[ "$front" == "com.ysoup.RoutineCamera" ]] && break
+    done
     wid="$("$WORK/winid" "$pid")"
     [[ -n "$wid" ]] || { echo "   ❌ $name: 창을 못 찾음"; continue; }
     screencapture -x -o -l "$wid" "$OUT/$lang/$num-$name.png"
