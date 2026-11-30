@@ -42,6 +42,7 @@ struct SettingsView: View {
                 screenSection
                 displaySection
                 caredMealsSection
+                mealTimeSection
                 notificationSection
                 goalSection
                 photoSaveSection
@@ -169,6 +170,18 @@ struct SettingsView: View {
         }
     }
 
+    // MARK: - 식사 시간
+
+    /// 사진을 남길 때 어느 끼니로 넣을지 · 알림을 언제 보낼지 정하는 시각. 알림을 꺼도 늘 보인다.
+    @ViewBuilder private var mealTimeSection: some View {
+        Section(header: Text("끼니 시간"),
+                footer: Text("사진을 남기면 이 시간에 맞춰 끼니를 골라요. 오후 4시가 첫 끼니라면 아침을 오후 4시로 두세요. 자정을 넘겨도 돼요. 알림도 이 시간에 맞춰 와요.")) {
+            mealTimeRow("🌅 \(MealType.breakfast.displayName)", $notificationManager.breakfastTime)
+            mealTimeRow("☀️ \(MealType.lunch.displayName)", $notificationManager.lunchTime)
+            mealTimeRow("🌙 \(MealType.dinner.displayName)", $notificationManager.dinnerTime)
+        }
+    }
+
     // MARK: - 알림
 
     @ViewBuilder private var notificationSection: some View {
@@ -194,9 +207,6 @@ struct SettingsView: View {
                         (minutes == 0 ? Text("식사 시간 정각") : Text("\(minutes)분 전")).tag(minutes)
                     }
                 }
-                mealTimeRow("🌅 \(MealType.breakfast.displayName)", $notificationManager.breakfastTime)
-                mealTimeRow("☀️ \(MealType.lunch.displayName)", $notificationManager.lunchTime)
-                mealTimeRow("🌙 \(MealType.dinner.displayName)", $notificationManager.dinnerTime)
                 caption("이미 기록한 끼니는 알리지 않아요.")
             } else if !notificationManager.notificationsEnabled {
                 caption("알림 권한이 꺼져 있어요. 설정 앱 → 세끼 → 알림에서 허용하면 켤 수 있어요.")

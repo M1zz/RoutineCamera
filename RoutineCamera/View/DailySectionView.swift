@@ -113,31 +113,14 @@ struct DailySectionView: View {
         }
     }
 
-    // 현재 시간대에 맞는 주요 식사 타입 반환 (스크롤 위치용)
+    // 현재 시간대에 맞는 주요 식사 타입 반환 (스크롤 위치용) — 설정의 식사 시간 기준, 간식 시간이면 다음 끼니
     private func getCurrentPrimaryMeal() -> MealType {
-        let now = Date()
+        let manager = NotificationManager.shared
         let calendar = Calendar.current
-        let hour = calendar.component(.hour, from: now)
-        let minute = calendar.component(.minute, from: now)
-        let currentMinutes = hour * 60 + minute
-
-        let notificationManager = NotificationManager.shared
-        let lunchHour = calendar.component(.hour, from: notificationManager.lunchTime)
-        let lunchMinute = calendar.component(.minute, from: notificationManager.lunchTime)
-        let dinnerHour = calendar.component(.hour, from: notificationManager.dinnerTime)
-        let dinnerMinute = calendar.component(.minute, from: notificationManager.dinnerTime)
-
-        let lunchMinutes = lunchHour * 60 + lunchMinute
-        let dinnerMinutes = dinnerHour * 60 + dinnerMinute
-
-        // 현재 시간이 어느 시간대인지 판별
-        if currentMinutes < lunchMinutes {
-            return .breakfast
-        } else if currentMinutes < dinnerMinutes {
-            return .lunch
-        } else {
-            return .dinner
-        }
+        let schedule = MealSchedule(breakfast: MealSchedule.minute(of: manager.breakfastTime, calendar: calendar),
+                                    lunch: MealSchedule.minute(of: manager.lunchTime, calendar: calendar),
+                                    dinner: MealSchedule.minute(of: manager.dinnerTime, calendar: calendar))
+        return schedule.currentOrNextMainMeal(atMinute: MealSchedule.minute(of: Date(), calendar: calendar))
     }
 
     private func calculateLayout(isExerciseMode: Bool, cardCount: Int) -> (photoSize: CGFloat, spacing: CGFloat, cardPadding: CGFloat, cellHeight: CGFloat) {

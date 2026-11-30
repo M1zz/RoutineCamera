@@ -13,12 +13,15 @@ public enum MealTimeSuggestion {
     /// 기록 시각 제안.
     /// - 오늘, 지금 시간대의 끼니 → 지금
     /// - 그 외 → 그 날짜의 끼니 대표 시각 (아침 8시·점심 12시 …). 단 아직 오지 않은 시각이면 지금.
-    public static func capturedAt(day: Date, mealType: MealType, now: Date, calendar: Calendar = .current) -> Date {
-        if calendar.isDate(day, inSameDayAs: now), MealType.inferred(at: now, calendar: calendar) == mealType {
+    /// - 설정에서 식사 시간을 정했으면 아침 · 점심 · 저녁은 그 시각으로
+    public static func capturedAt(day: Date, mealType: MealType, now: Date, calendar: Calendar = .current,
+                                  schedule: MealSchedule? = MealSchedule.saved) -> Date {
+        if calendar.isDate(day, inSameDayAs: now), MealType.inferred(at: now, calendar: calendar, schedule: schedule) == mealType {
             return now
         }
         let start = calendar.startOfDay(for: day)
-        let typical = calendar.date(bySettingHour: mealType.typicalHour, minute: 0, second: 0, of: start) ?? start
+        let minutes = schedule?.minutes(of: mealType) ?? mealType.typicalHour * 60
+        let typical = calendar.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: start) ?? start
         return min(typical, now)
     }
 

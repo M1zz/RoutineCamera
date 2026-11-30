@@ -156764,6 +156764,316 @@
           }
         }
       }
+    },
+    "끼니 시간" : {
+      "comment" : "Settings section header: the user's usual breakfast / lunch / dinner clock times",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أوقات الوجبات"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Časy jídel"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Måltidstider"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essenszeiten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ώρες γευμάτων"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meal times"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meal times"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horarios de comida"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ateria-ajat"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heures des repas"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jam makan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orari dei pasti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "食事の時間"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끼니 시간"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Måltidstider"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etenstijden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pory posiłków"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horários das refeições"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время приёма пищи"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Måltidstider"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เวลามื้ออาหาร"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öğün saatleri"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giờ ăn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用餐时间"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用餐時間"
+          }
+        }
+      }
+    },
+    "사진을 남기면 이 시간에 맞춰 끼니를 골라요. 오후 4시가 첫 끼니라면 아침을 오후 4시로 두세요. 자정을 넘겨도 돼요. 알림도 이 시간에 맞춰 와요." : {
+      "comment" : "Settings footer under meal times",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عند حفظ صورة، تُحدَّد الوجبة حسب هذه الأوقات. إذا كانت وجبتك الأولى في الرابعة عصرًا، فاضبط الفطور على الرابعة عصرًا. لا بأس بأوقات بعد منتصف الليل. تصل التذكيرات أيضًا حسب هذه الأوقات."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Když uložíš fotku, jídlo se vybere podle těchto časů. Pokud první jídlo jíš v 16:00, nastav snídani na 16:00. Časy po půlnoci jsou v pořádku. Připomínky se jimi řídí také."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du gemmer et foto, vælges måltidet ud fra disse tider. Spiser du dit første måltid kl. 16, så sæt morgenmad til 16. Tider efter midnat er fine. Påmindelser følger også disse tider."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Speichern eines Fotos wird die Mahlzeit anhand dieser Zeiten gewählt. Ist deine erste Mahlzeit um 16 Uhr, stell das Frühstück auf 16 Uhr. Zeiten nach Mitternacht gehen auch. Erinnerungen richten sich ebenfalls danach."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Όταν αποθηκεύεις μια φωτογραφία, το γεύμα επιλέγεται με βάση αυτές τις ώρες. Αν το πρώτο σου γεύμα είναι στις 4 μ.μ., βάλε το πρωινό στις 4 μ.μ. Μετά τα μεσάνυχτα είναι εντάξει. Οι υπενθυμίσεις ακολουθούν επίσης αυτές τις ώρες."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you log a photo, the meal is picked from these times. If your first meal is at 4 PM, set breakfast to 4 PM. Times past midnight are fine. Reminders follow these times too."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you log a photo, the meal is picked from these times. If your first meal is at 4 pm, set breakfast to 4 pm. Times past midnight are fine. Reminders follow these times too."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al guardar una foto, la comida se elige según estos horarios. Si tu primera comida es a las 4 p. m., pon el desayuno a las 4 p. m. Puedes pasar de la medianoche. Los recordatorios también siguen estos horarios."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun tallennat kuvan, ateria valitaan näiden aikojen mukaan. Jos ensimmäinen ateriasi on klo 16, aseta aamiainen klo 16:een. Puolenyön jälkeiset ajat käyvät. Muistutukset tulevat myös näiden aikojen mukaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand tu enregistres une photo, le repas est choisi d'après ces heures. Si ton premier repas est à 16 h, règle le petit-déjeuner sur 16 h. Après minuit, ça marche aussi. Les rappels suivent aussi ces heures."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saat menyimpan foto, waktu makan dipilih berdasarkan jam-jam ini. Jika makan pertamamu pukul 16.00, atur sarapan ke 16.00. Lewat tengah malam juga boleh. Pengingat juga mengikuti jam ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando salvi una foto, il pasto viene scelto in base a questi orari. Se il tuo primo pasto è alle 16, imposta la colazione alle 16. Puoi andare oltre la mezzanotte. Anche i promemoria seguono questi orari."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を残すと、この時間に合わせて食事を選びます。最初の食事が午後4時なら、朝食を午後4時にしてください。深夜0時を過ぎても大丈夫です。通知もこの時間に合わせて届きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진을 남기면 이 시간에 맞춰 끼니를 골라요. 오후 4시가 첫 끼니라면 아침을 오후 4시로 두세요. 자정을 넘겨도 돼요. 알림도 이 시간에 맞춰 와요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du lagrer et bilde, velges måltidet ut fra disse tidene. Spiser du første måltid kl. 16, sett frokost til 16. Tider etter midnatt går fint. Påminnelser følger også disse tidene."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als je een foto bewaart, wordt de maaltijd gekozen op basis van deze tijden. Is je eerste maaltijd om 16:00, zet het ontbijt dan op 16:00. Na middernacht kan ook. Herinneringen volgen deze tijden ook."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy zapisujesz zdjęcie, posiłek jest wybierany według tych godzin. Jeśli pierwszy posiłek jesz o 16:00, ustaw śniadanie na 16:00. Godziny po północy też są w porządku. Przypomnienia również się do nich dostosują."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao registrar uma foto, a refeição é escolhida por estes horários. Se sua primeira refeição é às 16h, defina o café da manhã para 16h. Pode passar da meia-noite. Os lembretes também seguem estes horários."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда вы сохраняете фото, приём пищи выбирается по этому времени. Если первый приём пищи в 16:00, поставьте завтрак на 16:00. Можно и после полуночи. Напоминания тоже приходят по этому времени."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När du sparar ett foto väljs måltiden utifrån de här tiderna. Äter du första målet kl. 16, ställ frukosten på 16. Tider efter midnatt går bra. Påminnelser följer också tiderna."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อบันทึกรูป แอปจะเลือกมื้อตามเวลาเหล่านี้ ถ้ามื้อแรกของคุณคือ 4 โมงเย็น ให้ตั้งมื้อเช้าเป็น 4 โมงเย็น ตั้งเลยเที่ยงคืนก็ได้ การแจ้งเตือนก็จะมาตามเวลานี้ด้วย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoğraf kaydettiğinde öğün bu saatlere göre seçilir. İlk öğünün 16:00'daysa kahvaltıyı 16:00 yap. Gece yarısını geçen saatler de olur. Hatırlatmalar da bu saatlere göre gelir."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi lưu ảnh, bữa ăn được chọn theo các giờ này. Nếu bữa đầu tiên của bạn lúc 4 giờ chiều, hãy đặt bữa sáng lúc 4 giờ chiều. Qua nửa đêm cũng được. Lời nhắc cũng theo các giờ này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "记录照片时，会按这些时间判断是哪一餐。如果你的第一餐在下午4点，就把早餐设为下午4点。跨过午夜也可以。提醒也会按这些时间发送。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記錄照片時，會依這些時間判斷是哪一餐。如果你的第一餐在下午4點，就把早餐設為下午4點。跨過午夜也可以。提醒也會依這些時間送出。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

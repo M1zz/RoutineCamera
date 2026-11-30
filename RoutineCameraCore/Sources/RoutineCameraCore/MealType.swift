@@ -61,8 +61,14 @@ public enum MealType: String, CaseIterable, Codable, Identifiable, Sendable {
         }
     }
 
-    /// 촬영 시각으로 끼니 자동 추론 (아침 5~10 / 점심 11~15 / 저녁 16~21 / 그 외 간식)
-    public static func inferred(at date: Date = Date(), calendar: Calendar = .current) -> MealType {
+    /// 촬영 시각으로 끼니 자동 추론.
+    /// 설정에서 식사 시간을 정했으면 그 시각에 맞춘 시간대로 (MealSchedule),
+    /// 정한 적이 없으면 예전 고정 시간대 (아침 5~10 / 점심 11~15 / 저녁 16~21 / 그 외 간식)
+    public static func inferred(at date: Date = Date(), calendar: Calendar = .current,
+                                schedule: MealSchedule? = MealSchedule.saved) -> MealType {
+        if let schedule {
+            return schedule.mainMeal(atMinute: MealSchedule.minute(of: date, calendar: calendar)) ?? .snack1
+        }
         let hour = calendar.component(.hour, from: date)
         switch hour {
         case 5...10:  return .breakfast

@@ -39,6 +39,7 @@ class NotificationManager: ObservableObject {
     @Published var breakfastTime: Date {
         didSet {
             saveTime(breakfastTime, forKey: "breakfastTime")
+            saveMealSchedule()
             scheduleMealNotifications()
         }
     }
@@ -46,6 +47,7 @@ class NotificationManager: ObservableObject {
     @Published var lunchTime: Date {
         didSet {
             saveTime(lunchTime, forKey: "lunchTime")
+            saveMealSchedule()
             scheduleMealNotifications()
         }
     }
@@ -53,6 +55,7 @@ class NotificationManager: ObservableObject {
     @Published var dinnerTime: Date {
         didSet {
             saveTime(dinnerTime, forKey: "dinnerTime")
+            saveMealSchedule()
             scheduleMealNotifications()
         }
     }
@@ -111,6 +114,10 @@ class NotificationManager: ObservableObject {
         self.dinnerTime = NotificationManager.loadTime(forKey: "dinnerTime") ?? NotificationManager.createTime(hour: 18, minute: 0)
         self.mealRemindersEnabled = UserDefaults.standard.object(forKey: "mealRemindersEnabled") as? Bool ?? true
         self.reminderLeadMinutes = UserDefaults.standard.object(forKey: "mealReminderLeadMinutes") as? Int ?? 10
+
+        // 예전 버전에서 식사 시간을 고친 사람은 그 시각으로 끼니를 고르게 옮긴다 (고친 적 없으면 예전 시간대 그대로)
+        let customized = ["breakfastTime", "lunchTime", "dinnerTime"].contains { UserDefaults.standard.object(forKey: $0) != nil }
+        if customized, MealSchedule.saved == nil { saveMealSchedule() }
 
         checkNotificationStatus()
         registerNotificationCategories()
@@ -189,6 +196,15 @@ class NotificationManager: ObservableObject {
 
     private func saveTime(_ time: Date, forKey key: String) {
         UserDefaults.standard.set(time, forKey: key)
+    }
+
+    /// 사진을 남길 때 끼니를 고르는 기준 — 위젯 "다 먹음" 도 읽도록 App Group 에 둔다
+    private func saveMealSchedule() {
+        let calendar = Calendar.current
+        MealSchedule(breakfast: MealSchedule.minute(of: breakfastTime, calendar: calendar),
+                     lunch: MealSchedule.minute(of: lunchTime, calendar: calendar),
+                     dinner: MealSchedule.minute(of: dinnerTime, calendar: calendar))
+            .save(to: AppGroup.defaults)
     }
 
     // 알림 권한 확인 — 확인이 끝나면 식사 전 알림도 그 상태에 맞춰 다시 건다
