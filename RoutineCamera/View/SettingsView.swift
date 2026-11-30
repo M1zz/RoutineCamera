@@ -2,8 +2,11 @@
 //  SettingsView.swift
 //  RoutineCamera
 //
-//  설정 화면 — 위계별로 정돈: 요금제와 응원(맨 위) → 화면/기록 → 챙길 식사/알림 → 목표/저장 →
-//  계정 → 음식 분석 → 지원 → 개발용. 섹션마다 머리말을 단다.
+//  설정 화면 — 두 단계 위계.
+//  첫 화면: 요금제와 응원 → 기록(끼니 시간 · 알림 · 화면) → 사진(저장 · 날짜 도장 · 음식 분석)
+//          → 계정 · 공유(iCloud 백업 · 식단 공유 · 잠금) → 지원 → 개발용.
+//  줄마다 지금 값(켜짐 · 꺼짐 · 챙길 식사)이 오른쪽에 보이고, 세부 항목은 줄을 눌러 한 단계 안에서 고친다.
+//  설명 글은 따로 줄을 차지하지 않고 바로 위 항목에 붙는다 (사이 구분선 없음).
 //
 
 import SwiftUI
@@ -39,17 +42,9 @@ struct SettingsView: View {
             Form {
                 // 요금제 · 응원 · 선물을 한 칸에. 돈 이야기는 맨 위 여기에만 있다.
                 planSection
-                screenSection
-                displaySection
-                caredMealsSection
-                mealTimeSection
-                notificationSection
-                goalSection
-                photoSaveSection
-                photoStampSection
-                ICloudBackupSection()
-                accountSection
-                advancedSection
+                recordGroup
+                photoGroup
+                accountGroup
                 supportSection
                 #if DEBUG
                 devSection
@@ -73,18 +68,99 @@ struct SettingsView: View {
                 }
             }
             .onAppear { nicknameDraft = settingsManager.displayNickname }
-            .proPaywall(isPresented: $showingPaywall, lead: paywallLead)
-            .manageSubscriptionsSheet(isPresented: $showingManageSubscription)
-            .alert("알림이 꺼져 있어요", isPresented: $friendManager.notificationsDenied) {
-                Button("설정 열기") {
-                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-                }
-                Button("닫기", role: .cancel) {}
-            } message: {
-                Text("설정 ▸ 세끼 ▸ 알림을 켜야 친구 소식을 받을 수 있어요.")
-            }
             .onDisappear { commitNickname() }
         }
+        // 시트 · 알림은 스택에 건다 — 안쪽 화면(알림 등)에 들어가 있어도 뜨게
+        .proPaywall(isPresented: $showingPaywall, lead: paywallLead)
+        .manageSubscriptionsSheet(isPresented: $showingManageSubscription)
+        .alert("알림이 꺼져 있어요", isPresented: $friendManager.notificationsDenied) {
+            Button("설정 열기") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
+            Button("닫기", role: .cancel) {}
+        } message: {
+            Text("설정 ▸ 세끼 ▸ 알림을 켜야 친구 소식을 받을 수 있어요.")
+        }
+    }
+
+    // MARK: - 첫 화면의 묶음
+
+    /// 기록: 언제 먹는지 · 무엇을 알릴지 · 어떻게 보일지
+    @ViewBuilder private var recordGroup: some View {
+        Section(header: Text("기록 설정", comment: "Settings group header: meal times, reminders and home screen layout")) {
+            linkRow("끼니 시간", systemImage: "clock", value: caredMealsSummary) {
+                caredMealsSection
+                mealTimeSection
+            }
+            linkRow("알림", systemImage: "bell",
+                    value: onOff(notificationManager.notificationsEnabled && notificationManager.mealRemindersEnabled)) {
+                notificationSection
+            }
+            linkRow("화면", systemImage: "rectangle.grid.1x2") {
+                screenSection
+                displaySection
+                goalSection
+            }
+        }
+    }
+
+    /// 사진: 어디에 저장하고 무엇을 새기고 무엇을 알아볼지
+    @ViewBuilder private var photoGroup: some View {
+        Section(header: Text("사진"),
+                footer: Text("사진 속 음식을 휴대폰 안에서 알아보고 기록에 이름표를 붙입니다. 사진은 밖으로 나가지 않아요.")) {
+            linkRow("사진 저장", systemImage: "square.and.arrow.down") {
+                photoSaveSection
+            }
+            linkRow("사진 날짜 도장", systemImage: "calendar", value: onOff(settingsManager.photoStampEnabled)) {
+                photoStampSection
+            }
+            foodAnalysisRows
+        }
+    }
+
+    /// 계정 · 공유: 내 기록이 어디에 보관되고 누구에게 보이는지
+    @ViewBuilder private var accountGroup: some View {
+        Section(header: Text("계정 · 공유")) {
+            ICloudBackupRow()
+            linkRow("내 식단 공유", systemImage: "person.2", value: onOff(settingsManager.shareMealsToCloud)) {
+                accountSection
+            }
+            appLockToggle
+        }
+    }
+
+    /// 안쪽 화면으로 들어가는 한 줄: 아이콘 · 이름 · (지금 값)
+    private func linkRow<Content: View>(_ title: LocalizedStringKey, systemImage: String, value: Text? = nil,
+                                        @ViewBuilder content: @escaping () -> Content) -> some View {
+        NavigationLink {
+            Form { content() }
+                .navigationTitle(title)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItemGroup(placement: .keyboard) {
+                        Spacer()
+                        Button("완료", systemImage: "checkmark") {
+                            commitNickname()
+                            isNicknameFocused = false
+                        }
+                    }
+                }
+        } label: {
+            SettingsValueRow(title: title, systemImage: systemImage, value: value)
+        }
+    }
+
+    private func onOff(_ isOn: Bool) -> Text {
+        isOn ? Text("켜짐") : Text("꺼짐")
+    }
+
+    /// 챙기기로 한 끼니 이름 (아침 · 점심 · 저녁). 하나도 없으면 값 없이
+    private var caredMealsSummary: Text? {
+        let names = [MealType.breakfast, .lunch, .dinner]
+            .filter { settingsManager.caredMeals.contains($0) }
+            .map(\.displayName)
+        guard !names.isEmpty else { return nil }
+        return Text(names.joined(separator: String(localized: "·", comment: "Separator between meal names in a short list, e.g. 아침·점심")))
     }
 
     private func commitNickname() {
@@ -118,20 +194,24 @@ struct SettingsView: View {
 
             Toggle("헤더에 종류 전환 버튼", isOn: $settingsManager.showAlbumSwitcher)
 
-            // 앱 잠금 — 프로가 아니면 켜려 할 때 페이월
-            Toggle(isOn: Binding(
-                get: { settingsManager.appLockEnabled && subscription.allows(.appLock) },
-                set: { on in
-                    if on && !subscription.allows(.appLock) {
-                        paywallLead = .appLock
-                        showingPaywall = true
-                    } else {
-                        settingsManager.appLockEnabled = on
-                    }
+        }
+    }
+
+    // 앱 잠금 — 내 기록을 누가 볼 수 있는지의 일이라 계정 · 공유 묶음에 둔다
+    @ViewBuilder private var appLockToggle: some View {
+        // 앱 잠금 — 프로가 아니면 켜려 할 때 페이월
+        Toggle(isOn: Binding(
+            get: { settingsManager.appLockEnabled && subscription.allows(.appLock) },
+            set: { on in
+                if on && !subscription.allows(.appLock) {
+                    paywallLead = .appLock
+                    showingPaywall = true
+                } else {
+                    settingsManager.appLockEnabled = on
                 }
-            )) {
-                Label("\(AppLockAuthenticator.biometryName) 잠금", systemImage: "lock.fill")
             }
+        )) {
+            Label("\(AppLockAuthenticator.biometryName) 잠금", systemImage: "lock.fill")
         }
     }
 
@@ -236,7 +316,7 @@ struct SettingsView: View {
                     Button("다시 등록") {
                         friendManager.syncFriendMealSubscriptions()
                     }
-                    .scaledFont(size: 14)
+                    .font(.body)
                 }
             case .ready, .unknown:
                 caption("친구가 사진을 올리면 알려 드려요. 한 친구가 여러 끼를 한꺼번에 올려도 알림은 하나로 모아요.")
@@ -257,31 +337,31 @@ struct SettingsView: View {
                 case .ready:
                     Label("켜짐", systemImage: "checkmark.circle.fill")
                         .labelStyle(.titleAndIcon)
-                        .scaledFont(size: 14)
+                        .font(.body)
                         .foregroundColor(.green)
                 case .registering:
                     ProgressView().scaleEffect(0.7)
                 case .failed:
                     Label("꺼짐", systemImage: "exclamationmark.triangle.fill")
                         .labelStyle(.titleAndIcon)
-                        .scaledFont(size: 14)
+                        .font(.body)
                         .foregroundColor(.orange)
                 case .unknown:
                     Text("확인 중")
-                        .scaledFont(size: 14)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
             }
 
             if case .failed(let reason) = friendManager.pushSubscriptionState {
                 Text(reason)
-                    .scaledFont(size: 12)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Button("다시 등록") {
                     friendManager.retryFeedbackSubscription()
                 }
-                .scaledFont(size: 14)
+                .font(.body)
             }
         }
         .accessibilityElement(children: .combine)
@@ -492,12 +572,10 @@ struct SettingsView: View {
 
     // MARK: - 음식 분석 (기기 안에서 무료)
 
-    @ViewBuilder private var advancedSection: some View {
-        Section(header: Text("음식 분석")) {
-            Toggle(isOn: $settingsManager.autoFoodAnalysis) {
-                Label("찍으면 음식 자동 분석", systemImage: "sparkles")
-            }
-            caption("사진 속 음식을 휴대폰 안에서 알아보고 기록에 이름표를 붙입니다. 사진은 밖으로 나가지 않아요.")
+    /// 토글 하나뿐이라 안쪽 화면 없이 첫 화면 사진 묶음에 바로 둔다 (설명은 묶음 아래 글로)
+    @ViewBuilder private var foodAnalysisRows: some View {
+        Toggle(isOn: $settingsManager.autoFoodAnalysis) {
+            Label("찍으면 음식 자동 분석", systemImage: "sparkles")
         }
     }
 
@@ -548,9 +626,10 @@ struct SettingsView: View {
 
     private func caption(_ text: Text) -> some View {
         text
-            .font(.caption)
+            .font(.body)
             .foregroundColor(.secondary)
             .fixedSize(horizontal: false, vertical: true)   // 길어도 줄여 자르지 않고 다 보이게
+            .listRowSeparator(.hidden, edges: .top)         // 바로 위 항목의 설명 — 사이에 선을 긋지 않는다
     }
 }
 
@@ -614,15 +693,49 @@ private struct SettingsGiftView: View {
 
 // MARK: - iCloud 백업
 
+/// 첫 화면의 한 줄: 아이콘 · 이름 · 오른쪽에 지금 값
+private struct SettingsValueRow: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+    let value: Text?
+
+    var body: some View {
+        LabeledContent {
+            if let value {
+                value.lineLimit(1)
+            }
+        } label: {
+            Label(title, systemImage: systemImage)
+        }
+    }
+}
+
+/// 첫 화면의 iCloud 백업 줄 — 켜짐 · 꺼짐이 보이고, 누르면 백업 화면
+private struct ICloudBackupRow: View {
+    @ObservedObject private var sync = MealCloudSync.shared
+
+    var body: some View {
+        NavigationLink {
+            Form { ICloudBackupSection() }
+                .navigationTitle("iCloud 백업")
+                .navigationBarTitleDisplayMode(.inline)
+        } label: {
+            SettingsValueRow(title: "iCloud 백업", systemImage: "icloud",
+                             value: sync.isEnabled ? Text("켜짐") : Text("꺼짐"))
+        }
+    }
+}
+
 private struct ICloudBackupSection: View {
     @ObservedObject private var sync = MealCloudSync.shared
 
     var body: some View {
-        Section(header: Text("iCloud 백업")) {
+        Section {
             Toggle("기록과 사진을 iCloud에 보관", isOn: $sync.isEnabled)
             Text("앱을 지우거나 기기를 바꿔도 같은 iCloud 계정이면 기록이 돌아와요. iCloud 저장 공간을 사용하며, 친구에게는 보이지 않아요.")
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+                .listRowSeparator(.hidden, edges: .top)
             if let statusText {
                 statusText
                     .foregroundColor(.secondary)
