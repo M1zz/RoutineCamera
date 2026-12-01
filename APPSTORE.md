@@ -81,7 +81,7 @@ Snap meals, keep your streak
 
 ### 키워드
 
-meals diary,mindful eating,intuitive eating,accountability,plate,what i eat,photo journal,eating
+mindful,intuitive,eating,accountability,journal,tracker,diet,healthy,breakfast,lunch,dinner,habit
 
 ### 프로모션 텍스트
 
@@ -285,7 +285,7 @@ Sekki：照片飲食日記
 
 ### 키워드
 
-減肥,瘦身,健康,三餐,便當,打卡,習慣,體重,健身,運動,宵夜,點心,食物,營養,外食,自煮,紀錄,追蹤,美食,食記,早餐,午餐,晚餐,相簿,提醒,小工具,好友,成就,減脂,體態,吃什麼,健康管理
+減肥,瘦身,健康,三餐,便當,打卡,習慣,體重,健身,運動,宵夜,點心,食物,營養,外食,自煮,紀錄,追蹤,美食,食記,早餐,午餐,相簿,提醒,小工具,好友,成就,減脂,體態,吃什麼,健康管理
 
 ### 프로모션 텍스트
 
@@ -898,7 +898,7 @@ Chụp một tấm, giữ chuỗi ngày
 
 ### 키워드
 
-giảm cân,thực đơn,thói quen,sức khỏe,theo dõi,bữa sáng,bữa trưa,bữa tối,tập luyện,bạn bè,kiêng
+giảm cân,thực đơn,thói quen,sức khỏe,theo dõi,bữa sáng,bữa trưa,bữa tối,tập luyện,bạn bè,kiêng,calo
 
 ### 프로모션 텍스트
 
@@ -1578,7 +1578,7 @@ Sekki: Yemek Fotoğraf Günlüğü
 
 ### 키워드
 
-diyet,kalori,beslenme,alışkanlık,kilo,sağlıklı,kahvaltı,öğle,akşam,atıştırmalık,spor,egzersiz
+diyet,kalori,beslenme,alışkanlık,kilo,sağlıklı,kahvaltı,öğle,akşam,atıştırmalık,spor,egzersiz,fit
 
 ### 프로모션 텍스트
 
