@@ -30,6 +30,7 @@ struct ContentView: View {
     /// 시트로 연 프로 기능 화면 (주간 리포트 알림 등)
     @State private var openedProTool: ProFeature?
     @State private var showingCaredMealsPrompt = false // 첫 실행: 챙길 식사 물어보기
+    @State private var showingUpgradeNudge = false // 일곱 끼째에 한 번: 자세한 통계로 돌아보기 (→ MealRecordStore.upgradeNudge)
     @State private var autoOpenMealType: MealType? = nil // 자동으로 열 식사 타입
     @State private var openedMealRecord: MealRecord? = nil // Siri · Spotlight 에서 누른 식사 기록
     @State private var autoOpenPhotoType: MealPhotoView.PhotoType = .before // 자동으로 열 사진 타입
@@ -648,6 +649,11 @@ struct ContentView: View {
                         lead: ProcessInfo.processInfo.environment["OPEN_PAYWALL_LEAD_FOR_TEST"].flatMap(ProFeature.init(rawValue:)))
             // App Store 이벤트의 링크(<번들 ID>://paywall)로 열리면 요금제를 띄운다 (LeeoKit).
             .leeoPaywallLink(isPresented: $showingPaywallForTest)
+            // 일곱 끼째 — 카메라가 닫힌 뒤에 띄운다(시트 위에 시트를 올리지 않게).
+            // 식사 시간을 묻는 창이 떠 있으면 카메라가 남아 있으니, 그 물음이 끝난 뒤에 띄운다.
+            .onChange(of: mealStore.upgradeNudge) { _, _ in presentUpgradeNudgeIfDue() }
+            .onChange(of: mealStore.paceToConfirm == nil) { _, _ in presentUpgradeNudgeIfDue() }
+            .proPaywall(isPresented: $showingUpgradeNudge, lead: .insights)
             .sheet(isPresented: $showingCaredMealsPrompt) {
                 CaredMealsPromptView()
             }
@@ -673,6 +679,15 @@ struct ContentView: View {
                 autoOpenMealType = mealStore.recordableMealType(at: Date())
             }
         }
+        }
+    }
+
+    private func presentUpgradeNudgeIfDue() {
+        guard mealStore.upgradeNudge, mealStore.paceToConfirm == nil else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            guard mealStore.upgradeNudge, mealStore.paceToConfirm == nil else { return }
+            mealStore.markUpgradeNudgeShown()
+            showingUpgradeNudge = true
         }
     }
 }

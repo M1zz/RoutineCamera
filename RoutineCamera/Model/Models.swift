@@ -298,6 +298,31 @@ class MealRecordStore: ObservableObject {
         MealStampBackingStore.shared.save(stampBacking, for: saved.id, kind: isBefore ? "before" : "after")
         LeeoAnalyticsCenter.track(.custom(name: "meal_photo_saved", parameters: [:]))
         AchievementManager.shared.checkAndUnlockAchievements(mealStore: self)
+        countTowardUpgradeNudge()
+    }
+
+    // MARK: - 일곱 끼째에 한 번 권하기
+
+    /// 무료로 쓰는 사람이 사진을 일곱 번 남기면 한 번 요금제를 보여 준다. 닫으면 다시 띄우지 않는다.
+    /// 유료 기능이 모두 사진 찍는 흐름 바깥(통계 · 달력 · 설정)에 있어, 30일 동안 4,508명이 받았는데
+    /// 요금제를 본 것이 47번뿐이었다(허브 잠재력 탭, 2026-12-02). 일주일치가 모인 때가 돌아볼 마음이 생기는 때다.
+    @Published var upgradeNudge = false
+    static let upgradeNudgeAt = 7
+    private static let nudgeCountKey = "upgradeNudge.mealCount"
+    private static let nudgeShownKey = "upgradeNudge.shown"
+
+    private func countTowardUpgradeNudge() {
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: Self.nudgeShownKey), SubscriptionManager.shared.tier == nil else { return }
+        let count = defaults.integer(forKey: Self.nudgeCountKey) + 1
+        defaults.set(count, forKey: Self.nudgeCountKey)
+        if count >= Self.upgradeNudgeAt { upgradeNudge = true }
+    }
+
+    /// 요금제를 실제로 띄운 때 부른다 — 그 뒤로는 세지 않는다.
+    func markUpgradeNudgeShown() {
+        UserDefaults.standard.set(true, forKey: Self.nudgeShownKey)
+        upgradeNudge = false
     }
 
     // MARK: - 날짜 · 시각 바꾸기
