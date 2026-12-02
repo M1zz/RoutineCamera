@@ -25,6 +25,16 @@ final class MealTimeSuggestionTests: XCTestCase {
                        date(19, 12))
     }
 
+    /// 오후 3시 반에 간식을 남기면 오전 10시(간식1 대표 시각)가 아니라 지금
+    func testCapturedAt_snackToday_isNow() {
+        let now = date(19, 15, 30)
+        for snack in [MealType.snack1, .snack2, .snack3, .snack4] {
+            XCTAssertEqual(MealTimeSuggestion.capturedAt(day: now, mealType: snack, now: now, calendar: calendar, schedule: nil), now)
+        }
+        let schedule = MealSchedule(breakfast: 7 * 60, lunch: 12 * 60, dinner: 18 * 60)
+        XCTAssertEqual(MealTimeSuggestion.capturedAt(day: now, mealType: .snack1, now: now, calendar: calendar, schedule: schedule), now)
+    }
+
     func testCapturedAt_pastDay_isTypicalHour() {
         let now = date(19, 9)
         XCTAssertEqual(MealTimeSuggestion.capturedAt(day: date(17, 0), mealType: .dinner, now: now, calendar: calendar),
