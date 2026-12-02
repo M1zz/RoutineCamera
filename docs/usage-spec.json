@@ -7,7 +7,9 @@
   "appId": "com.ysoup.RoutineCamera",
   "appName": "세끼",
   "eventLabels": {
-    "meal_photo_saved": "식사 사진 기록"
+    "meal_photo_saved": "식사 사진 기록",
+    "onboarding_completed": "첫 실행 안내 끝까지 봄",
+    "onboarding_skipped": "첫 실행 안내 건너뜀"
   },
   "release": {
     "coreAction": {
@@ -17,6 +19,6 @@
       ],
       "note": "먹은 끼니를 사진으로 남겨야 하루 세끼 기록이 쌓이기 시작한다."
     },
-    "onboarding": false
+    "onboarding": true
   }
 }
