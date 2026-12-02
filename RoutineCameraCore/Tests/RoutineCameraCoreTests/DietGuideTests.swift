@@ -264,4 +264,35 @@ final class DietGuideTests: XCTestCase {
         // "X로 시작하는 글" 은 등급이 아니다
         XCTAssertNil(DietGuide.leadingGrade("Xylitol 껌"))
     }
+
+    // MARK: 추천 식단 (요청 "기본값을 좀 제공해줘", 2026-12-02)
+
+    func testPresetsGiveSomethingForEveryMeal() {
+        XCTAssertEqual(Set(DietGuidePreset.all.map(\.id)).count, DietGuidePreset.all.count)
+        for preset in DietGuidePreset.all {
+            for language in ["ko", "en", "ja"] {
+                let name = "\(preset.id)/\(language)"
+                let guide = DietGuide.parse(preset.body(language: language))
+                XCTAssertFalse(guide.isEmpty, name)
+                XCTAssertFalse(preset.title(language: language).isEmpty, name)
+                for meal in [MealType.breakfast, .lunch, .dinner, .snack1] {
+                    let hint = guide.hints(for: meal).first(where: { !$0.isCaution })
+                    XCTAssertNotNil(hint, "\(name) \(meal)")
+                }
+                XCTAssertFalse(guide.reminders.isEmpty, name)
+                XCTAssertFalse(guide.sections.contains { $0.blocks.isEmpty }, name)
+            }
+        }
+    }
+
+    func testPresetSectionKinds() {
+        let ko = DietGuide.parse(DietGuidePreset.all[0].body(language: "ko"))
+        XCTAssertEqual(ko.sections.map(\.kind), [.avoid, .limit, .eat, .plan])
+        let en = DietGuide.parse(DietGuidePreset.all[0].body(language: "en"))
+        XCTAssertEqual(en.sections.map(\.kind), [.avoid, .limit, .eat, .plan])
+        // 영어 낱말 머리: "Meat" 은 먹으라는 섹션이 아니다
+        XCTAssertEqual(DietGuide.kind(ofTitle: "🥩 Meat & Fish"), .other)
+        XCTAssertEqual(DietGuide.kind(ofTitle: "Eat more"), .eat)
+        XCTAssertEqual(DietGuide.kind(ofTitle: "Unless"), .other)
+    }
 }

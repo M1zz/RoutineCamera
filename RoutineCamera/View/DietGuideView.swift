@@ -152,6 +152,7 @@ struct DietGuideView: View {
     @ObservedObject private var store = DietGuideStore.shared
     @ObservedObject private var notificationManager = NotificationManager.shared
     @State private var editorDraft: EditorDraft?
+    @State private var showingPresets = false
 
     /// 편집기를 열 때 처음 넣어 둘 글
     struct EditorDraft: Identifiable {
@@ -184,6 +185,17 @@ struct DietGuideView: View {
             if store.hasGuide {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
+                        showingPresets = true
+                    } label: {
+                        Label {
+                            Text("추천 식단", comment: "Button/title: ready-made diet guides to pick from")
+                        } icon: {
+                            Image(systemName: "books.vertical")
+                        }
+                    }
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
                         editorDraft = EditorDraft(text: store.text)
                     } label: {
                         Label("편집", systemImage: "pencil")
@@ -191,6 +203,17 @@ struct DietGuideView: View {
                 }
             }
         }
+        .sheet(isPresented: $showingPresets) {
+            DietGuidePresetPicker()
+        }
+        #if DEBUG
+        .onAppear {
+            // 검증용: OPEN_DIET_PRESETS_FOR_TEST=1 이면 추천 식단을 바로 연다
+            if ProcessInfo.processInfo.environment["OPEN_DIET_PRESETS_FOR_TEST"] == "1" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { showingPresets = true }
+            }
+        }
+        #endif
         .sheet(item: $editorDraft) { draft in
             DietGuideEditor(initialText: draft.text, canDelete: store.hasGuide, startsInPreview: draft.startsInPreview)
         }
@@ -276,6 +299,21 @@ struct DietGuideView: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 VStack(spacing: 12) {
+                    // 받아 온 식단이 없어도 목표만 고르면 시작할 수 있게
+                    Button {
+                        showingPresets = true
+                    } label: {
+                        Label {
+                            Text("추천 식단에서 고르기", comment: "Diet guide empty state button: pick a ready-made diet guide")
+                        } icon: {
+                            Image(systemName: "books.vertical")
+                        }
+                        .frame(maxWidth: 260)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.large)
+
                     PasteButton(payloadType: String.self) { strings in
                         let pasted = strings.joined(separator: "\n")
                         _Concurrency.Task { @MainActor in
@@ -808,5 +846,117 @@ struct DietGuideEditor: View {
             }
             .interactiveDismissDisabled(draft != store.text)
         }
+    }
+}
+
+// MARK: - 추천 식단
+
+/// 지금 앱이 쓰는 언어 ("ko", "en", "ja" …) — 추천 식단 본문은 한국어 · 영어 두 벌
+private var presetLanguage: String {
+    Bundle.main.preferredLocalizations.first ?? "en"
+}
+
+struct DietGuidePresetPicker: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(DietGuidePreset.all) { preset in
+                        NavigationLink {
+                            DietGuidePresetPreview(preset: preset) { dismiss() }
+                        } label: {
+                            HStack(alignment: .top, spacing: 14) {
+                                Text(verbatim: preset.emoji)
+                                    .font(.title)
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(verbatim: preset.title(language: presetLanguage))
+                                        .font(.headline)
+                                    Text(verbatim: preset.summary(language: presetLanguage))
+                                        .foregroundStyle(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                            .padding(.vertical, 4)
+                        }
+                    }
+                } footer: {
+                    disclaimer
+                }
+            }
+            .navigationTitle(Text("추천 식단"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("취소", systemImage: "xmark") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private var disclaimer: some View {
+        Text("일반적인 건강 식단 예시예요. 병원에서 받은 식단이나 지시가 있으면 그것을 먼저 따르세요.",
+             comment: "Diet guide presets disclaimer: these are general examples, follow your doctor's instructions first")
+            .font(.body)
+    }
+}
+
+/// 추천 식단 하나를 미리 보고 "이 식단 쓰기"
+private struct DietGuidePresetPreview: View {
+    let preset: DietGuidePreset
+    let done: () -> Void
+    @ObservedObject private var store = DietGuideStore.shared
+    @State private var confirming = false
+
+    private var body_: String { preset.body(language: presetLanguage) }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("일반적인 건강 식단 예시예요. 병원에서 받은 식단이나 지시가 있으면 그것을 먼저 따르세요.")
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 4)
+                DietGuideContent(guide: DietGuide.parse(body_))
+            }
+            .padding(16)
+        }
+        .background(Color(.systemGroupedBackground))
+        .navigationTitle(Text(verbatim: preset.title(language: presetLanguage)))
+        .navigationBarTitleDisplayMode(.inline)
+        .safeAreaInset(edge: .bottom) {
+            Button {
+                if store.hasGuide { confirming = true } else { use(append: false) }
+            } label: {
+                Text("이 식단 쓰기", comment: "Diet guide preset button: use this ready-made guide")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+            .controlSize(.large)
+            .padding(.horizontal, 16)
+            .padding(.bottom, 8)
+        }
+        .confirmationDialog(Text("이미 가이드가 있어요", comment: "Diet guide preset dialog title: a guide already exists"),
+                            isPresented: $confirming, titleVisibility: .visible) {
+            Button {
+                use(append: true)
+            } label: {
+                Text("지금 가이드 아래에 덧붙이기", comment: "Diet guide preset: add below the current guide")
+            }
+            Button(role: .destructive) {
+                use(append: false)
+            } label: {
+                Text("지금 가이드를 바꾸기", comment: "Diet guide preset: replace the current guide")
+            }
+        }
+    }
+
+    private func use(append: Bool) {
+        store.save(append ? store.text + "\n\n" + body_ : body_)
+        done()
     }
 }

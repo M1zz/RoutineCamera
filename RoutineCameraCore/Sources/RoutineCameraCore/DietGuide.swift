@@ -390,7 +390,20 @@ extension DietGuide {
     /// 제목의 성격. 앞의 이모지가 가장 확실하고, 없으면 낱말로 본다 (먹지 말 것을 먹을 것보다 먼저 본다)
     public static func kind(ofTitle title: String) -> Kind {
         let t = title.lowercased()
-        func has(_ words: [String]) -> Bool { words.contains { t.contains($0) } }
+        // 영어 낱말은 낱말 머리에서만 ("Meat" 안의 "eat" 은 먹으라는 말이 아니다)
+        func has(_ words: [String]) -> Bool {
+            words.contains { word in
+                guard let first = word.unicodeScalars.first, first.isASCII, CharacterSet.letters.contains(first) else {
+                    return t.contains(word)
+                }
+                var searchStart = t.startIndex
+                while let range = t.range(of: word, range: searchStart..<t.endIndex) {
+                    if range.lowerBound == t.startIndex || !t[t.index(before: range.lowerBound)].isLetter { return true }
+                    searchStart = range.upperBound
+                }
+                return false
+            }
+        }
         if has(["🚫", "⛔", "❌", "금지", "피하", "피할", "먹지 말", "안 돼", "avoid", "don't", "do not", "never", "forbidden", "禁止", "避け", "禁忌", "避免"]) { return .avoid }
         if has(["⚠", "❗", "주의", "실수", "조심", "caution", "warning", "mistake", "注意"]) { return .warning }
         if has(["⬇", "🔻", "📉", "줄이", "줄일", "제한", "적게", "limit", "reduce", "cut down", "cut back", "less", "moderat", "控え", "減ら", "减少", "限制"]) { return .limit }
