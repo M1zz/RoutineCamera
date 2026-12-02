@@ -60,7 +60,7 @@ class NotificationManager: ObservableObject {
         }
     }
 
-    /// 식사 전 알림을 눌러 들어왔을 때 열어야 할 끼니 카메라
+    /// 식사 전 · 식후 알림을 눌러 들어왔을 때 열어야 할 끼니 카메라 (식전 사진이 이미 있으면 카메라가 식후로 열린다)
     @Published var requestedCameraMeal: MealType?
     /// 친구 기록 알림을 눌러 들어왔을 때 친구 화면을 열어야 하는지
     @Published var requestedFriendsScreen = false
@@ -99,6 +99,13 @@ class NotificationManager: ObservableObject {
     // "다 먹음" 알림 카테고리/액션 식별자 (알림에서 앱 안 열고 바로 처리)
     static let ateAllCategoryID = "ATE_ALL_REMINDER"
     static let ateAllActionID = "MARK_ATE_ALL"
+    /// 식후 알림의 "식후 사진 찍기" 액션 — 앱을 열어 그 끼니의 식후 카메라로 간다
+    static let afterPhotoActionID = "TAKE_AFTER_PHOTO"
+    /// 식후 알림의 userInfo["kind"]
+    nonisolated static let afterPhotoReminderKind = "afterPhotoReminder"
+    /// 식전 사진을 찍고 몇 분 뒤에 식후 사진을 알릴지.
+    /// 예전엔 90분이라 그릇을 치운 뒤에야 알림이 왔다 (피드백 "每次餐后再拍张照", 2026-12-01).
+    static let afterPhotoReminderMinutes: Double = 10
     /// 식사 전 알림의 userInfo["kind"]
     nonisolated static let mealReminderKind = "mealReminder"
     /// 예전(식사 2시간 뒤, 매일 반복) 알림 식별자 — 새 방식으로 바꾸며 지운다
@@ -123,8 +130,13 @@ class NotificationManager: ObservableObject {
         registerNotificationCategories()
     }
 
-    // "다 먹음" 액션 카테고리 등록 — 알림 배너에서 앱을 열지 않고 바로 '다 먹음' 탭 가능
+    // 식후 알림 액션 등록 — "식후 사진 찍기" 는 앱을 열어 카메라로, "다 먹음" 은 앱을 열지 않고 바로 마감
     func registerNotificationCategories() {
+        let afterPhoto = UNNotificationAction(
+            identifier: NotificationManager.afterPhotoActionID,
+            title: String(localized: "식후 사진 찍기", comment: "Notification action button: open the camera to take the after-meal photo"),
+            options: [.foreground]
+        )
         let ateAll = UNNotificationAction(
             identifier: NotificationManager.ateAllActionID,
             title: String(localized: "다 먹음", comment: "Notification action button: mark the meal as finished"),
@@ -132,25 +144,26 @@ class NotificationManager: ObservableObject {
         )
         let category = UNNotificationCategory(
             identifier: NotificationManager.ateAllCategoryID,
-            actions: [ateAll],
+            actions: [afterPhoto, ateAll],
             intentIdentifiers: [],
             options: []
         )
         UNUserNotificationCenter.current().setNotificationCategories([category])
     }
 
-    // 식전만 찍었을 때, 잠시 후 "다 드셨어요?" 알림 → 알림에서 바로 '다 먹음' 원탭
-    func scheduleAteAllReminder(date: Date, mealType: MealType, afterMinutes: Double = 90) {
+    // 식전만 찍었을 때, 잠시 후 "다 드셨어요?" 알림 → 누르면 식후 카메라, 또는 알림에서 바로 '다 먹음' 원탭
+    func scheduleAteAllReminder(date: Date, mealType: MealType, afterMinutes: Double = NotificationManager.afterPhotoReminderMinutes) {
         guard notificationsEnabled else { return }
         // 식후 기록을 쓰지 않는 사용자에게는 마감을 재촉하지 않는다
         guard SettingsManager.shared.useAfterPhoto else { return }
         let content = UNMutableNotificationContent()
         content.title = "🍽️ " + String(localized: "다 드셨어요?", comment: "Notification title: did you finish your meal?")
-        content.body = String(localized: "\(mealType.displayName), 다 먹었으면 여기서 바로 남겨요.",
-                              comment: "Notification body; argument is the meal name (Breakfast, Lunch…)")
+        content.body = String(localized: "\(mealType.displayName) 식후 사진을 남겨 보세요.",
+                              comment: "Notification body asking for the after-meal photo; argument is the meal name (Breakfast, Lunch…)")
         content.sound = .default
         content.categoryIdentifier = NotificationManager.ateAllCategoryID
         content.userInfo = [
+            "kind": NotificationManager.afterPhotoReminderKind,
             "mealType": mealType.rawValue,
             "date": date.timeIntervalSince1970
         ]

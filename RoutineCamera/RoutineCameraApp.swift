@@ -132,13 +132,25 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
       }
     }
 
+    // 식후 알림 본문이나 "식후 사진 찍기" 를 누르면 그 끼니 카메라를 연다 — 식전 사진이 있어 식후로 열린다.
+    // 예전 버전이 걸어 둔 알림에는 kind 가 없어 카테고리로도 알아본다.
+    let isAfterPhotoReminder = info["kind"] as? String == NotificationManager.afterPhotoReminderKind
+      || response.notification.request.content.categoryIdentifier == NotificationManager.ateAllCategoryID
+    if isAfterPhotoReminder,
+       response.actionIdentifier == UNNotificationDefaultActionIdentifier
+        || response.actionIdentifier == NotificationManager.afterPhotoActionID,
+       let raw = info["mealType"] as? String, let mealType = MealType(rawValue: raw) {
+      await MainActor.run { NotificationManager.shared.requestedCameraMeal = mealType }
+      return
+    }
+
     // 알림의 "다 먹음" 액션 처리 — 앱을 열지 않고 기록만 남긴다
     guard response.actionIdentifier == NotificationManager.ateAllActionID else { return }
     guard let raw = info["mealType"] as? String, let mealType = MealType(rawValue: raw) else { return }
     let date = (info["date"] as? TimeInterval).map { Date(timeIntervalSince1970: $0) } ?? Date()
     await MainActor.run {
       let store = MealRecordStore.shared
-      // 한참 뒤에 온 "다 드셨어요?" 알림에서 누른 것이라 식사가 끝난 시각은 모른다 — 식사 시간을 재지 않는다
+      // 알림이 온 뒤 언제 눌렀는지로는 식사가 끝난 시각을 알 수 없다 — 식사 시간을 재지 않는다
       store.inDietAlbum { store.recordAteAll(date: date, mealType: mealType, finishedAt: nil) }
     }
   }

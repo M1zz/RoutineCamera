@@ -502,7 +502,7 @@ struct ContentView: View {
                     notificationManager.checkNotificationStatus()
                 }
                 .onReceive(notificationManager.$requestedCameraMeal) { meal in
-                    // 식사 전 알림을 눌러 들어오면 그 끼니 카메라를 바로 연다
+                    // 식사 전 · 식후 알림을 눌러 들어오면 그 끼니 카메라를 바로 연다 (식전 사진이 있으면 카메라가 식후로 연다)
                     guard let meal else { return }
                     notificationManager.requestedCameraMeal = nil
                     guard settingsManager.albumType == .diet else { return }
