@@ -326,8 +326,14 @@ class NotificationManager: ObservableObject {
         content.title = "\(emoji) " + (leadMinutes == 0
             ? String(localized: "\(meal.displayName) 시간이에요", comment: "Reminder title at meal time; argument is the meal name")
             : String(localized: "곧 \(meal.displayName) 시간이에요", comment: "Reminder title shortly before meal time; argument is the meal name"))
-        content.body = String(localized: "먹기 전에 사진 한 장 남겨요. 누르면 바로 카메라가 열려요.",
-                              comment: "Meal reminder notification body")
+        let photoLine = String(localized: "먹기 전에 사진 한 장 남겨요. 누르면 바로 카메라가 열려요.",
+                               comment: "Meal reminder notification body")
+        // 내 식단 가이드가 있으면 그 끼니에 먹을 것을 맨 앞에 (잊지 않게)
+        if let guideLine = DietGuideStore.reminderLine(for: meal, day: day) {
+            content.body = "\(guideLine)\n\(photoLine)"
+        } else {
+            content.body = photoLine
+        }
         content.sound = .default
         content.threadIdentifier = "meal-reminder"
         content.userInfo = [

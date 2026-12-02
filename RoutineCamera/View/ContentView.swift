@@ -26,6 +26,7 @@ struct ContentView: View {
     @State private var showingFriends = false
     @State private var showingStatistics = false
     @State private var showingHabitCalendar = false
+    @State private var showingDietGuide = false   // 내 식단 가이드
     /// 시트로 연 프로 기능 화면 (주간 리포트 알림 등)
     @State private var openedProTool: ProFeature?
     @State private var showingCaredMealsPrompt = false // 첫 실행: 챙길 식사 물어보기
@@ -224,6 +225,11 @@ struct ContentView: View {
                 if !fold.isUnfolded {
                     Button { show(.stats) } label: { Label("통계", systemImage: "chart.bar.fill") }
                 }
+                if settingsManager.albumType == .diet {
+                    Button { showingDietGuide = true } label: {
+                        Label { Text("내 식단 가이드") } icon: { Image(systemName: "list.clipboard") }
+                    }
+                }
                 Button { show(.settings) } label: { Label("설정", systemImage: "gearshape.fill") }
             } label: {
                 Image(systemName: "ellipsis.circle")
@@ -371,6 +377,8 @@ struct ContentView: View {
                     TipAskBanner(mealStore: mealStore)
                     // 쓰는 요령: 찍은 곳 함께 남기기를 어쩌다 한 번 알려 준다
                     PlaceTipBanner(mealStore: mealStore)
+                    // 내 식단 가이드: 지금 끼니에 챙길 것 (가이드를 넣은 사람만)
+                    DietGuideCard { showingDietGuide = true }
 
                     if showsExerciseGrid {
                         // 운동: 인스타그램 피드처럼 날짜+사진 3열 격자
@@ -444,6 +452,7 @@ struct ContentView: View {
                     case "friends": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { show(.friends) }
                     case "grid": if Platform.isMac { mac.section = .photos } else { showsPhotoGrid = true }
                     case "calendar": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { show(.calendar) }
+                    case "dietGuide": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { showingDietGuide = true }
                     // 프로 기능 화면: OPEN_SCREEN_FOR_TEST=mealMap|weeklyReport|pdfExport|bulkSave
                     case let raw?: if let tool = ProFeature(rawValue: raw) {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { openedProTool = tool }
@@ -607,6 +616,16 @@ struct ContentView: View {
                         .toolbar {
                             ToolbarItem(placement: .confirmationAction) {
                                 Button("완료", systemImage: "checkmark") { showingHabitCalendar = false }
+                            }
+                        }
+                }
+            }
+            .sheet(isPresented: $showingDietGuide) {
+                NavigationStack {
+                    DietGuideView()
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button("완료", systemImage: "checkmark") { showingDietGuide = false }
                             }
                         }
                 }

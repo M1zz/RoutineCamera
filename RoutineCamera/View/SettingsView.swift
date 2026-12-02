@@ -92,6 +92,12 @@ struct SettingsView: View {
                 caredMealsSection
                 mealTimeSection
             }
+            // 붙여 넣은 식단을 기억해 두고 끼니마다 알려 준다
+            NavigationLink {
+                DietGuideView()
+            } label: {
+                SettingsValueRow(title: "내 식단 가이드", systemImage: "list.clipboard", value: nil)
+            }
             linkRow("알림", systemImage: "bell",
                     value: onOff(notificationManager.notificationsEnabled && notificationManager.mealRemindersEnabled)) {
                 notificationSection
