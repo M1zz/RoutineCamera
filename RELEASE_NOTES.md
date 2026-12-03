@@ -1,5 +1,132 @@
 # 릴리스 노트
 
+## 2026.49.2
+
+### 앱스토어 (한국어)
+
+일곱 끼를 남기면 자세한 통계를 소개해 드려요
+한 번만 보여 드리고 다시 묻지 않아요
+
+### App Store (English)
+
+Detailed stats, introduced at meal seven
+We show it once and never ask again
+
+### App Store (en-GB)
+
+Detailed stats, introduced at meal seven
+We show it once and never ask again
+
+### App Store (zh-Hans)
+
+记录满七餐后，为你介绍详细统计
+只显示一次，不会再打扰你
+
+### App Store (zh-Hant)
+
+記錄滿七餐後，為你介紹詳細統計
+只顯示一次，不會再打擾你
+
+### App Store (Japanese)
+
+7回目の食事を記録すると詳しい統計をご紹介
+表示は一度だけで、もう聞きません
+
+### App Store (Russian)
+
+На 7-м приеме пищи покажем статистику
+Покажем один раз и больше не спросим
+
+### App Store (Spanish)
+
+En tu 7.ª comida, ve las estadísticas
+Lo verás una sola vez, sin insistir
+
+### App Store (German)
+
+Ab der 7. Mahlzeit: die Statistik
+Nur einmal, danach fragen wir nicht mehr
+
+### App Store (French)
+
+Après 7 repas, voyez les statistiques
+Affiché une seule fois, sans insister
+
+### App Store (Italian)
+
+Al settimo pasto, scopri le statistiche
+Lo vedrai una volta sola
+
+### App Store (pt-BR)
+
+Na 7ª refeição, veja as estatísticas
+Aparece só uma vez, sem insistir
+
+### App Store (Thai)
+
+ครบเจ็ดมื้อ เราจะแนะนำสถิติแบบละเอียด
+แสดงครั้งเดียว จะไม่ถามซ้ำ
+
+### App Store (Vietnamese)
+
+Từ bữa thứ bảy, xem thống kê chi tiết
+Chỉ hiện một lần, không hỏi lại
+
+### App Store (Czech)
+
+Po sedmém jídle vám ukážeme statistiky
+Jen jednou, pak už se neptáme
+
+### App Store (Danish)
+
+Efter syvende måltid viser vi statistik
+Kun én gang, vi spørger ikke igen
+
+### App Store (Greek)
+
+Στο έβδομο γεύμα, δείτε τα στατιστικά
+Εμφανίζεται μία φορά, χωρίς επιμονή
+
+### App Store (Finnish)
+
+7. aterian jälkeen esittelemme tilastot
+Näytämme sen vain kerran
+
+### App Store (Indonesian)
+
+Di makan ketujuh, lihat statistik rinci
+Hanya muncul sekali, tak ditanya lagi
+
+### App Store (Norwegian)
+
+Etter sjuende måltid viser vi statistikk
+Bare én gang, vi spør ikke igjen
+
+### App Store (Dutch)
+
+Na 7 maaltijden: meer statistieken
+We tonen het maar één keer
+
+### App Store (Polish)
+
+Po siódmym posiłku pokażemy statystyki
+Tylko raz, potem już nie pytamy
+
+### App Store (Swedish)
+
+Efter sjunde måltiden visar vi statistik
+Bara en gång, vi frågar inte igen
+
+### App Store (Turkish)
+
+7. öğünde ayrıntılı istatistikler
+Yalnızca bir kez gösterilir
+
+### App Store (Arabic)
+
+في الوجبة السابعة نعرّفك بالإحصاءات
+تظهر مرة واحدة ولن نسأل مجددا
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어)
