@@ -81,15 +81,22 @@ struct OnboardingView: View {
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
 
-            dayCard
+            // 무엇을 하면 되는지 카드보다 먼저 읽힌다
+            HStack(spacing: 6) {
+                if !dayDone {
+                    Image(systemName: "hand.tap.fill")
+                        .accessibilityHidden(true)
+                }
+                Text(dayDone
+                     ? String(localized: "하루 세끼가 한 장에 모였어요", comment: "Onboarding step 1: all three sample meals were taken")
+                     : String(localized: "칸을 눌러 찍어 보세요", comment: "Onboarding step 1 hint: tap a meal slot to take a sample photo"))
+                    .multilineTextAlignment(.center)
+                    .contentTransition(.opacity)
+            }
+            .font(.title3.weight(.semibold))
+            .foregroundStyle(dayDone ? Color.primary : Color.blue)
 
-            Text(dayDone
-                 ? String(localized: "하루 세끼가 한 장에 모였어요", comment: "Onboarding step 1: all three sample meals were taken")
-                 : String(localized: "칸을 눌러 찍어 보세요", comment: "Onboarding step 1 hint: tap a meal slot to take a sample photo"))
-                .font(.headline)
-                .foregroundStyle(dayDone ? .primary : .secondary)
-                .multilineTextAlignment(.center)
-                .contentTransition(.opacity)
+            dayCard
         }
         .animation(reduceMotion ? nil : .spring(duration: 0.45, bounce: 0.4), value: dayDone)
     }
@@ -112,6 +119,8 @@ struct OnboardingView: View {
 
     private func slot(_ meal: MealType) -> some View {
         let shot = shots[meal]
+        // 다음에 누를 칸 하나만 도드라지게 — 색을 채우고 손가락을 올려 숨 쉬듯 움직인다
+        let isNext = meal == meals.first { shots[$0] == nil }
         return Button { take(meal) } label: {
             VStack(spacing: 6) {
                 Color.clear
@@ -124,11 +133,26 @@ struct OnboardingView: View {
                                 .transition(.opacity)
                         } else {
                             ZStack {
-                                RoundedRectangle(cornerRadius: 14)
-                                    .strokeBorder(meal.symbolColor.opacity(0.6), style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
+                                if isNext {
+                                    RoundedRectangle(cornerRadius: 14)
+                                        .fill(meal.symbolColor.opacity(0.18))
+                                    RoundedRectangle(cornerRadius: 14)
+                                        .strokeBorder(meal.symbolColor, lineWidth: 3)
+                                } else {
+                                    RoundedRectangle(cornerRadius: 14)
+                                        .strokeBorder(meal.symbolColor.opacity(0.6), style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
+                                }
                                 Image(systemName: "camera.fill")
-                                    .font(.title2)
+                                    .font(isNext ? .title : .title2)
                                     .foregroundStyle(meal.symbolColor)
+                                if isNext {
+                                    Image(systemName: "hand.tap.fill")
+                                        .font(.title2)
+                                        .foregroundStyle(.primary)
+                                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                                        .padding(8)
+                                        .accessibilityHidden(true)
+                                }
                             }
                         }
                     }
@@ -144,6 +168,10 @@ struct OnboardingView: View {
         }
         .buttonStyle(.plain)
         .disabled(shot != nil)
+        .phaseAnimator([false, true]) { view, grown in
+            view.scaleEffect(isNext && grown && !reduceMotion ? 1.07 : 1)
+        } animation: { _ in .easeInOut(duration: 0.7) }
+        .zIndex(isNext ? 1 : 0)
         .accessibilityLabel(meal.displayName)
         .accessibilityValue(shot == nil
                             ? String(localized: "아직 안 찍었어요", comment: "Onboarding: VoiceOver value of an empty sample meal slot")
