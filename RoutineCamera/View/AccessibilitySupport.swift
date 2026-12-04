@@ -30,8 +30,13 @@ private struct ScaledSystemFont: ViewModifier {
 
 // MARK: - 충분한 대비
 
-extension Color {
-    /// 흰 글자를 얹는 초록·주황 바탕. 시스템 초록·주황은 흰 글자와 대비가 2:1 남짓이라 한 톤 깊게 쓴다.
-    static let solidGreen = Color(red: 0.14, green: 0.54, blue: 0.24)
-    static let solidOrange = Color(red: 0.75, green: 0.33, blue: 0.0)
+/// 세끼 팔레트 — 밥상 색. 모두 Assets 의 colorset(기본 · 고대비 · 다크 · 다크 고대비)이라
+/// 글자는 실제 바탕과 4.5:1, 고대비에서는 7:1 이상으로 읽힌다. 이름은 Xcode 가 colorset 에서 만든다:
+/// `.onGochujang`(꽉 찬 단추 위 글자) · 끼니 색 `.yolk`(아침) `.barley`(점심) `.nightSky`(저녁) `.greens`(간식 · 다 먹음) · `.water`(물)
+extension ShapeStyle where Self == Color {
+    /// 고추장 — 앱 색(아이콘의 주황). 단추 · 링크 · 강조 · 주의 글자. AccentColor 그 자체
+    static var gochujang: Color { .accentColor }
+    /// `.onGochujang` 글자를 얹는 꽉 찬 바탕
+    static var solidGreen: Color { .greens }
+    static var solidOrange: Color { .accentColor }
 }

@@ -186,7 +186,7 @@ struct ProToolsCard: View {
         HStack(spacing: 12) {
             Image(systemName: feature.leeoIcon)
                 .font(.title3)
-                .foregroundStyle(.orange)
+                .foregroundStyle(.gochujang)
                 .frame(width: 28)
             Text(feature.leeoTitle)
                 .foregroundColor(.primary)
@@ -268,7 +268,7 @@ struct WeeklyStatsView: View {
                             .frame(height: 12)
 
                         RoundedRectangle(cornerRadius: 8)
-                            .fill(Color.blue)
+                            .fill(Color.accentColor)
                             .frame(width: geometry.size.width * CGFloat(Double(stats.days) / Double(stats.daysSoFar)), height: 12)
                     }
                 }
@@ -342,7 +342,7 @@ struct MonthlyStatsView: View {
                             .frame(height: 12)
 
                         RoundedRectangle(cornerRadius: 8)
-                            .fill(Color.green)
+                            .fill(Color.greens)
                             .frame(width: geometry.size.width * CGFloat(Double(stats.days) / Double(stats.daysSoFar)), height: 12)
                     }
                 }
@@ -584,7 +584,7 @@ struct AchievementsSectionView: View {
                         .frame(height: 12)
 
                     RoundedRectangle(cornerRadius: 8)
-                        .fill(Color.orange)
+                        .fill(Color.gochujang)
                         .frame(width: geometry.size.width * CGFloat(unlockedCount) / CGFloat(achievementManager.achievements.count), height: 12)
                 }
             }
@@ -619,7 +619,7 @@ struct AchievementsSectionView: View {
             }) {
                 Text("모든 업적 보기")
                     .font(.subheadline)
-                    .foregroundColor(.blue)
+                    .foregroundColor(.accentColor)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
             }
@@ -661,7 +661,7 @@ struct AllAchievementsView: View {
                                 if let date = achievement.unlockedDate {
                                     Text(date, style: .date)
                                         .font(.caption2)
-                                        .foregroundColor(.green)
+                                        .foregroundColor(.greens)
                                 }
                             }
 
@@ -669,7 +669,7 @@ struct AllAchievementsView: View {
 
                             if achievement.isUnlocked {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.green)
+                                    .foregroundColor(.greens)
                                     .font(.title3)
                                     .accessibilityHidden(true)
                             } else {
@@ -923,7 +923,7 @@ struct ComparisonStatsView: View {
                 .frame(maxWidth: .infinity)
 
                 Image(systemName: "arrow.forward")
-                    .foregroundColor(.blue)
+                    .foregroundColor(.accentColor)
                     .font(.title2)
 
                 VStack(spacing: 8) {
@@ -933,7 +933,7 @@ struct ComparisonStatsView: View {
                     Text("\(getWeeklyRecordCount(from: afterDate))")
                         .font(.title)
                         .fontWeight(.bold)
-                        .foregroundColor(.blue)
+                        .foregroundColor(.accentColor)
                     Text("기록")
                         .font(.caption)
                         .foregroundColor(.secondary)
@@ -945,13 +945,13 @@ struct ComparisonStatsView: View {
             if difference > 0 {
                 Text("✨ \(difference)회 더 기록했어요!")
                     .font(.subheadline)
-                    .foregroundColor(.green)
+                    .foregroundColor(.greens)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 8)
             } else if difference < 0 {
                 Text("💪 조금만 더 힘내세요!")
                     .font(.subheadline)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.gochujang)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 8)
             } else {
@@ -1105,14 +1105,14 @@ struct FoodConsumptionStatsView: View {
                             Text("#\(index + 1)")
                                 .font(.caption)
                                 .fontWeight(.bold)
-                                // 노랑 바탕엔 흰 글자가 안 읽혀 1위만 검정 글자
-                                .foregroundColor(index == 0 ? .black : .white)
+                                // 메달 바탕 위 글자 — 바탕이 밝아지는 다크 모드에선 어두운 글자
+                                .foregroundColor(.onGochujang)
                                 .frame(width: 28, height: 28)
                                 .background(
                                     Circle()
                                         .fill(index < 3 ?
-                                            (index == 0 ? Color.yellow : index == 1 ? Color.gray : Color.orange) :
-                                            Color.blue.opacity(0.6)
+                                            (index == 0 ? Color.barley : index == 1 ? Color.gray : Color.yolk) :
+                                            Color.accentColor
                                         )
                                 )
 
@@ -1128,7 +1128,7 @@ struct FoodConsumptionStatsView: View {
                             Text("\(item.mealCount)끼")
                                 .font(.subheadline)
                                 .fontWeight(.bold)
-                                .foregroundColor(.blue)
+                                .foregroundColor(.accentColor)
                         }
                         .padding(.vertical, 4)
                     }
@@ -1159,10 +1159,10 @@ struct ProBadge: View {
     var body: some View {
         Label(feature.tierName, systemImage: "crown.fill")
             .font(.caption.weight(.semibold))
-            .foregroundColor(.orange)
+            .foregroundColor(.gochujang)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
-            .background(Capsule().fill(Color.orange.opacity(0.15)))
+            .background(Capsule().fill(Color.gochujang.opacity(0.15)))
             .accessibilityLabel(Text("세끼 \(feature.tierName) 기능", comment: "VoiceOver: badge for a paid tier feature (tier name)"))
     }
 }

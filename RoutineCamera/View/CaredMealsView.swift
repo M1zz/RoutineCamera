@@ -83,8 +83,8 @@ struct CaredMealsPromptView: View {
                     .fontWeight(.semibold)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 15)
-                    .background(Color.blue)
-                    .foregroundColor(.white)
+                    .background(Color.accentColor)
+                    .foregroundColor(.onGochujang)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
             }
             .buttonStyle(.plain)

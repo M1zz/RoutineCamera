@@ -16,10 +16,10 @@ extension MealType {
 
     nonisolated var symbolColor: Color {
         switch self {
-        case .breakfast: return .orange
-        case .lunch: return .yellow
-        case .dinner: return .blue
-        case .snack1: return .green
+        case .breakfast: return .yolk
+        case .lunch: return .barley
+        case .dinner: return .nightSky
+        case .snack1: return .greens
         case .snack2: return .pink
         case .snack3: return .purple
         default: return .teal

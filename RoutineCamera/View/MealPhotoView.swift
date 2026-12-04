@@ -33,7 +33,7 @@ struct MealPhotoView: View {
     private var isExerciseMode: Bool { SettingsManager.shared.albumType == .exercise }
     private var slotLabel: String { isExerciseMode ? String(localized: "slot.workout", defaultValue: "운동", comment: "Slot label in workout mode") : mealType.displayName }
     private var slotSymbolName: String { isExerciseMode ? "figure.run" : mealType.symbolName }
-    private var slotSymbolColor: Color { isExerciseMode ? .green : mealType.symbolColor }
+    private var slotSymbolColor: Color { isExerciseMode ? .greens : mealType.symbolColor }
 
     // 미래 날짜 확인
     private var isFutureDate: Bool {
@@ -227,7 +227,7 @@ struct MealPhotoView: View {
                     Spacer()
                     Text("\(unreadFeedbackCount)")
                         .font(.system(size: 11, weight: .bold))
-                        .foregroundColor(.white)
+                        .foregroundColor(.onGochujang)
                         .frame(width: 22, height: 22)
                         .background(Color.solidOrange)
                         .clipShape(Circle())
@@ -267,7 +267,7 @@ struct MealPhotoView: View {
             // + 초대는 '지금 기록할 수 있는' 오늘·유예 기간에만.
             // 과거 미기록 칸은 +를 빼서 "못 채운 칸"이 아니라 조용한 빈 공간으로 둔다.
             if isToday || (isWithinGracePeriod && isPastDateMissed) {
-                plusIcon(color: .blue)
+                plusIcon(color: .accentColor)
             }
         }
     }
@@ -306,13 +306,13 @@ struct MealPhotoView: View {
     // 랜덤 음식 심볼 가져오기 (날짜와 식사 타입으로 시드 생성)
     private func getRandomFoodSymbol() -> (icon: String, color: Color) {
         let foodSymbols: [(String, Color)] = [
-            ("fork.knife", .orange),
+            ("fork.knife", .gochujang),
             ("cup.and.saucer.fill", .brown),
-            ("leaf.fill", .green),
-            ("carrot.fill", .orange),
+            ("leaf.fill", .greens),
+            ("carrot.fill", .gochujang),
             ("birthday.cake.fill", .pink),
             ("takeoutbag.and.cup.and.straw.fill", .red),
-            ("fish.fill", .blue),
+            ("fish.fill", .accentColor),
             ("cooktop.fill", .gray),
             ("wineglass.fill", .purple),
             ("mug.fill", .brown)
@@ -535,10 +535,10 @@ struct EmptyMealFeedbackSheet: View {
                         Text("지금 기록하기")
                             .scaledFont(size: 16, weight: .semibold)
                     }
-                    .foregroundColor(.white)
+                    .foregroundColor(.onGochujang)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.blue))
+                    .background(RoundedRectangle(cornerRadius: 12).fill(Color.accentColor))
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)

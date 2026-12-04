@@ -136,7 +136,7 @@ struct GroupsView: View {
         VStack(spacing: 14) {
             Image(systemName: "exclamationmark.icloud")
                 .font(.system(size: 50))
-                .foregroundColor(.orange)
+                .foregroundColor(.gochujang)
                 .accessibilityHidden(true)
 
             Text("그룹 목록을 불러오지 못했어요")
@@ -160,7 +160,7 @@ struct GroupsView: View {
     private func warningBanner(_ text: String) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundColor(.orange)
+                .foregroundColor(.gochujang)
                 .accessibilityHidden(true)
             Text(text)
                 .font(.caption)
@@ -169,7 +169,7 @@ struct GroupsView: View {
         }
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.orange.opacity(0.12))
+        .background(Color.gochujang.opacity(0.12))
     }
 
     private var emptyState: some View {
@@ -189,10 +189,10 @@ struct GroupsView: View {
                 } label: {
                     Label("그룹 만들기", systemImage: "plus.circle")
                         .scaledFont(size: 15, weight: .semibold)
-                        .foregroundColor(.white)
+                        .foregroundColor(.onGochujang)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 12)
-                        .background(Color.blue)
+                        .background(Color.accentColor)
                         .cornerRadius(10)
                 }
 
@@ -201,10 +201,10 @@ struct GroupsView: View {
                 } label: {
                     Label("코드로 참여", systemImage: "person.badge.key")
                         .scaledFont(size: 15, weight: .semibold)
-                        .foregroundColor(.blue)
+                        .foregroundColor(.accentColor)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 12)
-                        .background(Color.blue.opacity(0.12))
+                        .background(Color.accentColor.opacity(0.12))
                         .cornerRadius(10)
                 }
             }
@@ -420,7 +420,7 @@ struct CreateGroupSheet: View {
             if case .failed(let message) = phase {
                 Label(message, systemImage: "exclamationmark.triangle.fill")
                     .scaledFont(size: 13)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.gochujang)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal)
@@ -465,7 +465,7 @@ struct CreateGroupSheet: View {
         VStack(spacing: 20) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 60))
-                .foregroundColor(.green)
+                .foregroundColor(.greens)
 
             Text("'\(group.name)' 그룹을 만들었어요")
                 .scaledFont(size: 20, weight: .bold)
@@ -631,7 +631,7 @@ struct JoinGroupSheet: View {
             if case .failed(let message) = phase {
                 Label(message, systemImage: "exclamationmark.triangle.fill")
                     .scaledFont(size: 13)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.gochujang)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal)
@@ -676,7 +676,7 @@ struct JoinGroupSheet: View {
         VStack(spacing: 20) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 60))
-                .foregroundColor(.green)
+                .foregroundColor(.greens)
 
             Text("'\(group.name)' 그룹에 참여했어요")
                 .scaledFont(size: 20, weight: .bold)
@@ -923,7 +923,7 @@ struct GroupFeedView: View {
             VStack(spacing: 10) {
                 Image(systemName: "exclamationmark.icloud")
                     .font(.system(size: 44))
-                    .foregroundColor(.orange)
+                    .foregroundColor(.gochujang)
                     .accessibilityHidden(true)
 
                 Text(loadError)
@@ -1070,7 +1070,7 @@ struct GroupMemberTile: View {
 
     private var hasRecord: Bool { !recorded.isEmpty }
 
-    private var tint: Color { hasRecord ? .green : .gray }
+    private var tint: Color { hasRecord ? .greens : .gray }
 
     var body: some View {
         VStack(spacing: 6) {
@@ -1079,19 +1079,19 @@ struct GroupMemberTile: View {
                     .fill(tint.opacity(hasRecord ? 0.18 : 0.12))
                     .frame(width: 56, height: 56)
                     .overlay(
-                        Circle().stroke(hasRecord ? Color.green.opacity(0.7) : Color.clear,
+                        Circle().stroke(hasRecord ? Color.greens.opacity(0.7) : Color.clear,
                                         lineWidth: 2)
                     )
                     .overlay(
                         Text(String(member.nickname.prefix(1)))
                             .scaledFont(size: 22, weight: .bold)
-                            .foregroundColor(hasRecord ? .green : .secondary)
+                            .foregroundColor(hasRecord ? .greens : .secondary)
                     )
 
                 // 색만으로 구분하지 않는다 — 색각 이상에서도 읽히도록 기호를 함께 둔다
                 Image(systemName: hasRecord ? "checkmark.circle.fill" : "minus.circle.fill")
                     .scaledFont(size: 17)
-                    .foregroundStyle(.white, hasRecord ? Color.green : Color.gray)
+                    .foregroundStyle(.white, hasRecord ? Color.greens : Color.gray)
                     .offset(x: 2, y: 2)
             }
 
@@ -1187,11 +1187,11 @@ struct GroupMemberSection: View {
             HStack(spacing: 10) {
                 ZStack {
                     Circle()
-                        .fill(Color.blue.opacity(0.12))
+                        .fill(Color.accentColor.opacity(0.12))
                         .frame(width: 36, height: 36)
                     Text(String(member.nickname.prefix(1)))
                         .scaledFont(size: 16, weight: .bold)
-                        .foregroundColor(.blue)
+                        .foregroundColor(.accentColor)
                 }
 
                 Text(isMe ? String(localized: "\(member.nickname) (나)", comment: "Member name marked as the current user") : member.nickname)

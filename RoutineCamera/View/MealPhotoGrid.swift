@@ -105,7 +105,7 @@ struct MealPhotoGrid<Header: View>: View {
         .accessibilityHint("두 번 탭하여 자세히 보기")
     }
 
-    private var tint: Color { isExercise ? .green : .orange }
+    private var tint: Color { isExercise ? .greens : .gochujang }
 
     @ViewBuilder
     private func thumbnail(_ record: MealRecord) -> some View {
@@ -116,10 +116,10 @@ struct MealPhotoGrid<Header: View>: View {
         } else {
             // 사진 없이 남긴 기록
             ZStack {
-                (isExercise ? Color.green : record.mealType.symbolColor).opacity(0.15)
+                (isExercise ? Color.greens : record.mealType.symbolColor).opacity(0.15)
                 Image(systemName: isExercise ? "figure.run" : record.mealType.symbolName)
                     .scaledFont(size: 30)
-                    .foregroundColor(isExercise ? .green : record.mealType.symbolColor)
+                    .foregroundColor(isExercise ? .greens : record.mealType.symbolColor)
             }
         }
     }

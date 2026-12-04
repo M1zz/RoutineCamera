@@ -37,12 +37,12 @@ struct ReactionBar: View {
                             .background(
                                 Circle()
                                     .fill(mine.contains(emoji)
-                                          ? Color.orange.opacity(0.18)
+                                          ? Color.gochujang.opacity(0.18)
                                           : Color(.systemGray6))
                             )
                             .overlay(
                                 Circle()
-                                    .stroke(mine.contains(emoji) ? Color.orange : Color.clear,
+                                    .stroke(mine.contains(emoji) ? Color.gochujang : Color.clear,
                                             lineWidth: 1.5)
                             )
                     }
@@ -118,12 +118,12 @@ struct ReactionSummary: View {
                         .background(
                             Capsule()
                                 .fill(group.containsMine
-                                      ? Color.orange.opacity(0.15)
+                                      ? Color.gochujang.opacity(0.15)
                                       : Color(.systemGray6))
                         )
                         .overlay(
                             Capsule()
-                                .stroke(group.containsMine ? Color.orange.opacity(0.6) : Color.clear,
+                                .stroke(group.containsMine ? Color.gochujang.opacity(0.6) : Color.clear,
                                         lineWidth: 1)
                         )
                         .accessibilityElement(children: .ignore)
@@ -148,7 +148,7 @@ private struct FeedbackBubble: View {
                 if isMine { Spacer(minLength: 0) }
                 (isMine ? Text("나") : Text(verbatim: feedback.authorNickname))
                     .scaledFont(size: 13, weight: .semibold)
-                    .foregroundColor(isMine ? .green : .blue)
+                    .foregroundColor(isMine ? .greens : .accentColor)
                 Text(feedback.createdAt, style: .relative)
                     .scaledFont(size: 11)
                     .foregroundColor(.secondary)
@@ -167,7 +167,7 @@ private struct FeedbackBubble: View {
                 .multilineTextAlignment(isMine ? .trailing : .leading)
                 .background(
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(isMine ? Color.green.opacity(0.12) : Color.blue.opacity(0.1))
+                        .fill(isMine ? Color.greens.opacity(0.12) : Color.accentColor.opacity(0.1))
                 )
         }
         .accessibilityElement(children: .combine)
@@ -210,7 +210,7 @@ struct FeedbackThreadView: View {
             if let errorMessage {
                 Label(errorMessage, systemImage: "exclamationmark.triangle")
                     .scaledFont(size: 13)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.gochujang)
                     .fixedSize(horizontal: false, vertical: true)
             } else if isLoading && feedbacks.isEmpty {
                 HStack(spacing: 8) {
@@ -337,13 +337,13 @@ struct FriendFeedbackSection: View {
                     .cornerRadius(12)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.orange.opacity(0.3), lineWidth: 1)
+                            .stroke(Color.gochujang.opacity(0.3), lineWidth: 1)
                     )
 
                 if let sendError {
                     Label(sendError, systemImage: "exclamationmark.triangle")
                         .scaledFont(size: 13)
-                        .foregroundColor(.orange)
+                        .foregroundColor(.gochujang)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -362,7 +362,7 @@ struct FriendFeedbackSection: View {
                     .frame(maxWidth: .infinity)
                     .padding()
                     .background(trimmedText.isEmpty ? Color.gray : Color.solidOrange)
-                    .foregroundColor(.white)
+                    .foregroundColor(.onGochujang)
                     .cornerRadius(12)
                 }
                 .disabled(trimmedText.isEmpty || isSubmitting)

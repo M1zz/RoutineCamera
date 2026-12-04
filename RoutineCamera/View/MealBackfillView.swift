@@ -85,7 +85,7 @@ struct MealBackfillView: View {
             } footer: {
                 if !settingsManager.shareMealsToCloud {
                     Text("설정의 '내 식단 공유'가 꺼져 있어 올릴 수 없습니다.")
-                        .foregroundColor(.orange)
+                        .foregroundColor(.gochujang)
                 } else {
                     Text("중단해도 다음에 이어서 올립니다. 이미 올라간 날짜는 사진을 다시 보내지 않고 건너뜁니다.")
                 }

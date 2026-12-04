@@ -287,8 +287,8 @@ extension Stamp.Kind {
 
     var color: Color {
         switch self {
-        case .more: return .green
-        case .less: return .orange
+        case .more: return .greens
+        case .less: return .gochujang
         }
     }
 }

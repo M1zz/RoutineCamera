@@ -143,7 +143,7 @@ struct CameraPickerView: View {
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
-                        .foregroundColor(selectedTab == 0 ? .blue : .gray)
+                        .foregroundColor(selectedTab == 0 ? .accentColor : .gray)
                     }
                     // 보이스오버에서도 지금 보고 있는 쪽을 '선택됨' 으로 알린다
                     .accessibilityAddTraits(selectedTab == 0 ? .isSelected : [])
@@ -161,7 +161,7 @@ struct CameraPickerView: View {
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
-                        .foregroundColor(selectedTab == 1 ? .blue : .gray)
+                        .foregroundColor(selectedTab == 1 ? .accentColor : .gray)
                     }
                     .accessibilityAddTraits(selectedTab == 1 ? .isSelected : [])
                 }
@@ -429,7 +429,7 @@ struct CameraPickerView: View {
             Text(title)
                 .scaledFont(size: 16, weight: .semibold)
         }
-        .foregroundColor(.blue)
+        .foregroundColor(.accentColor)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
         .background(Color(.systemGroupedBackground))

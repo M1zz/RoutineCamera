@@ -25,8 +25,8 @@ struct FoodTagsView: View {
                         .scaledFont(size: 14)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
-                        .background(Color.blue.opacity(0.15))
-                        .foregroundColor(.blue)
+                        .background(Color.accentColor.opacity(0.15))
+                        .foregroundColor(.accentColor)
                         .cornerRadius(12)
                 }
             }
@@ -52,7 +52,7 @@ struct FoodTagsView: View {
                         Image(systemName: showFullAnalysis ? "chevron.up" : "chevron.down")
                             .scaledFont(size: 11)
                     }
-                    .foregroundColor(.blue)
+                    .foregroundColor(.accentColor)
                 }
                 .padding(.top, 4)
             }

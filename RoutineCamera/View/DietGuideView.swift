@@ -15,12 +15,12 @@ extension DietGuide.Kind {
     var tint: Color {
         switch self {
         case .avoid: return .red
-        case .limit: return .orange
-        case .eat: return .green
+        case .limit: return .gochujang
+        case .eat: return .greens
         case .plan: return .accentColor
         case .schedule: return .purple
-        case .warning: return .orange
-        case .other: return .teal
+        case .warning: return .gochujang
+        case .other: return .water
         }
     }
 
@@ -541,7 +541,7 @@ private struct SectionCard: View {
         let body = isTip ? String(text.dropFirst()).trimmingCharacters(in: .whitespaces) : text
         return HStack(alignment: .firstTextBaseline, spacing: 10) {
             Image(systemName: isTip ? "lightbulb.fill" : "info.circle.fill")
-                .foregroundStyle(isTip ? Color.yellow : Color.secondary)
+                .foregroundStyle(isTip ? Color.barley : Color.secondary)
                 .accessibilityHidden(true)
             guideText(body)
                 .foregroundStyle(isTip ? .primary : .secondary)
@@ -549,7 +549,7 @@ private struct SectionCard: View {
             Spacer(minLength: 0)
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 12).fill(isTip ? Color.yellow.opacity(0.12) : Color(.tertiarySystemFill)))
+        .background(RoundedRectangle(cornerRadius: 12).fill(isTip ? Color.barley.opacity(0.12) : Color(.tertiarySystemFill)))
         .accessibilityElement(children: .combine)
     }
 
@@ -592,7 +592,7 @@ private struct SectionCard: View {
     private func calloutView(_ item: DietGuide.Item) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Image(systemName: "star.fill")
-                .foregroundStyle(.yellow)
+                .foregroundStyle(.barley)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 if let label = item.label {
@@ -604,7 +604,7 @@ private struct SectionCard: View {
             Spacer(minLength: 0)
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color.yellow.opacity(0.15)))
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.barley.opacity(0.15)))
         .accessibilityElement(children: .combine)
     }
 
@@ -702,7 +702,7 @@ struct HintRow: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Image(systemName: hint.isCaution ? hint.kind.bullet : "checkmark.circle.fill")
-                .foregroundStyle(hint.isCaution ? hint.kind.tint : .green)
+                .foregroundStyle(hint.isCaution ? hint.kind.tint : .greens)
                 .accessibilityHidden(true)
             Text(hint.text)
                 .fixedSize(horizontal: false, vertical: true)

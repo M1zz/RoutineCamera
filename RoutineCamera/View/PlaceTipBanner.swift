@@ -52,7 +52,7 @@ struct PlaceTipBanner: View {
                         .font(.subheadline.weight(.semibold))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.onGochujang)
                         .background(Capsule().fill(Color.accentColor))
                 }
                 Button {

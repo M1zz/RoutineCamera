@@ -65,7 +65,7 @@ struct MealPaceRow: View {
         HStack(spacing: 6) {
             value.fontWeight(.semibold).monospacedDigit()
             Text(verbatim: "·").foregroundColor(.secondary)
-            note.foregroundColor(reached ? .green : .secondary)
+            note.foregroundColor(reached ? .greens : .secondary)
         }
     }
 }
@@ -122,7 +122,7 @@ struct MealPaceCard: View {
 
     @ViewBuilder
     private func measured(_ summary: MealPace.Summary) -> some View {
-        let tint: Color = summary.isUnhurried ? .green : .orange
+        let tint: Color = summary.isUnhurried ? .greens : .gochujang
 
         VStack(alignment: .leading, spacing: 8) {
             ViewThatFits(in: .horizontal) {

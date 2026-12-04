@@ -199,7 +199,7 @@ struct HabitCalendarView: View {
                         .minimumScaleFactor(0.6)
                         .frame(height: 14)
                     HStack(spacing: 2) {
-                        if log.water > 0 { Image(systemName: "drop.fill").foregroundStyle(.cyan) }
+                        if log.water > 0 { Image(systemName: "drop.fill").foregroundStyle(.water) }
                         if log.caffeine > 0 { Image(systemName: "cup.and.saucer.fill").foregroundStyle(.brown) }
                         if ateSomething && cover == nil { Circle().fill(Color.secondary.opacity(0.5)).frame(width: 4, height: 4) }
                     }
@@ -217,7 +217,7 @@ struct HabitCalendarView: View {
                                                 startPoint: .top, endPoint: .bottom))
                 } else {
                     (filter.map { log.stamps.contains($0) } == true
-                     ? (habits.stamp(id: filter!)?.kind.color ?? .green).opacity(0.15)
+                     ? (habits.stamp(id: filter!)?.kind.color ?? .greens).opacity(0.15)
                      : Color.clear)
                 }
             }

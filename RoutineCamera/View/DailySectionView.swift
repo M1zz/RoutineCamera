@@ -204,11 +204,11 @@ struct DailySectionView: View {
         }
         .background(
             RoundedRectangle(cornerRadius: 14)
-                .fill(isToday ? Color.blue.opacity(0.04) : Color(.systemBackground))
+                .fill(isToday ? Color.accentColor.opacity(0.04) : Color(.systemBackground))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 14)
-                .strokeBorder(isToday ? Color.blue.opacity(0.35) : Color.clear, lineWidth: 1.5)
+                .strokeBorder(isToday ? Color.accentColor.opacity(0.35) : Color.clear, lineWidth: 1.5)
         )
         .frame(height: cellHeight)
     }

@@ -344,14 +344,14 @@ struct SettingsView: View {
                     Label("켜짐", systemImage: "checkmark.circle.fill")
                         .labelStyle(.titleAndIcon)
                         .font(.body)
-                        .foregroundColor(.green)
+                        .foregroundColor(.greens)
                 case .registering:
                     ProgressView().scaleEffect(0.7)
                 case .failed:
                     Label("꺼짐", systemImage: "exclamationmark.triangle.fill")
                         .labelStyle(.titleAndIcon)
                         .font(.body)
-                        .foregroundColor(.orange)
+                        .foregroundColor(.gochujang)
                 case .unknown:
                     Text("확인 중")
                         .font(.body)
@@ -418,7 +418,7 @@ struct SettingsView: View {
             if settingsManager.recordPlace && locationProvider.isDenied {
                 Text("위치 권한이 꺼져 있어 찍은 곳을 남기지 못해요.")
                     .font(.body)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.gochujang)
                     .fixedSize(horizontal: false, vertical: true)
                 Button("설정 앱에서 위치 허용하기") {
                     MealLocationProvider.openAppSettings()
@@ -526,7 +526,7 @@ struct SettingsView: View {
                 }
             }
         } icon: {
-            Image(systemName: "crown.fill").foregroundColor(.orange)
+            Image(systemName: "crown.fill").foregroundColor(.gochujang)
         }
 
         // 다음 칸이 있으면 꽉 찬 단추로 — 설정에서 가장 먼저 눈에 들어오는 길

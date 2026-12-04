@@ -49,7 +49,7 @@ struct FriendsView: View {
             HStack(spacing: 10) {
                 Image(systemName: "person.crop.circle.fill")
                     .scaledFont(size: 32)
-                    .foregroundColor(.blue)
+                    .foregroundColor(.accentColor)
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -66,7 +66,7 @@ struct FriendsView: View {
 
                 Text("변경")
                     .scaledFont(size: 14, weight: .medium)
-                    .foregroundColor(.blue)
+                    .foregroundColor(.accentColor)
                 Image(systemName: "chevron.forward")
                     .scaledFont(size: 12, weight: .semibold)
                     .foregroundColor(.secondary)
@@ -106,7 +106,7 @@ struct FriendsView: View {
                         } else {
                             Text(friendManager.myUserCode)
                                 .scaledFont(size: 32, weight: .bold, design: .monospaced)
-                                .foregroundColor(.blue)
+                                .foregroundColor(.accentColor)
                                 .frame(maxWidth: .infinity)
                                 .accessibilityLabel("내 친구 코드")
                                 .accessibilityValue(friendManager.myUserCode.map { String($0) }.joined(separator: " "))
@@ -116,7 +116,7 @@ struct FriendsView: View {
                             }) {
                                 Image(systemName: "doc.on.doc")
                                     .scaledFont(size: 20)
-                                    .foregroundColor(.blue)
+                                    .foregroundColor(.accentColor)
                             }
                             .accessibilityLabel("친구 코드 복사")
                         }
@@ -133,8 +133,8 @@ struct FriendsView: View {
                                 .frame(maxWidth: Platform.isMac ? nil : .infinity)
                                 .padding(.horizontal, Platform.isMac ? 16 : 0)
                                 .padding(.vertical, Platform.isMac ? 6 : 10)
-                                .background(Color.blue)
-                                .foregroundColor(.white)
+                                .background(Color.accentColor)
+                                .foregroundColor(.onGochujang)
                                 .cornerRadius(10)
                         }
                     }
@@ -149,7 +149,7 @@ struct FriendsView: View {
                     if let warning = friendManager.codeStatusWarning {
                         HStack(alignment: .top, spacing: 8) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundColor(.orange)
+                                .foregroundColor(.gochujang)
                                 .accessibilityHidden(true)
 
                             VStack(alignment: .leading, spacing: 6) {
@@ -168,7 +168,7 @@ struct FriendsView: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(12)
-                        .background(Color.orange.opacity(0.12))
+                        .background(Color.gochujang.opacity(0.12))
                         .cornerRadius(10)
                         .accessibilityElement(children: .combine)
                     }
@@ -200,7 +200,7 @@ struct FriendsView: View {
                         Section {
                             HStack(alignment: .top, spacing: 8) {
                                 Image(systemName: "exclamationmark.triangle.fill")
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(.gochujang)
                                     .accessibilityHidden(true)
 
                                 VStack(alignment: .leading, spacing: 6) {
@@ -273,7 +273,7 @@ struct FriendsView: View {
                         }) {
                             Image(systemName: "testtube.2")
                                 .scaledFont(size: 20)
-                                .foregroundColor(friendManager.isLoading ? .gray : .orange)
+                                .foregroundColor(friendManager.isLoading ? .gray : .gochujang)
                         }
                         .disabled(friendManager.isLoading)
                         .accessibilityLabel("샘플 친구 생성")
@@ -285,7 +285,7 @@ struct FriendsView: View {
                         }) {
                             Image(systemName: "person.circle")
                                 .scaledFont(size: 20)
-                                .foregroundColor(.blue)
+                                .foregroundColor(.accentColor)
                         }
                         .accessibilityLabel("계정 설정")
                     }
@@ -400,10 +400,10 @@ struct FriendsView: View {
             Button(action: { showingAddFriend = true }) {
                 Label("친구 요청 보내기", systemImage: "person.badge.plus")
                     .scaledFont(size: 15, weight: .semibold)
-                    .foregroundColor(.white)
+                    .foregroundColor(.onGochujang)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 10)
-                    .background(Color.blue)
+                    .background(Color.accentColor)
                     .cornerRadius(10)
             }
             .buttonStyle(.plain)
@@ -428,7 +428,7 @@ struct FriendsView: View {
                 } label: {
                     Image(systemName: friendManager.notifyFriendMeals ? "bell.fill" : "bell.slash")
                         .font(.system(size: 17))
-                        .foregroundColor(friendManager.notifyFriendMeals ? .orange : .secondary)
+                        .foregroundColor(friendManager.notifyFriendMeals ? .gochujang : .secondary)
                         .frame(width: 36, height: 36)
                 }
                 .buttonStyle(.plain)
@@ -455,12 +455,12 @@ struct FriendsView: View {
             HStack(spacing: 12) {
                 ZStack {
                     Circle()
-                        .fill(Color.blue.opacity(0.1))
+                        .fill(Color.accentColor.opacity(0.1))
                         .frame(width: 50, height: 50)
 
                     Text(String(friend.name.prefix(1)))
                         .scaledFont(size: 24, weight: .bold)
-                        .foregroundColor(.blue)
+                        .foregroundColor(.accentColor)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -673,7 +673,7 @@ struct FriendWeekOverview: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 6)
-            .background(RoundedRectangle(cornerRadius: 8).fill(isToday ? Color.blue.opacity(0.08) : Color.clear))
+            .background(RoundedRectangle(cornerRadius: 8).fill(isToday ? Color.accentColor.opacity(0.08) : Color.clear))
         }
         .buttonStyle(.plain)
         .disabled(meals.isEmpty)
@@ -698,11 +698,11 @@ struct FriendRequestRow: View {
         HStack(spacing: 12) {
             ZStack {
                 Circle()
-                    .fill(Color.orange.opacity(0.12))
+                    .fill(Color.gochujang.opacity(0.12))
                     .frame(width: 44, height: 44)
                 Text(String(request.name.prefix(1)))
                     .scaledFont(size: 20, weight: .bold)
-                    .foregroundColor(.orange)
+                    .foregroundColor(.gochujang)
             }
 
             VStack(alignment: .leading, spacing: 3) {
@@ -740,7 +740,7 @@ struct FriendRequestRow: View {
         if let errorText {
             Label(errorText, systemImage: "exclamationmark.triangle.fill")
                 .font(.caption)
-                .foregroundColor(.orange)
+                .foregroundColor(.gochujang)
                 .fixedSize(horizontal: false, vertical: true)
         }
         }
@@ -900,10 +900,10 @@ struct AddFriendSheet: View {
                     Text(buttonTitle)
                         .scaledFont(size: 18, weight: .semibold)
                 }
-                .foregroundColor(.white)
+                .foregroundColor(.onGochujang)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
-                .background(parsedCodes.isEmpty || isWorking ? Color.gray : Color.blue)
+                .background(parsedCodes.isEmpty || isWorking ? Color.gray : Color.accentColor)
                 .cornerRadius(12)
             }
             .disabled(parsedCodes.isEmpty || isWorking)
@@ -938,7 +938,7 @@ struct AddFriendSheet: View {
         VStack(spacing: 18) {
             Image(systemName: failures.isEmpty ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
                 .font(.system(size: 60))
-                .foregroundColor(failures.isEmpty ? .green : .orange)
+                .foregroundColor(failures.isEmpty ? .greens : .gochujang)
 
             Text(headline(sent: sent, failures: failures))
                 .scaledFont(size: 20, weight: .bold)
@@ -977,10 +977,10 @@ struct AddFriendSheet: View {
             } label: {
                 Text("완료")
                     .scaledFont(size: 18, weight: .semibold)
-                    .foregroundColor(.white)
+                    .foregroundColor(.onGochujang)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(Color.blue)
+                    .background(Color.accentColor)
                     .cornerRadius(12)
             }
             .padding(.horizontal)
@@ -1250,7 +1250,7 @@ struct TimelineView: View {
             } label: {
                 Image(systemName: "arrow.up.circle.fill")
                     .font(.title3)
-                    .foregroundColor(.blue)
+                    .foregroundColor(.accentColor)
             }
             .disabled(recordedDates.isEmpty)
             .accessibilityLabel("최신 기록으로")
@@ -1387,7 +1387,7 @@ struct NudgeTodayRow: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: "hand.point.right.fill")
-                    .foregroundColor(.orange)
+                    .foregroundColor(.gochujang)
                     .accessibilityHidden(true)
                 Text(album == .exercise
                      ? "\(friend.name)님이 오늘 아직 운동 기록이 없어요"
@@ -1405,8 +1405,8 @@ struct NudgeTodayRow: View {
                         .scaledFont(size: 14, weight: .semibold)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .background(Capsule().fill(Color.orange.opacity(0.15)))
-                        .foregroundColor(.orange)
+                        .background(Capsule().fill(Color.gochujang.opacity(0.15)))
+                        .foregroundColor(.gochujang)
                 }
                 .disabled(pokingMeal != nil)
 
@@ -1425,7 +1425,7 @@ struct NudgeTodayRow: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.orange.opacity(0.07))
+        .background(Color.gochujang.opacity(0.07))
         .cornerRadius(12)
         .padding(.horizontal)
         .padding(.top, 12)
@@ -1696,7 +1696,7 @@ struct FriendMealCard: View {
                         Text("응원 남기기")
                     }
                     .scaledFont(size: 14, weight: .semibold)
-                    .foregroundColor(.white)
+                    .foregroundColor(.onGochujang)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
                     .background(Color.solidOrange)
@@ -1811,7 +1811,7 @@ struct ICloudRequiredView: View {
             // 아이콘
             Image(systemName: "person.2.fill")
                 .font(.system(size: 80))
-                .foregroundColor(.blue)
+                .foregroundColor(.accentColor)
 
             // 제목
             VStack(spacing: 12) {

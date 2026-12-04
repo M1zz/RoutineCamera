@@ -251,7 +251,7 @@ struct ContentView: View {
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
                         Capsule().fill(Color(.systemGray5)).frame(height: 6)
-                        Capsule().fill(achieved ? Color.green : Color.blue)
+                        Capsule().fill(achieved ? Color.greens : Color.accentColor)
                             .frame(width: geo.size.width * CGFloat(progress), height: 6)
                     }
                 }
@@ -558,10 +558,10 @@ struct ContentView: View {
                                     Text("오늘")
                                         .scaledFont(size: 15, weight: .semibold)
                                 }
-                                .foregroundColor(.white)
+                                .foregroundColor(.onGochujang)
                                 .padding(.horizontal, 14)
                                 .padding(.vertical, 10)
-                                .background(Capsule().fill(Color.blue))
+                                .background(Capsule().fill(Color.accentColor))
                                 .shadow(color: .black.opacity(0.15), radius: 5, y: 2)
                             }
                             .padding(.trailing, 16)
@@ -732,10 +732,10 @@ struct RecordNowBanner: View {
                     .scaledFont(size: 13, weight: .semibold)
                     .opacity(0.7)
             }
-            .foregroundColor(.white)
+            .foregroundColor(.onGochujang)
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
-            .background(RoundedRectangle(cornerRadius: 12).fill(Color.blue))
+            .background(RoundedRectangle(cornerRadius: 12).fill(Color.accentColor))
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 6)

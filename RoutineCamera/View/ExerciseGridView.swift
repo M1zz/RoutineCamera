@@ -57,7 +57,7 @@ struct ExerciseGridView: View {
                     .scaledFont(size: 17, weight: .semibold)
                 Spacer()
             }
-            .foregroundColor(.white)
+            .foregroundColor(.onGochujang)
             .padding(.vertical, 16)
             .padding(.horizontal, 18)
             .background(Color.solidGreen)

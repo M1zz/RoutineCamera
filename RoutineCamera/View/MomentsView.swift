@@ -318,10 +318,10 @@ struct MomentsView: View {
                     .scaledFont(size: 17, weight: .semibold)
                 Spacer()
             }
-            .foregroundColor(.white)
+            .foregroundColor(.onGochujang)
             .padding(.vertical, 16)
             .padding(.horizontal, 18)
-            .background(isExercise ? Color.solidGreen : Color.blue)
+            .background(isExercise ? Color.solidGreen : Color.accentColor)
             .cornerRadius(16)
         }
         .buttonStyle(.plain)
@@ -410,7 +410,7 @@ struct MomentsView: View {
                         } else {
                             Image(systemName: record.ateAll ? "checkmark.circle.fill" : record.mealType.symbolName)
                                 .scaledFont(size: 26)
-                                .foregroundColor(record.ateAll ? .green : record.mealType.symbolColor.opacity(0.6))
+                                .foregroundColor(record.ateAll ? .greens : record.mealType.symbolColor.opacity(0.6))
                         }
                     }
                     .clipShape(RoundedRectangle(cornerRadius: 10))
@@ -422,7 +422,7 @@ struct MomentsView: View {
                         tag(LocalizedStringKey(portion.tagTitle), system: "chart.pie.fill", color: .purple)
                     }
                     if !(record.memo ?? "").isEmpty {
-                        tag("메모", system: "note.text", color: .orange)
+                        tag("메모", system: "note.text", color: .gochujang)
                     }
                 }
                 .lineLimit(1)
@@ -481,7 +481,7 @@ struct MomentsView: View {
                     if !hidesSnackLabel {
                         Image(systemName: isExercise ? "figure.run" : record.mealType.symbolName)
                             .scaledFont(size: 13)
-                            .foregroundColor(isExercise ? .green : record.mealType.symbolColor)
+                            .foregroundColor(isExercise ? .greens : record.mealType.symbolColor)
                         Text(isExercise ? AlbumType.exercise.displayName : record.mealType.displayName)
                             .font(.subheadline.weight(.semibold))
                             .foregroundColor(.primary)
@@ -503,7 +503,7 @@ struct MomentsView: View {
                         switch pending {
                         case .afterPhotoToday:
                             // 식전만 찍힌 오늘 기록 — 무엇이 비었는지 그대로 말해준다
-                            tag("식후 사진 필요", system: "hourglass", color: .orange)
+                            tag("식후 사진 필요", system: "hourglass", color: .gochujang)
                         case .afterPhoto:
                             tag("식후 사진 필요", system: "pencil.circle", color: .gray)
                         case .beforePhoto:
@@ -515,7 +515,7 @@ struct MomentsView: View {
                             tag(LocalizedStringKey(portion.tagTitle), system: "chart.pie.fill", color: .purple)
                         }
                         if hasMemo {
-                            tag("메모", system: "note.text", color: .orange)
+                            tag("메모", system: "note.text", color: .gochujang)
                         }
                     }
                     // 좁은 화면에서 표시가 "…" 로 잘리지 않게 한 줄에 맞춰 줄인다
@@ -596,7 +596,7 @@ struct MomentsView: View {
                 .overlay(
                     Image(systemName: isExercise ? "figure.run" : (record.ateAll ? "checkmark.circle.fill" : record.mealType.symbolName))
                         .scaledFont(size: 26)
-                        .foregroundColor(isExercise ? .green : (record.ateAll ? .green : record.mealType.symbolColor.opacity(0.6)))
+                        .foregroundColor(isExercise ? .greens : (record.ateAll ? .greens : record.mealType.symbolColor.opacity(0.6)))
                 )
         }
     }

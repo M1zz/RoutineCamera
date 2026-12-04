@@ -51,7 +51,7 @@ struct MealRhythmCard: View {
     private var fullDaysText: some View {
         Text("다 챙긴 날 \(fullDays)일")
             .font(.body.weight(.semibold))
-            .foregroundColor(fullDays > 0 ? .green : .secondary)
+            .foregroundColor(fullDays > 0 ? .greens : .secondary)
     }
 
     var body: some View {

@@ -47,7 +47,7 @@ struct StampManagerView: View {
                                 row(stamp)
                                 Spacer()
                                 Image(systemName: "plus.circle.fill")
-                                    .foregroundStyle(.green)
+                                    .foregroundStyle(.greens)
                             }
                         }
                         .buttonStyle(.plain)

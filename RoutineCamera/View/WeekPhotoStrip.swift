@@ -67,10 +67,10 @@ struct WeekPhotoStrip: View {
         } else if mealStore.dietMeals(for: day).values.contains(where: \.isComplete) {
             // 사진 없이 남긴 날
             ZStack {
-                Color.green.opacity(0.15)
+                Color.greens.opacity(0.15)
                 Image(systemName: "checkmark")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.greens)
             }
         } else if isToday {
             // 오늘은 아직 끝나지 않았으니 빈 날이 아니라 남은 자리

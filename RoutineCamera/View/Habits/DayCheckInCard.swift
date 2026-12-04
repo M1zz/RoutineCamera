@@ -42,7 +42,7 @@ struct DayCheckInCard: View {
             stamps
 
             HStack(spacing: 10) {
-                CupCounter(symbol: "drop.fill", color: .cyan,
+                CupCounter(symbol: "drop.fill", color: .water,
                            title: String(localized: "물", comment: "Counter: glasses of water"),
                            count: log.water) { habits.addWater($0, on: date) }
                 CupCounter(symbol: "cup.and.saucer.fill", color: .brown,

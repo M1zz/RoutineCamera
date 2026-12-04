@@ -432,10 +432,10 @@ private struct CameraPermissionNotice: View {
             } label: {
                 Text("설정 열기")
                     .scaledFont(size: 16, weight: .semibold)
-                    .foregroundColor(.white)
+                    .foregroundColor(.onGochujang)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 10)
-                    .background(Capsule().fill(Color.blue))
+                    .background(Capsule().fill(Color.accentColor))
             }
             .accessibilityHint("두 번 탭하면 설정 앱에서 카메라 권한을 켤 수 있습니다")
         }
@@ -486,10 +486,10 @@ struct PreviewView: View {
                         onConfirm()
                     }
                     .scaledFont(size: 17, weight: .bold)
-                    .foregroundColor(.white)
+                    .foregroundColor(.onGochujang)
                     .padding(.vertical, 14)
                     .frame(maxWidth: .infinity)
-                    .background(RoundedRectangle(cornerRadius: 13).fill(Color.blue))
+                    .background(RoundedRectangle(cornerRadius: 13).fill(Color.accentColor))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 }

@@ -143,7 +143,7 @@ struct WeeklyReportView: View {
                 ZStack {
                     Color(.tertiarySystemFill)
                     Image(systemName: record.ateAll ? "checkmark.circle.fill" : record.mealType.symbolName)
-                        .foregroundStyle(record.ateAll ? .green : record.mealType.symbolColor)
+                        .foregroundStyle(record.ateAll ? .greens : record.mealType.symbolColor)
                 }
             }
         }

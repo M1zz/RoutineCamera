@@ -73,7 +73,7 @@ struct PhotoDetailView: View {
                                     .foregroundColor(.secondary)
                                 Text("탭하여 사진 추가")
                                     .scaledFont(size: 14)
-                                    .foregroundColor(.blue)
+                                    .foregroundColor(.accentColor)
                             }
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .background(Color(.systemGray6))
@@ -99,7 +99,7 @@ struct PhotoDetailView: View {
                                     .foregroundColor(.secondary)
                                 Text("탭하여 사진 추가")
                                     .scaledFont(size: 14)
-                                    .foregroundColor(.blue)
+                                    .foregroundColor(.accentColor)
                             }
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .background(Color(.systemGray6))
@@ -128,7 +128,7 @@ struct PhotoDetailView: View {
                                         .foregroundColor(.secondary)
                                     Text("탭하여 사진 추가")
                                         .scaledFont(size: 14)
-                                        .foregroundColor(.blue)
+                                        .foregroundColor(.accentColor)
                                 }
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                                 .background(Color(.systemGray6))
@@ -150,14 +150,14 @@ struct PhotoDetailView: View {
                                 VStack(spacing: 12) {
                                     Image(systemName: "checkmark.circle.fill")
                                         .font(.system(size: 60))
-                                        .foregroundColor(.green)
+                                        .foregroundColor(.greens)
                                         .accessibilityHidden(true)
                                     Text("식후 사진 없이 마쳤어요")
                                         .scaledFont(size: 18)
                                         .foregroundColor(.secondary)
                                     Text("탭하여 식후 사진 추가")
                                         .scaledFont(size: 14)
-                                        .foregroundColor(.blue)
+                                        .foregroundColor(.accentColor)
                                 }
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                                 .background(Color(.systemGray6))
@@ -177,7 +177,7 @@ struct PhotoDetailView: View {
                                         .foregroundColor(.secondary)
                                     Text("탭하여 사진 추가")
                                         .scaledFont(size: 14)
-                                        .foregroundColor(.blue)
+                                        .foregroundColor(.accentColor)
 
                                     // 식후는 찍지 않고 이 식사를 마치고 싶을 때
                                     if record.beforeImageData != nil {
@@ -224,7 +224,7 @@ struct PhotoDetailView: View {
                             // 운동 모드에서는 저장 슬롯(아침/점심/…) 대신 "운동"으로 표시
                             let isExercise = SettingsManager.shared.albumType == .exercise
                             Image(systemName: isExercise ? "figure.run" : mealType.symbolName)
-                                .foregroundColor(isExercise ? .green : mealType.symbolColor)
+                                .foregroundColor(isExercise ? .greens : mealType.symbolColor)
                                 .scaledFont(size: 24)
                             Text(isExercise ? String(localized: "slot.workout", defaultValue: "운동", comment: "Slot label in workout mode") : mealType.displayName)
                                 .scaledFont(size: 24, weight: .bold)
@@ -293,7 +293,7 @@ struct PhotoDetailView: View {
                                             Button(action: undoAnalysis) {
                                                 Label("되돌리기", systemImage: "arrow.uturn.backward")
                                                     .scaledFont(size: 13)
-                                                    .foregroundColor(.blue)
+                                                    .foregroundColor(.accentColor)
                                             }
                                             .disabled(analyzingFood)
                                             .padding(.trailing, 8)
@@ -311,7 +311,7 @@ struct PhotoDetailView: View {
                                                     Text(analyzingFood ? "분석 중" : "다시 분석")
                                                         .scaledFont(size: 13)
                                                 }
-                                                .foregroundColor(.blue)
+                                                .foregroundColor(.accentColor)
                                             }
                                             .disabled(analyzingFood)
                                         }
@@ -349,7 +349,7 @@ struct PhotoDetailView: View {
                                         Text(buttonText)
                                     }
                                     .scaledFont(size: 16)
-                                    .foregroundColor(.blue)
+                                    .foregroundColor(.accentColor)
                                 }
                                 .disabled(analyzingFood)
                             } else if currentPage == 1 {
@@ -768,7 +768,7 @@ struct PhotoDetailView: View {
                 Spacer(minLength: 0)
             }
             .scaledFont(size: 17)
-            .foregroundColor(.blue)
+            .foregroundColor(.accentColor)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("찍은 곳: \(place.name ?? String(localized: "지도에서 보기"))"))

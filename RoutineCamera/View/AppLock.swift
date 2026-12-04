@@ -103,7 +103,7 @@ private struct AppLockOverlay: ViewModifier {
                         .padding(.horizontal, 24)
                         .padding(.vertical, 12)
                         .background(Capsule().fill(Color.accentColor))
-                        .foregroundColor(.white)
+                        .foregroundColor(.onGochujang)
                 }
                 .disabled(isAuthenticating)
             }
