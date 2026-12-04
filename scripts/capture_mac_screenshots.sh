@@ -21,6 +21,9 @@ SEED_IN_SANDBOX="$HOME/Library/Containers/com.ysoup.RoutineCamera/Data/tmp/sekki
 WAIT="${WAIT:-8}"
 # 번호:이름:OPEN_SCREEN_FOR_TEST 값 (통계는 Mac 의 첫 화면이라 값이 없다)
 SCENES=("01:stats:" "02:feed:feed" "03:calendar:calendar" "04:photos:grid")
+# 샘플 기록은 최근 21일이다 — 월초에 이번 달을 찍으면 달력이 거의 비어 보이므로 10일까지는 지난달을 찍는다
+# (아랍어는 달력이 이슬람력이라 달이 다르게 끊긴다 — 늘 이번 달을 찍는다)
+MONTH_OFFSET=0; (( 10#$(date +%d) <= 10 )) && MONTH_OFFSET=-1
 LANGS=("$@")
 if [[ ${#LANGS[@]} -eq 0 ]]; then IFS=',' read -r -a LANGS <<< "$(grep '^LOCALES=' deploy.env | cut -d= -f2)"; fi
 locale_for() {
@@ -38,9 +41,12 @@ if pgrep -f "/Applications/.*\.app/Contents/MacOS/RoutineCamera" >/dev/null; the
   echo "❌ 설치된 세끼가 떠 있다 — 끄고 다시 돌릴 것"; exit 1
 fi
 
-echo "🔨 DEBUG Catalyst 빌드 (장면 훅은 DEBUG 에만 있다)"
-xcodebuild -project RoutineCamera.xcodeproj -scheme RoutineCamera -configuration Debug \
-  -destination 'platform=macOS,variant=Mac Catalyst' -derivedDataPath "$DERIVED" build -quiet 2>&1 | grep -E "error:" || true
+# SKIP_BUILD=1 이면 이미 지어 둔 build/mac-shots 를 그대로 쓴다 (빌드를 따로 차례 세워 돌릴 때)
+if [[ "${SKIP_BUILD:-}" != 1 ]]; then
+  echo "🔨 DEBUG Catalyst 빌드 (장면 훅은 DEBUG 에만 있다)"
+  xcodebuild -project RoutineCamera.xcodeproj -scheme RoutineCamera -configuration Debug \
+    -destination 'platform=macOS,variant=Mac Catalyst' -derivedDataPath "$DERIVED" build -quiet 2>&1 | grep -E "error:" || true
+fi
 [[ -x "$BIN" ]] || { echo "❌ 빌드 실패"; exit 1; }
 
 # 창 번호 찾기 (screencapture -l 에 준다)
@@ -83,8 +89,11 @@ for lang in "${LANGS[@]}"; do
   for scene in "${SCENES[@]}"; do
     IFS=':' read -r num name screen <<< "$scene"
     pkill -f "$BIN" 2>/dev/null || true; sleep 1
+    # 첫 실행 인사(LeeoKit 축하) · 할인 창은 끈다. 달력은 월초면 지난달을 연다(MONTH_OFFSET).
     SEED_SCREENSHOT_DIR="$SEED_IN_SANDBOX" SKIP_NOTIFICATION_PROMPT_FOR_TEST=1 OPEN_SCREEN_FOR_TEST="$screen" \
-      "$BIN" -AppleLanguages "($lang)" -AppleLocale "$(locale_for "$lang")" >/dev/null 2>&1 &
+      CALENDAR_MONTH_OFFSET_FOR_TEST="$([[ "$lang" == ar ]] && echo 0 || echo "$MONTH_OFFSET")" \
+      "$BIN" -AppleLanguages "($lang)" -AppleLocale "$(locale_for "$lang")" \
+      -leeo.celebration.done "(welcome)" -LeeoSaleOff YES >/dev/null 2>&1 &
     pid=$!; disown $pid 2>/dev/null || true
     sleep "$WAIT"
     # 창이 뒤에 있으면 사이드바 · 신호등이 흐리게 찍힌다 — 맨 앞에 온 것을 확인하고 찍는다

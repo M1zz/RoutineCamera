@@ -217,7 +217,7 @@ body { background:#131316; }
 .sub { color:#77777d; text-align:center; margin-top:52px; }
 .wrap { display:flex; justify-content:center; margin-top:150px; }
 .phone { width:930px; border-color:#48484e;
-  box-shadow: 0 0 160px rgba(80,140,255,.22), 40px 70px 110px rgba(0,0,0,.55); }
+  box-shadow: 0 0 160px rgba(255,138,80,.22), 40px 70px 110px rgba(0,0,0,.55); }
 """,
 }
 

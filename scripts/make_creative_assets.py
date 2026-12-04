@@ -100,7 +100,7 @@ body { font-family:-apple-system, "SF Arabic", "Geeza Pro", sans-serif; }
 """
 
 # ⚠️ 바탕 · 글자색은 마케팅 스크린샷(make_marketing_screenshots.py)과 같다: 밝은 회색 바탕, 검은 헤드라인,
-#    회색 보조문, 검은 기기. 눈썹글은 앱의 기록 버튼 파랑.
+#    회색 보조문, 검은 기기. 눈썹글은 앱의 키 컬러 고추장(AccentColor #B23E0A).
 BASE_CSS = """
 * { margin:0; padding:0; box-sizing:border-box; }
 html,body { width:%(W)dpx; height:%(H)dpx; overflow:hidden; }
@@ -108,7 +108,7 @@ body { background:#f4f4f5; position:relative;
   font-family:-apple-system, "SF Pro Display", "Apple SD Gothic Neo", sans-serif; }
 .glow { position:absolute; border-radius:50%%; filter:blur(170px); pointer-events:none; }
 .text { position:absolute; display:flex; flex-direction:column; justify-content:center; }
-.eyebrow { font-weight:700; color:#0A7CFF; letter-spacing:-0.01em; line-height:1.15; }
+.eyebrow { font-weight:700; color:#B23E0A; letter-spacing:-0.01em; line-height:1.15; }
 .headline { font-weight:800; color:#141416; letter-spacing:-0.03em; line-height:1.15; text-wrap:balance; }
 .sub { font-weight:500; color:#8e8e94; letter-spacing:-0.01em; line-height:1.35; text-wrap:balance; }
 :lang(ko) .headline, :lang(ko) .sub, :lang(ko) .eyebrow { word-break:keep-all; }
@@ -193,7 +193,7 @@ def search_html(lang):
         text_left = r - col
     return f"""
 <div class="glow" style="left:{ph_left - 250}px;top:700px;width:1600px;height:1600px;background:rgba(255,170,60,.22)"></div>
-<div class="glow" style="left:{l - 700}px;top:{t - 500}px;width:1400px;height:1000px;background:rgba(10,124,255,.07)"></div>
+<div class="glow" style="left:{l - 700}px;top:{t - 500}px;width:1400px;height:1000px;background:rgba(178,62,10,.07)"></div>
 {phone(shot(lang, "01-feed.png"), ph_left, t - 360, ph_w, 0)}
 <div class="text" style="left:{text_left}px;top:{t}px;width:{col}px;height:{sh}px">
   <div class="eyebrow" style="font-size:92px">{eyebrow}</div>
