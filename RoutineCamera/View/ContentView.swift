@@ -650,7 +650,7 @@ struct ContentView: View {
             }
             // 새로 깐 기기에 iCloud 기록이 내려오면 이미 쓰던 사람이다 — 안내를 거두고 평소처럼
             .onChange(of: mealStore.records.isEmpty) { _, isEmpty in
-                guard showingOnboarding, !isEmpty else { return }
+                guard showingOnboarding, !isEmpty, !Self.forcesOnboarding else { return }
                 hasSeenOnboarding = true
                 showingOnboarding = false
                 startFirstRunPrompts()
@@ -688,6 +688,10 @@ struct ContentView: View {
     private func presentOnboardingOrFirstRunPrompts() {
         // 안내가 떠 있거나 안내에서 찍으러 간 사이에 화면이 다시 보여도 끼어들지 않는다
         guard !showingOnboarding, !promptsAfterCamera else { return }
+        if Self.forcesOnboarding {
+            if !hasSeenOnboarding { showingOnboarding = true }
+            return
+        }
         if !hasSeenOnboarding, Platform.isMac || !mealStore.records.isEmpty || settingsManager.hasConfiguredCaredMeals {
             hasSeenOnboarding = true
         }
@@ -702,6 +706,15 @@ struct ContentView: View {
         } else {
             showingOnboarding = true
         }
+    }
+
+    /// `-ForceOnboarding`: 쓰던 사람이어도 안내를 띄운다. 출시 빌드에는 없다.
+    private static var forcesOnboarding: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-ForceOnboarding")
+        #else
+        false
+        #endif
     }
 
     private func finishOnboarding(_ outcome: OnboardingView.Outcome) {
