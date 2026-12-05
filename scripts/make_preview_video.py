@@ -5,6 +5,7 @@
 사용법: python3 scripts/make_preview_video.py <언어> [--out 결과.mp4]
   원본  docs/screenshots/raw/video/<언어>.mov · <언어>.t0   (scripts/take_demo_video.sh 가 녹화한다, VIDEO_DIR 로 바꿀 수 있다)
   결과  docs/screenshots/preview/<스토어 로케일>/app-preview.mp4   (DeployBar 가 여기서 읽어 올린다)
+        en 은 폴더 없이 docs/screenshots/preview/app-preview.mp4 — 제 영상이 없는 모든 언어가 이것을 쓴다
 
 앱은 SIMCTL_CHILD_DEMO_FOR_TEST=1 로 켜지면 정해 둔 시각에 스스로 움직인다(RoutineCamera/View/SekkiDemo.swift).
 첫 화면이 뜬 순간을 앱이 적어 두고(<언어>.t0), 자막은 그 순간부터 **장면이 바뀌는 시각**에 놓는다.
@@ -26,11 +27,13 @@ import numpy as np
 LANG = sys.argv[1] if len(sys.argv) > 1 else "ko"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # 스토어 로케일
-STORE = {"en": "en-US"}.get(LANG, LANG)
+STORE = {"en": "en-US", "es": "es-ES", "de": "de-DE", "fr": "fr-FR", "nl": "nl-NL"}.get(LANG, LANG)
 RAW = pathlib.Path(os.environ.get("VIDEO_DIR", ROOT / "docs" / "screenshots" / "raw" / "video"))
 SRC, T0 = RAW / f"{LANG}.mov", RAW / f"{LANG}.t0"
+PREVIEW = ROOT / "docs" / "screenshots" / "preview"
 OUT = (pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv
-       else ROOT / "docs" / "screenshots" / "preview" / STORE / "app-preview.mp4")
+       else PREVIEW / "app-preview.mp4" if LANG == "en"   # 영어는 모든 언어의 공용 영상
+       else PREVIEW / STORE / "app-preview.mp4")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 W, H = 886, 1920
 
@@ -39,6 +42,7 @@ W, H = 886, 1920
 SCENES = [0.0, 4.5, 9.0]
 LAST_HOLD = 4.5          # 마지막 장면이 실제로 바뀐 뒤 보여 줄 길이
 END_CARD = 2.2
+MIN_TOTAL = 15.4         # App Store 는 15초 미만을 받지 않는다. 장면이 짧게 잡히면 끝 화면을 늘린다
 
 # 장면마다 한 줄 + 끝 화면(이름, 부제). 스토어 스크린샷 헤드라인(make_marketing_screenshots.py)과 같은 이야기를
 # 영상 한 줄로. 화면에 실제로 보이는 것만 말한다. 언어마다 따로 쓴다(기계번역 금지).
@@ -50,7 +54,19 @@ COPY = {
     "ko": ["먹은 순간을 톡, 사진으로",
            "한 끼 한 끼 또렷하게",
            "한 끼만 남겨도 이어져요",
-           ("세끼", "아침 점심 저녁을 한 장으로 남겨요")],
+           ("세끼", "사진 한 장으로 쓰는 식단 기록")],
+    "zh-Hans": ["吃之前，随手拍一张",
+                "每一餐，都看得清清楚楚",
+                "每天记一餐，打卡不中断",
+                ("Sekki", "拍照记三餐，饮食记录不断档")],
+    "ja": ["食べる前に、パシャッと1枚",
+           "一食ずつ、くっきり残る",
+           "1日1食でも、記録はつづく",
+           ("Sekki", "写真で続ける食事記録")],
+    "es": ["Hazle una foto antes de comer",
+           "Cada comida, con todo detalle",
+           "Una comida al día mantiene tu racha",
+           ("Sekki", "Tu diario de comidas con fotos")],
 }
 
 # 자막 띠: 상태 막대 아래 머리 줄(제목 · 단추) 자리를 덮는다
@@ -80,9 +96,11 @@ def gray_frames(cfr: pathlib.Path, a: float, dur: float, fps: int = 20):
 def first_screen(cfr: pathlib.Path, t0: float) -> float:
     """앱의 첫 화면이 보인 시각: 런치 화면(한 가지 색) 뒤 처음으로 내용이 있는 프레임."""
     # 그리기 시작한 한 프레임에 속지 않게, 내용이 있는 프레임이 0.2초 이어진 첫 순간을 고른다
+    # 앱이 빨리 뜨면 찾기 시작점에 아직 홈 화면이 보인다. 홈 화면도 '내용' 이라 런치 화면을 지난 뒤부터 찾는다
     a = max(t0 - 1.0, 0)
     frames = gray_frames(cfr, a, 6.0)
-    for i in range(len(frames) - 4):
+    blank = next((i for i, f in enumerate(frames) if f[40:200].std() <= 6), 0)
+    for i in range(blank, len(frames) - 4):
         if all(f[40:200].std() > 6 for f in frames[i:i + 4]):
             return a + i / 20
     return t0
@@ -120,6 +138,12 @@ html, body {{ margin:0; width:{W}px; height:{H}px; background:transparent; overf
   font-family:-apple-system, "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", "Thonburi", sans-serif; }}
 :lang(ko) .line {{ word-break:keep-all; }}
 """
+# ⚠️ 헤드리스 Chrome 은 -apple-system 을 못 찾아 다음 글꼴(Apple SD Gothic Neo)로 그린다. 거기엔 á · ñ 같은 악센트 글자가
+#    없어 그 글자만 다른 글꼴로 튀고, 한자 · 가나도 한국어 모양으로 섞인다. 언어마다 그 언어 글꼴을 앞에 둔다(영어 · 한국어는 그대로).
+LEAD_FONT = {"ja": "Hiragino Sans", "zh-Hans": "PingFang SC", "zh-Hant": "PingFang TC", "th": "Thonburi"}.get(
+    LANG, None if LANG in ("en", "ko") else "Helvetica Neue")
+if LEAD_FONT:
+    BASE_CSS += f'html, body {{ font-family:"{LEAD_FONT}", sans-serif; }}\n'
 
 
 def caption_html(line: str) -> str:
@@ -158,7 +182,7 @@ def main():
         start = first_screen(cfr, t0)
         cuts = [start] + [snap(cfr, start + s) for s in SCENES[1:]]
         clip = cuts[-1] + LAST_HOLD - start
-        total = clip + END_CARD
+        total = max(clip + END_CARD, MIN_TOTAL)
         marks = [c - start for c in cuts]
         spans = list(zip(marks, marks[1:] + [clip]))
         print(f"🎬 [{LANG}] 앱이 뜬 시각 {t0:.2f}s · 첫 화면 {start:.2f}s · 장면 " +
@@ -171,7 +195,7 @@ def main():
 
         inputs = ["-i", str(cfr)]
         fc = [f"[0:v]trim=start={start:.3f}:duration={clip:.3f},setpts=PTS-STARTPTS,"
-              f"tpad=stop_mode=clone:stop_duration={END_CARD}[v0]"]
+              f"tpad=stop_mode=clone:stop_duration={total - clip:.3f}[v0]"]
         last = "v0"
         # 마지막 자막은 끝 화면 밑에 깔려 같이 흐려지게 끝까지 둔다(먼저 사라지면 제목 줄이 한 번 비친다)
         spans[-1] = (spans[-1][0], total)
