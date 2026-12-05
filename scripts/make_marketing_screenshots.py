@@ -22,7 +22,7 @@ SHOTS = [
     ("01-feed.png",     "hero-bleed",  "먹은 순간을 톡, 사진으로", "빈 칸 없이 쌓이는 나만의 식사 일기"),
     ("02-detail.png",   "left-text",   "한 끼 한 끼<br>또렷하게", "시간과 메모까지 함께 남아요"),
     ("03-stats.png",    "text-bottom", "한 끼만 남겨도 이어져요", "놓친 날이 있어도 기록은 줄지 않아요"),
-    ("04-settings.png", "dark",        "챙길 식사만 알려드려요", "내 생활에 맞춘 식사 알림"),
+    ("04-settings.png", "dark",        "내 방식대로<br>맞춰 써요", "끼니 시간부터 화면까지 직접 골라요"),
 ]
 
 # 언어별 문구. 한국어는 위 SHOTS 그대로(원본 docs/screenshots/ → marketing/ko/),
