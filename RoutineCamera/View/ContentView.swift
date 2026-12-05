@@ -439,6 +439,11 @@ struct ContentView: View {
                     } // end else (격자 모드)
                 }
                 .zIndex(0)
+                #if DEBUG
+                .onReceive(NotificationCenter.default.publisher(for: SekkiDemo.step)) { note in
+                    if note.object as? String == "stats" { show(.stats) }
+                }
+                #endif
                 .onAppear {
                     #if DEBUG
                     // UI 검증용: 환경변수로 카메라 시트 자동 오픈 (시뮬레이터 스크린샷 검증에 사용)

@@ -1099,6 +1099,10 @@ class MealRecordStore: ObservableObject {
                                          finishedAt: capturedAt?.addingTimeInterval(Double(11 + (dayOffset * 3 + slotIndex * 5) % 14) * 60)))
             }
         }
+        // 미리보기 영상: 오늘 저녁은 빼 두었다가 시연 중에 '방금 찍은 것' 으로 넣는다 (→ SekkiDemo)
+        if SekkiDemo.isOn, let last = result.last, Calendar.current.isDateInToday(last.date), last.mealType == .dinner {
+            SekkiDemo.pendingMeal = result.removeLast()
+        }
         records = result
         HabitStore.shared.seedForScreenshots(days: 21)
     }

@@ -243,7 +243,24 @@ struct MomentsView: View {
                     }
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: SekkiDemo.step)) { note in
+            switch note.object as? String {
+            case "snap":
+                if let meal = SekkiDemo.pendingMeal {
+                    SekkiDemo.pendingMeal = nil
+                    withAnimation(.spring(duration: 0.5)) { mealStore.records = mealStore.records + [meal] }
+                }
+            case "detail":
+                let moments = mealStore.feedDays.flatMap(\.records)
+                testDetailRecord = moments.first { Calendar.current.isDateInToday($0.date) && $0.mealType == .breakfast }
+                    ?? moments.first
+            case "undetail":
+                testDetailRecord = nil
+            default: break
+            }
+        }
         .onAppear {
+            SekkiDemo.start()
             guard ProcessInfo.processInfo.environment["OPEN_FIRST_DETAIL_FOR_TEST"] == "1" else { return }
             // 기록을 불러오는 데 시간이 걸릴 수 있어, 기록이 보일 때까지 몇 번 더 본다
             func openFirst(_ attempt: Int) {

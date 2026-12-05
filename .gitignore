@@ -13,3 +13,6 @@ xcuserdata/
 
 # DeployBar 아카이브·내보내기 산출물 — 배포할 때마다 새로 만들어진다
 build/
+
+# 미리보기 영상 녹화 원본 (scripts/take_demo_video.sh)
+docs/screenshots/raw/video/
