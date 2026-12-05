@@ -21,6 +21,7 @@ struct SettingsView: View {
     @ObservedObject var settingsManager: SettingsManager
     @ObservedObject private var friendManager = FriendManager.shared
     @AppStorage("showsDayCheckIn") private var showsDayCheckIn = true // 홈 맨 위 '오늘 챙긴 것' 카드 (MomentsView 와 같은 값)
+    @AppStorage(HabitStore.medicationEnabledKey) private var medicationEnabled = false // 복용 약 (기본 끔)
     @AppStorage("showsSnackLabel") private var showsSnackLabel = true // 순간 피드의 간식 기록에 "간식" 이름표 (MomentsView 와 같은 값)
     @ObservedObject private var subscription = SubscriptionManager.shared
     @ObservedObject private var locationProvider = MealLocationProvider.shared
@@ -97,6 +98,10 @@ struct SettingsView: View {
                 DietGuideView()
             } label: {
                 SettingsValueRow(title: "내 식단 가이드", systemImage: "list.clipboard", value: nil)
+            }
+            // 기본은 꺼져 있다 — 켠 사람만 홈에서 약을 챙긴다
+            linkRow("복용 약", systemImage: "pills", value: onOff(medicationEnabled)) {
+                MedicationSettingsSections()
             }
             linkRow("알림", systemImage: "bell",
                     value: onOff(notificationManager.notificationsEnabled && notificationManager.mealRemindersEnabled)) {

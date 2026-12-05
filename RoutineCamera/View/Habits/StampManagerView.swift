@@ -57,6 +57,9 @@ struct StampManagerView: View {
                 }
             }
 
+            // 가이드에서 넣은 규칙이 있으면 알림을 여기서 고친다
+            if !habits.rules.isEmpty { RuleReminderSection() }
+
             Section {
                 Button {
                     if subscription.allows(.customStamps) { showingCreate = true } else { showingPaywall = true }
@@ -90,6 +93,10 @@ struct StampManagerView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(stamp.displayName)
                     .foregroundStyle(.primary)
+                if let detail = stamp.detail {
+                    Text(detail)
+                        .foregroundStyle(.secondary)
+                }
                 Text(stamp.kind.title)
                     .font(.caption)
                     .foregroundStyle(stamp.kind.color)

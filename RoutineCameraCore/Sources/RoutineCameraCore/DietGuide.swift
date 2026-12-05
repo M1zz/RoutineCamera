@@ -144,9 +144,15 @@ extension DietGuide {
         var tableLines: [String] = []
         var titleConsumed = false
         var lastWasQuote = false
+        var spacedTableStart = false
 
         func flushTable() {
             guard !tableLines.isEmpty else { return }
+            // 탭으로 된 표에는 구분선이 없다 — 첫 줄이 머리글처럼 생겼으면("영역 | 규칙") 머리글로 본다
+            if spacedTableStart, tableLines.count >= 3, looksLikeHeader(cells(of: tableLines[0])) {
+                tableLines.insert("|---|", at: 1)
+            }
+            spacedTableStart = false
             if let table = table(from: tableLines) { current.blocks.append(.table(table)) }
             tableLines.removeAll()
         }
@@ -178,6 +184,12 @@ extension DietGuide {
 
             if line.hasPrefix("|") {
                 tableLines.append(line)
+                continue
+            }
+            // 표 계산 앱 · 메모에서 복사한 표: 칸 사이가 탭(또는 빈칸 여러 개)이다
+            if heading(in: line) == nil, bulletBody(line) == nil, let cells = spacedCells(of: line) {
+                if tableLines.isEmpty { spacedTableStart = true }
+                tableLines.append("| " + cells.joined(separator: " | ") + " |")
                 continue
             }
             flushTable()
@@ -369,6 +381,37 @@ extension DietGuide {
         let rest = trimmed.dropFirst().trimmingCharacters(in: .whitespaces)
         guard !rest.isEmpty else { return nil }
         return (grade, rest)
+    }
+
+    /// "술\t0잔" · "술    0잔" → ["술", "0잔"]. 칸이 둘 이상일 때만
+    static func spacedCells(of line: String) -> [String]? {
+        guard line.contains("\t") || line.contains("   ") else { return nil }
+        var cells: [String] = []
+        var current = ""
+        var spaces = 0
+        for ch in line {
+            if ch == "\t" {
+                cells.append(current); current = ""; spaces = 0
+            } else if ch == " " {
+                spaces += 1
+            } else {
+                if spaces >= 3 { cells.append(current); current = "" }
+                else if spaces > 0 { current += String(repeating: " ", count: spaces) }
+                spaces = 0
+                current.append(ch)
+            }
+        }
+        cells.append(current)
+        cells = cells.map { $0.trimmingCharacters(in: .whitespaces) }
+        guard cells.count >= 2, cells.filter({ !$0.isEmpty }).count >= 2 else { return nil }
+        return cells
+    }
+
+    /// 짧고 숫자가 없는 칸들 — "영역 | 규칙" · "Area | Rule"
+    private static func looksLikeHeader(_ cells: [String]) -> Bool {
+        !cells.isEmpty && cells.allSatisfy { cell in
+            !cell.isEmpty && cell.count <= 12 && !cell.contains(where: \.isNumber)
+        }
     }
 
     private static func cells(of line: String) -> [String] {

@@ -153,6 +153,8 @@ struct DietGuideView: View {
     @ObservedObject private var notificationManager = NotificationManager.shared
     @State private var editorDraft: EditorDraft?
     @State private var showingPresets = false
+    @State private var showingRuleImport = false
+    @ObservedObject private var habits = HabitStore.shared
 
     /// 편집기를 열 때 처음 넣어 둘 글
     struct EditorDraft: Identifiable {
@@ -168,6 +170,7 @@ struct DietGuideView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         nowCard
+                        rulesCard
                         DietGuideContent(guide: store.guide, currentMeal: DietGuideClock.currentMeal(store: store),
                                          currentWeek: store.currentWeek(), restartWeeks: store.restartWeeks)
                         optionsCard
@@ -206,8 +209,19 @@ struct DietGuideView: View {
         .sheet(isPresented: $showingPresets) {
             DietGuidePresetPicker()
         }
+        .sheet(isPresented: $showingRuleImport) {
+            NavigationStack { RuleImportView(rules: store.guide.rules) }
+        }
         #if DEBUG
         .onAppear {
+            // 검증용: OPEN_RULE_IMPORT_FOR_TEST=1 이면 규칙 고르기를 바로 연다
+            // "import" 면 화면을 거치지 않고 바로 체크 목록에 넣는다 (홈 카드를 볼 때)
+            let ruleHook = ProcessInfo.processInfo.environment["OPEN_RULE_IMPORT_FOR_TEST"]
+            if ruleHook == "1", !store.guide.rules.isEmpty {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { showingRuleImport = true }
+            } else if ruleHook == "import" {
+                habits.importRules(store.guide.rules, replacingOthers: true)
+            }
             // 검증용: OPEN_DIET_PRESETS_FOR_TEST=1 이면 추천 식단을 바로 연다
             if ProcessInfo.processInfo.environment["OPEN_DIET_PRESETS_FOR_TEST"] == "1" {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { showingPresets = true }
@@ -240,6 +254,51 @@ struct DietGuideView: View {
             .padding(16)
             .background(RoundedRectangle(cornerRadius: 16).fill(meal.symbolColor.opacity(0.12)))
             .accessibilityElement(children: .combine)
+        }
+    }
+
+    // MARK: 규칙 챙겨 받기
+
+    /// 가이드에 규칙표가 있으면: 줄마다 날마다 챙길 것으로 넣게 한다. 이미 넣었으면 그렇다고만 알린다
+    @ViewBuilder private var rulesCard: some View {
+        let rules = store.guide.rules
+        if !rules.isEmpty {
+            let imported = rules.allSatisfy { rule in habits.stamps.contains(rule) }
+            VStack(alignment: .leading, spacing: 10) {
+                Label {
+                    Text("이 규칙들을 날마다 챙겨 드릴까요?", comment: "Diet guide card title: offer to help the user keep the rules in their guide every day")
+                        .font(.headline)
+                } icon: {
+                    Image(systemName: "checklist").foregroundStyle(Color.accentColor)
+                }
+                Text(rules.map { "\($0.symbol) \($0.displayName)" }.joined(separator: "  "))
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("때가 되면 먼저 알려 드리고, 해낸 것은 홈에서 눌러 남겨요.",
+                     comment: "Diet guide card description: reminders arrive ahead of time and the user taps what they did on the home screen")
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if imported {
+                    Label {
+                        Text("홈에서 챙겨 드리고 있어요", comment: "Diet guide card status: the rules are already being looked after on the home screen")
+                    } icon: {
+                        Image(systemName: "checkmark.circle.fill")
+                    }
+                    .foregroundStyle(.green)
+                } else {
+                    Button {
+                        showingRuleImport = true
+                    } label: {
+                        Text("챙겨 받기", comment: "Diet guide button: start getting help with the rules in the guide")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.large)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemGroupedBackground)))
         }
     }
 

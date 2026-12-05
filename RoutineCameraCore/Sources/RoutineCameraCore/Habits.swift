@@ -26,13 +26,29 @@ public struct Stamp: Codable, Hashable, Identifiable, Sendable {
     /// 직접 만든 스탬프의 이름. 기본 스탬프는 nil 이고 앱이 사용자 언어로 이름을 붙인다.
     public var name: String?
     public var kind: Kind
+    /// 규칙의 내용 ("주 5~6일, 40분 이상"). 있으면 홈에서 이름 아래에 함께 보인다. 보통 스탬프는 nil
+    public var detail: String?
+    /// 한 주에 채울 날 수 ("주 5~6일" 의 5). nil 이면 날마다 하는 것
+    public var weeklyGoal: Int?
+    /// "주 5~6일" 의 6. 범위가 아니면 nil
+    public var weeklyGoalMax: Int?
+    /// 날마다 알릴 시각 (자정부터 분). "저녁 8시 이후 금식" → 1200
+    public var remindAt: Int?
 
-    public init(id: String, symbol: String, name: String? = nil, kind: Kind) {
+    public init(id: String, symbol: String, name: String? = nil, kind: Kind, detail: String? = nil,
+                weeklyGoal: Int? = nil, weeklyGoalMax: Int? = nil, remindAt: Int? = nil) {
         self.id = id
         self.symbol = symbol
         self.name = name
         self.kind = kind
+        self.detail = detail
+        self.weeklyGoal = weeklyGoal
+        self.weeklyGoalMax = weeklyGoalMax
+        self.remindAt = remindAt
     }
+
+    /// 가이드의 규칙표에서 만든 스탬프인가
+    public var isRule: Bool { detail != nil && !isMedication }
 
     public var isCustom: Bool { id.hasPrefix(Self.customPrefix) }
 
@@ -40,6 +56,20 @@ public struct Stamp: Codable, Hashable, Identifiable, Sendable {
 
     public static func custom(symbol: String, name: String, kind: Kind) -> Stamp {
         Stamp(id: customPrefix + UUID().uuidString, symbol: symbol, name: name, kind: kind)
+    }
+
+    // MARK: 복용 약
+
+    /// 복용 약 스탬프의 아이디 머리. "custom-" 으로 시작해 적은 이름 그대로 보인다.
+    public static let medicationPrefix = customPrefix + "med-"
+
+    /// 복용 약인가 — 설정 > 복용 약에서 만들고, 먹은 날에 찍는다
+    public var isMedication: Bool { id.hasPrefix(Self.medicationPrefix) }
+
+    /// 약 하나 (하루에 여러 번 먹으면 먹는 때마다 하나씩). `minute` 은 먹는 시각 — 그때 알린다
+    public static func medication(name: String, minute: Int) -> Stamp {
+        Stamp(id: medicationPrefix + UUID().uuidString, symbol: "💊", name: name, kind: .more,
+              remindAt: min(max(minute, 0), 24 * 60 - 1))
     }
 
     /// 처음 쓰는 사람에게 깔아 두는 스탬프. 순서대로 보인다.
@@ -133,6 +163,39 @@ public enum HabitStats {
             day = previous
         }
         return streak
+    }
+
+    /// 그 날이 든 주에 찍은 날 수 (주의 첫날은 달력 설정을 따른다). 그 주 안에서 `day` 뒤의 날은 세지 않는다
+    public static func weekCount(of stampID: String, in logs: [String: DayLog],
+                                 weekOf day: Date = Date(), calendar: Calendar = .current) -> Int {
+        guard let week = calendar.dateInterval(of: .weekOfYear, for: day) else { return 0 }
+        return count(of: stampID, in: logs, from: week.start, to: day)
+    }
+
+    /// 주 목표를 어디까지 왔는지
+    public enum WeekPace: Equatable, Sendable {
+        /// 이번 주 목표를 채웠다
+        case done
+        /// 아직 여유가 있다
+        case onTrack
+        /// 남은 날을 하루도 빠짐없이 해야 채운다
+        case tight
+        /// 남은 날을 다 해도 못 채운다
+        case short
+    }
+
+    /// - Parameters:
+    ///   - count: 이번 주에 찍은 날 수
+    ///   - stampedToday: 그 날 이미 찍었는지 (찍었으면 그 날은 남은 날에서 뺀다)
+    public static func weekPace(goal: Int, count: Int, stampedToday: Bool,
+                                day: Date = Date(), calendar: Calendar = .current) -> WeekPace {
+        if count >= goal { return .done }
+        guard let week = calendar.dateInterval(of: .weekOfYear, for: day) else { return .onTrack }
+        let passed = calendar.dateComponents([.day], from: week.start, to: calendar.startOfDay(for: day)).day ?? 0
+        let left = max(0, 7 - passed - (stampedToday ? 1 : 0))
+        let needed = goal - count
+        if needed > left { return .short }
+        return needed == left ? .tight : .onTrack
     }
 
     /// 가장 길게 이어서 찍은 날 수

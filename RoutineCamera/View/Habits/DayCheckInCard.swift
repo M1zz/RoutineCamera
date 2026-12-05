@@ -18,6 +18,12 @@ struct DayCheckInCard: View {
     var wrapsStamps = false
 
     private var log: DayLog { habits.log(on: date) }
+    private var rules: [Stamp] { habits.rules }
+    private var plainStamps: [Stamp] { habits.stamps.filter { !$0.isRule && !$0.isMedication } }
+    @AppStorage(HabitStore.medicationEnabledKey) private var medicationEnabled = false
+    /// 복용 약 (켠 사람만) — 맨 위에 둔다
+    private var medications: [Stamp] { medicationEnabled ? habits.medications : [] }
+    private var rows: [Stamp] { medications + rules }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -39,7 +45,23 @@ struct DayCheckInCard: View {
                 }
             }
 
-            stamps
+            // 점수는 매기지 않는다 — 해낸 것만 남긴다 (사용자 결정 2026-12-05 "감시가 아니라 챙겨 주기")
+            if !rows.isEmpty {
+                VStack(spacing: 0) {
+                    ForEach(rows) { rule in
+                        RuleRow(rule: rule, date: date, isOn: log.stamps.contains(rule.id)) {
+                            // 먹은 것을 되돌리면 그날 약 사진도 지운다 — 사진이 있으면 먹은 것이다
+                            if rule.isMedication, log.stamps.contains(rule.id) {
+                                MedicationPhotoStore.shared.remove(stampID: rule.id, date: date)
+                            }
+                            withAnimation(.snappy(duration: 0.2)) { habits.toggle(rule, on: date) }
+                        }
+                        if rule.id != rows.last?.id { Divider() }
+                    }
+                }
+            }
+            // 규칙만 쓰는 사람에게는 빈 스탬프 줄을 보이지 않는다
+            if rules.isEmpty || !plainStamps.isEmpty { stamps }
 
             HStack(spacing: 10) {
                 CupCounter(symbol: "drop.fill", color: .water,
@@ -79,11 +101,89 @@ struct DayCheckInCard: View {
     }
 
     private var chips: some View {
-        ForEach(habits.stamps) { stamp in
+        ForEach(plainStamps) { stamp in
             StampChip(stamp: stamp, isOn: log.stamps.contains(stamp.id)) {
                 withAnimation(.snappy(duration: 0.2)) { habits.toggle(stamp, on: date) }
             }
         }
+    }
+}
+
+/// 규칙 한 줄: 이름과 내용을 함께 보여 주고, 누르면 그날 지킨 것으로 찍는다.
+/// 한 주에 며칠인 규칙은 이번 주에 몇 번째인지 함께 센다.
+struct RuleRow: View {
+    let rule: Stamp
+    let date: Date
+    let isOn: Bool
+    let action: () -> Void
+    @ObservedObject private var habits = HabitStore.shared
+
+    var body: some View {
+        HStack(spacing: 8) {
+            toggleButton
+            // 약은 사진으로도 남길 수 있다 — 찍으면 먹은 것으로 남는다
+            if rule.isMedication { MedicationPhotoButton(pill: rule, date: date) }
+        }
+    }
+
+    private var toggleButton: some View {
+        Button(action: action) {
+            HStack(alignment: .top, spacing: 10) {
+                Text(rule.symbol)
+                    .font(.title3)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(rule.displayName)
+                        .font(.body.weight(.semibold))
+                    if let detail = rule.detail {
+                        Text(detail)
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else if rule.isMedication {
+                        // 먹었으면 그렇다고, 아직이면 먹는 시각
+                        Group {
+                            if isOn {
+                                Text("먹었어요", comment: "Medication: marked as taken (also the notification action button)")
+                            } else if let minute = rule.remindAt {
+                                Text(RuleReminderSection.timeText(minute: minute))
+                            }
+                        }
+                        .font(.body)
+                        .foregroundStyle(isOn ? rule.kind.color : Color.secondary)
+                    }
+                    if let goal = rule.weeklyGoal { weekLine(goal: goal) }
+                }
+                Spacer(minLength: 8)
+                Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+                    .foregroundStyle(isOn ? rule.kind.color : Color(.tertiaryLabel))
+                    .contentTransition(.symbolEffect(.replace))
+                    .accessibilityHidden(true)
+            }
+            .padding(.vertical, 8)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: isOn)
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(isOn ? Text("찍음", comment: "VoiceOver: stamp is marked") : Text("안 찍음", comment: "VoiceOver: stamp is not marked"))
+        .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
+    }
+
+    @ViewBuilder
+    private func weekLine(goal: Int) -> some View {
+        let count = HabitStats.weekCount(of: rule.id, in: habits.logs, weekOf: date)
+        let pace = HabitStats.weekPace(goal: goal, count: count, stampedToday: isOn, day: date)
+        HStack(spacing: 6) {
+            if pace == .done { Image(systemName: "checkmark.seal.fill") }
+            Text("이번 주 \(count)/\(goal)", comment: "Weekly rule progress: days done this week / weekly goal")
+                .monospacedDigit()
+        }
+        .font(.body.weight(.medium))
+        // 빠듯하다고 재촉하지 않는다 — 몇 번 했는지만 보여 준다
+        .foregroundStyle(pace == .done ? Color.green : Color.accentColor)
     }
 }
 
