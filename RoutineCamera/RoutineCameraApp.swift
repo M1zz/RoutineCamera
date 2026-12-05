@@ -55,6 +55,8 @@ struct RoutineCameraApp: App {
                 // 받은 친구 요청 점이 앱을 다시 열 때마다 맞도록
                 Task { await FriendManager.shared.refreshSocialGraph() }
                 MealCloudSync.shared.appBecameActive()
+                // 챙김 알림 · 약 알림은 며칠 치만 걸려 있다 — 열 때마다 다시 채운다
+                NotificationManager.shared.scheduleRuleReminders()
             }
         }
     }
@@ -141,6 +143,14 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         || response.actionIdentifier == NotificationManager.afterPhotoActionID,
        let raw = info["mealType"] as? String, let mealType = MealType(rawValue: raw) {
       await MainActor.run { NotificationManager.shared.requestedCameraMeal = mealType }
+      return
+    }
+
+    // 복용 약 알림의 "먹었어요" — 앱을 열지 않고 그 날에 남긴다 (두 번 눌러도 지워지지 않는다)
+    if response.actionIdentifier == NotificationManager.medicationTakenActionID {
+      guard let stampID = info["stampID"] as? String else { return }
+      let day = (info["day"] as? String).flatMap(DayKey.date(from:)) ?? Date()
+      await MainActor.run { HabitStore.shared.setStamp(id: stampID, on: true, date: day) }
       return
     }
 

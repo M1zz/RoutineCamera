@@ -148,7 +148,19 @@ class NotificationManager: ObservableObject {
             intentIdentifiers: [],
             options: []
         )
-        UNUserNotificationCenter.current().setNotificationCategories([category])
+        // 복용 약 알림: "먹었어요" — 앱을 열지 않고 남긴다
+        let taken = UNNotificationAction(
+            identifier: NotificationManager.medicationTakenActionID,
+            title: String(localized: "먹었어요", comment: "Medication: marked as taken (also the notification action button)"),
+            options: []
+        )
+        let medication = UNNotificationCategory(
+            identifier: NotificationManager.medicationCategoryID,
+            actions: [taken],
+            intentIdentifiers: [],
+            options: []
+        )
+        UNUserNotificationCenter.current().setNotificationCategories([category, medication])
     }
 
     // 식전만 찍었을 때, 잠시 후 "다 드셨어요?" 알림 → 누르면 식후 카메라, 또는 알림에서 바로 '다 먹음' 원탭
@@ -227,6 +239,7 @@ class NotificationManager: ObservableObject {
             DispatchQueue.main.async {
                 self.notificationsEnabled = authorized
                 self.scheduleMealNotifications()
+                self.scheduleRuleReminders()
             }
         }
     }

@@ -101,6 +101,42 @@ final class HabitStore: ObservableObject {
         setStamps(reordered)
     }
 
+    // MARK: - 규칙 (가이드의 규칙표에서 만든 스탬프)
+
+    var rules: [Stamp] { stamps.filter(\.isRule) }
+
+    /// 규칙을 맨 앞에 넣는다. 이름이 같은 규칙은 아이디가 같아 내용만 바뀌고 지난 기록은 이어진다.
+    /// - Parameter replacingOthers: 지금 쓰는 스탬프를 빼고 규칙만 남길지
+    /// 복용 약은 "지금 쓰는 스탬프 빼기" 에도 남는다 (설정 > 복용 약에서만 지운다).
+    func importRules(_ rules: [Stamp], replacingOthers: Bool) {
+        let ids = Set(rules.map(\.id))
+        setStamps(rules + stamps.filter { !ids.contains($0.id) && (!replacingOthers || $0.isMedication) })
+    }
+
+    // MARK: - 복용 약
+
+    /// 복용 약을 쓸지 (기본 끔). 설정 > 복용 약에서 켠다
+    nonisolated static let medicationEnabledKey = "medicationEnabled"
+
+    static var medicationEnabled: Bool { UserDefaults.standard.bool(forKey: medicationEnabledKey) }
+
+    /// 먹는 시각 순
+    var medications: [Stamp] {
+        stamps.filter(\.isMedication).sorted { ($0.remindAt ?? 0, $0.id) < ($1.remindAt ?? 0, $1.id) }
+    }
+
+    /// 스탬프 하나의 이름 · 시각을 고친다 (아이디는 그대로 — 지난 기록이 이어진다)
+    func update(_ stamp: Stamp) {
+        setStamps(stamps.map { $0.id == stamp.id ? stamp : $0 })
+    }
+
+    /// 누를 때마다 뒤집지 않고 정한 값으로 둔다 — 알림의 "먹었어요" 를 두 번 눌러도 지워지지 않게
+    func setStamp(id: String, on: Bool, date: Date) {
+        update(date) { log in
+            if on { log.stamps.insert(id) } else { log.stamps.remove(id) }
+        }
+    }
+
     // MARK: - iCloud 동기화
 
     /// 동기화할 문서: 날짜마다 하나, 스탬프 목록 하나. 값은 JSON.
@@ -149,6 +185,7 @@ final class HabitStore: ObservableObject {
             logs = newLogs
             persistLogs()
         }
+        NotificationManager.shared.scheduleRuleReminders()
     }
 
     #if DEBUG
@@ -178,6 +215,8 @@ final class HabitStore: ObservableObject {
     private func saveLogs() {
         persistLogs()
         MealCloudSync.shared.localRecordsChanged()
+        // 오늘 해낸 것 · 먹은 약은 오늘 알림에서 빠진다
+        NotificationManager.shared.scheduleRuleReminders()
     }
 
     private func persistLogs() {
@@ -188,6 +227,7 @@ final class HabitStore: ObservableObject {
         defaults.set(Self.encode(stamps), forKey: Self.stampsKey)
         defaults.set(stampsModifiedAt, forKey: Self.stampsModifiedKey)
         MealCloudSync.shared.localRecordsChanged()
+        NotificationManager.shared.scheduleRuleReminders()
     }
 
     private static func encode<T: Encodable>(_ value: T) -> Data {
