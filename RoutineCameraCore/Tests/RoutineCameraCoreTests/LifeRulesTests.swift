@@ -52,6 +52,9 @@ final class LifeRulesTests: XCTestCase {
         XCTAssertEqual(LifeRules.weeklyGoal(in: "4-5x/week, 30 min"), 4...5)
         XCTAssertNil(LifeRules.weeklyGoal(in: "주 1회 이하"))
         XCTAssertNil(LifeRules.weeklyGoal(in: "주 7일"))
+        // 7 을 넘는 아래 끝은 8...7 을 만들다 죽었다
+        XCTAssertNil(LifeRules.weeklyGoal(in: "주 8~9회"))
+        XCTAssertNil(LifeRules.weeklyGoal(in: "9 times a week"))
     }
 
     func testRemindMinute() {

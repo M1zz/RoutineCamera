@@ -87,9 +87,10 @@ public enum LifeRules {
         for pattern in patterns {
             guard let groups = matches(pattern, in: sentence), let low = groups[1].flatMap({ Int($0) }) else { continue }
             let high = groups[2].flatMap { Int($0) } ?? low
-            let range = min(low, high)...min(max(low, high), 7)
-            guard range.lowerBound >= 1, range.lowerBound <= 6 else { return nil }
-            return range
+            // 아래 끝을 먼저 본다 — "주 8~9회" 처럼 7 을 넘으면 8...7 을 만들다 죽는다
+            let lowest = min(low, high)
+            guard lowest >= 1, lowest <= 6 else { return nil }
+            return lowest...min(max(low, high), 7)
         }
         return nil
     }
