@@ -1128,6 +1128,8 @@ class MealRecordStore: ObservableObject {
             SekkiDemo.pendingMeal = result.removeLast()
         }
         records = result
+        // 21일 기록에 맞는 업적을 켠다 (안 켜면 통계 화면이 '이어 온 21일' 옆에 업적 0개를 보인다)
+        AchievementManager.shared.checkAndUnlockAchievements(mealStore: self)
         HabitStore.shared.seedForScreenshots(days: 21)
     }
     #endif
