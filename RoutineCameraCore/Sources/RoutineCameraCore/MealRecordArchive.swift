@@ -17,16 +17,20 @@ public struct StoredMealRecord: Codable, Sendable {
     public let record: MealRecord
     public let beforeImageFile: String?
     public let afterImageFile: String?
+    /// 더 남긴 사진의 파일 이름들 (넘겨 보는 순서대로). 없는 기록에는 이 칸을 쓰지 않는다
+    public let extraImageFiles: [String]
 
     private enum FileKeys: String, CodingKey {
         case beforeImageFile
         case afterImageFile
+        case extraImageFiles
     }
 
-    public init(record: MealRecord, beforeImageFile: String?, afterImageFile: String?) {
+    public init(record: MealRecord, beforeImageFile: String?, afterImageFile: String?, extraImageFiles: [String] = []) {
         self.record = record
         self.beforeImageFile = beforeImageFile
         self.afterImageFile = afterImageFile
+        self.extraImageFiles = extraImageFiles
     }
 
     public init(from decoder: Decoder) throws {
@@ -34,6 +38,7 @@ public struct StoredMealRecord: Codable, Sendable {
         let container = try decoder.container(keyedBy: FileKeys.self)
         beforeImageFile = try container.decodeIfPresent(String.self, forKey: .beforeImageFile)
         afterImageFile = try container.decodeIfPresent(String.self, forKey: .afterImageFile)
+        extraImageFiles = try container.decodeIfPresent([String].self, forKey: .extraImageFiles) ?? []
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -41,6 +46,7 @@ public struct StoredMealRecord: Codable, Sendable {
         var container = encoder.container(keyedBy: FileKeys.self)
         try container.encodeIfPresent(beforeImageFile, forKey: .beforeImageFile)
         try container.encodeIfPresent(afterImageFile, forKey: .afterImageFile)
+        if !extraImageFiles.isEmpty { try container.encode(extraImageFiles, forKey: .extraImageFiles) }
     }
 }
 
@@ -49,6 +55,14 @@ public enum MealRecordArchive {
     /// 끼니 칸 하나의 기본 사진 파일 이름 (예: 2026-09-10_lunch_before.jpg)
     public static func slotName(for record: MealRecord, kind: String) -> String {
         MealImageFileStore.fileName(day: DayKey.string(from: record.date), slot: "\(record.mealType)", kind: kind)
+    }
+
+    /// 더 남긴 사진 한 장의 종류 이름 (파일 이름 · 읽지 못한 사진 목록의 칸 이름에 쓴다)
+    public static func extraKind(_ position: Int) -> String { "extra-\(position)" }
+
+    /// 그 기록의 더 남긴 사진 가운데 읽지 못한 파일들 — 비어 보여도 지운 사진이 아니다
+    public static func unreadableExtraFiles(of record: MealRecord, in unreadable: [String: String]) -> [String] {
+        (0..<MealRecord.maxExtraPhotos * 2).compactMap { unreadable[slotName(for: record, kind: extraKind($0))] }
     }
 
     // MARK: - 쓰기
@@ -100,13 +114,48 @@ public enum MealRecordArchive {
             }
         }
 
+        /// 더 남긴 사진들을 파일로 쓴다. 한 장이라도 못 쓰면 nil — 그 기록의 더 남긴 사진은 모두 바이트로 남긴다
+        /// (일부만 파일로 가면 순서를 되살릴 수 없다).
+        func storeExtras(of record: MealRecord) -> [String]? {
+            guard let store else { return record.extraImageData.isEmpty ? [] : nil }
+            // 읽지 못했던 사진의 파일은 그대로 두고, 그 이름은 피해서 쓴다 (덮어쓰면 그 사진을 잃는다)
+            var files = unreadableExtraFiles(of: record, in: unreadable)
+            referenced.formUnion(files)
+            var position = 0
+            for data in record.extraImageData {
+                // 이미 쓰인 이름(읽지 못한 사진, 같은 날 같은 끼니의 다른 기록)이면 기록 id 를 붙이고, 그것도 쓰였으면 다음 번호로
+                var name: String
+                repeat {
+                    name = slotName(for: record, kind: extraKind(position))
+                    if referenced.contains(name) {
+                        name = MealImageFileStore.fileName(day: DayKey.string(from: record.date),
+                                                           slot: "\(record.mealType)-\(record.id.uuidString)",
+                                                           kind: extraKind(position))
+                    }
+                    position += 1
+                } while referenced.contains(name)
+                do {
+                    try store.write(data, named: name)
+                    referenced.insert(name)
+                    files.append(name)
+                } catch {
+                    keptInline[slotName(for: record, kind: "extra")] = String(describing: error)
+                    return nil
+                }
+            }
+            return files
+        }
+
         for record in records {
             let beforeFile = storeImage(record.beforeImageData, kind: "before", of: record)
             let afterFile = storeImage(record.afterImageData, kind: "after", of: record)
+            let extraFiles = storeExtras(of: record)
             // 파일로 옮긴 사진만 JSON 에서 뺀다. 못 옮긴 사진은 바이트 그대로 남는다.
             let slim = record.replacingImages(before: beforeFile == nil ? record.beforeImageData : nil,
-                                              after: afterFile == nil ? record.afterImageData : nil)
-            entries.append(StoredMealRecord(record: slim, beforeImageFile: beforeFile, afterImageFile: afterFile))
+                                              after: afterFile == nil ? record.afterImageData : nil,
+                                              extras: extraFiles == nil ? record.extraImageData : [])
+            entries.append(StoredMealRecord(record: slim, beforeImageFile: beforeFile, afterImageFile: afterFile,
+                                            extraImageFiles: extraFiles ?? []))
         }
         return Encoded(data: try JSONEncoder().encode(entries), referenced: referenced, keptInline: keptInline)
     }
@@ -137,10 +186,16 @@ public enum MealRecordArchive {
 
         let records = entries.map { entry -> MealRecord in
             let record = entry.record
-            if record.beforeImageData != nil || record.afterImageData != nil { hasInlinePhotos = true }
+            if record.beforeImageData != nil || record.afterImageData != nil || !record.extraImageData.isEmpty {
+                hasInlinePhotos = true
+            }
             let before = record.beforeImageData ?? load(entry.beforeImageFile, kind: "before", of: record)
             let after = record.afterImageData ?? load(entry.afterImageFile, kind: "after", of: record)
-            return record.replacingImages(before: before, after: after)
+            // 읽지 못한 사진은 건너뛰고 칸 이름에 적어 둔다 — 다음 저장이 그 파일을 지우지 않는다
+            let extras = record.extraImageData + entry.extraImageFiles.enumerated().compactMap { position, name in
+                load(name, kind: extraKind(position), of: record)
+            }
+            return record.replacingImages(before: before, after: after, extras: extras)
         }
         return Decoded(records: records, hasInlinePhotos: hasInlinePhotos, unreadable: unreadable)
     }

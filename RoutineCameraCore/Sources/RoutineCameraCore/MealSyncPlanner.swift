@@ -119,6 +119,10 @@ public enum MealSyncPlanner {
         if record.startedAt != nil || record.finishedAt != nil {
             parts.append("pace:\(record.startedAt?.timeIntervalSince1970 ?? 0)-\(record.finishedAt?.timeIntervalSince1970 ?? 0)")
         }
+        // 더 남긴 사진도 있는 기록만 더한다 (같은 이유)
+        if !record.extraImageData.isEmpty {
+            parts.append("extra:" + record.extraImageData.map { "\($0.count)" }.joined(separator: ","))
+        }
         return hexDigest(Data(parts.joined(separator: "|").utf8))
     }
 
@@ -137,10 +141,12 @@ public enum MealSyncPlanner {
 
     // MARK: - 사진 채우기
 
-    /// base 에 없는 사진을 other 의 것으로 채운다 (양쪽에서 식전 · 식후를 따로 찍었을 때 둘 다 남긴다)
+    /// base 에 없는 사진을 other 의 것으로 채운다 (양쪽에서 식전 · 식후를 따로 찍었을 때 둘 다 남긴다).
+    /// 더 남긴 사진은 base 에 하나도 없을 때만 other 의 것을 가져온다 — 양쪽 것을 이어 붙이면 같은 사진이 두 번 들어간다.
     public static func fillingPhotos(of base: MealRecord, from other: MealRecord?) -> MealRecord {
         base.replacingImages(before: base.beforeImageData ?? other?.beforeImageData,
-                             after: base.afterImageData ?? other?.afterImageData)
+                             after: base.afterImageData ?? other?.afterImageData,
+                             extras: base.extraImageData.isEmpty ? other?.extraImageData : nil)
     }
 
     // MARK: - 칸 이름

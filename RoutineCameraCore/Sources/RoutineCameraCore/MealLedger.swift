@@ -115,6 +115,23 @@ public struct MealLedger: Sendable {
         return meal(on: date, mealType) ?? records[records.count - 1]
     }
 
+    /// 사진을 한 장 더 붙인다 (식전 · 식후는 그대로). 먼저 남긴 사진이 없거나 자리가 없으면 붙이지 않는다.
+    /// 먹은 시각 · 식사 시간 · 다 먹음은 건드리지 않는다 — 같은 식사의 다른 사진일 뿐이다.
+    /// - Returns: 붙였으면 true
+    @discardableResult
+    public mutating func addExtraPhoto(date: Date, mealType: MealType, imageData: Data) -> Bool {
+        guard meal(on: date, mealType)?.canAddExtraPhoto == true else { return false }
+        return update(date: date, mealType: mealType) { $0.extraImageData.append(imageData) }
+    }
+
+    /// 더 남긴 사진 한 장을 뺀다 (뒤의 사진은 한 칸씩 당겨진다).
+    /// - Returns: 뺐으면 true
+    @discardableResult
+    public mutating func removeExtraPhoto(date: Date, mealType: MealType, at position: Int) -> Bool {
+        guard let record = meal(on: date, mealType), record.extraImageData.indices.contains(position) else { return false }
+        return update(date: date, mealType: mealType) { $0.extraImageData.remove(at: position) }
+    }
+
     /// "지금 먹는 자리에서 남긴 것" 으로 보는 폭 (고른 먹은 시각과 실제 지금의 차이)
     public static let liveWindow: TimeInterval = 10 * 60
 
@@ -209,6 +226,7 @@ public struct MealLedger: Sendable {
         let dayChanged = !calendar.isDate(latest.date, inSameDayAs: day)
         records[index] = MealRecord(id: latest.id, date: day, mealType: mealType,
                                     beforeImageData: before, afterImageData: after,
+                                    extraImageData: latest.extraImageData,
                                     memo: latest.memo, recordedWithoutPhoto: latest.recordedWithoutPhoto,
                                     hidePhotoCountBadge: latest.hidePhotoCountBadge, visionAnalysis: latest.visionAnalysis,
                                     capturedAt: capturedAt, ateAll: latest.ateAll, place: latest.place, portion: latest.portion,

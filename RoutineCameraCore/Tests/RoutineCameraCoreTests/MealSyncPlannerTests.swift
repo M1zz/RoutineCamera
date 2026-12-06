@@ -159,4 +159,29 @@ final class MealSyncPlannerTests: XCTestCase {
         XCTAssertNil(bare.fingerprint)
         XCTAssertNil(bare.systemFields)
     }
+
+
+    // MARK: 더 남긴 사진
+
+    func testFingerprint_changesWhenAnExtraPhotoIsAddedOrRemoved() {
+        var record = baseRecord()
+        let plain = MealSyncPlanner.fingerprint(of: record)
+        record.extraImageData = [Data([7, 7])]
+        let one = MealSyncPlanner.fingerprint(of: record)
+        record.extraImageData.append(Data([8]))
+        let two = MealSyncPlanner.fingerprint(of: record)
+        XCTAssertEqual(Set([plain, one, two]).count, 3)
+        record.extraImageData = []
+        XCTAssertEqual(MealSyncPlanner.fingerprint(of: record), plain, "없는 기록의 지문은 예전 그대로 (전부 다시 올라가지 않게)")
+    }
+
+    func testFillingPhotos_takesExtrasOnlyWhenBaseHasNone() {
+        var base = baseRecord()
+        var other = baseRecord()
+        other.extraImageData = [Data([5])]
+        XCTAssertEqual(MealSyncPlanner.fillingPhotos(of: base, from: other).extraImageData, [Data([5])])
+        base.extraImageData = [Data([6])]
+        XCTAssertEqual(MealSyncPlanner.fillingPhotos(of: base, from: other).extraImageData, [Data([6])], "이어 붙이면 같은 사진이 두 번 들어간다")
+        XCTAssertEqual(MealSyncPlanner.fillingPhotos(of: base, from: nil).extraImageData, [Data([6])])
+    }
 }

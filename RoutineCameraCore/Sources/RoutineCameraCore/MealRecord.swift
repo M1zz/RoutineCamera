@@ -67,6 +67,9 @@ public struct MealRecord: Identifiable, Codable, Sendable {
     public let mealType: MealType
     public var beforeImageData: Data?
     public var afterImageData: Data?
+    /// 더 남긴 사진 (피드백 "한 기록에 사진을 두 장", 2026-12-06). 식전 · 식후와 달리 뜻이 없는 "한 장 더" 라
+    /// 운동 기록이나 식후 사진을 쓰지 않는 설정에서도 붙는다. 넘겨 보는 순서대로.
+    public var extraImageData: [Data]
     public var memo: String?
     public var recordedWithoutPhoto: Bool
     public var hidePhotoCountBadge: Bool
@@ -83,12 +86,13 @@ public struct MealRecord: Identifiable, Codable, Sendable {
     /// 다 먹은 실제 시각 — 먹는 중이던 식사를 식후 사진이나 "다 먹음" 으로 마쳤을 때만
     public var finishedAt: Date?
 
-    public init(id: UUID = UUID(), date: Date, mealType: MealType, beforeImageData: Data? = nil, afterImageData: Data? = nil, memo: String? = nil, recordedWithoutPhoto: Bool = false, hidePhotoCountBadge: Bool = false, visionAnalysis: VisionAnalysisData? = nil, capturedAt: Date? = nil, ateAll: Bool = false, place: MealPlace? = nil, portion: MealPortion? = nil, startedAt: Date? = nil, finishedAt: Date? = nil) {
+    public init(id: UUID = UUID(), date: Date, mealType: MealType, beforeImageData: Data? = nil, afterImageData: Data? = nil, extraImageData: [Data] = [], memo: String? = nil, recordedWithoutPhoto: Bool = false, hidePhotoCountBadge: Bool = false, visionAnalysis: VisionAnalysisData? = nil, capturedAt: Date? = nil, ateAll: Bool = false, place: MealPlace? = nil, portion: MealPortion? = nil, startedAt: Date? = nil, finishedAt: Date? = nil) {
         self.id = id
         self.date = date
         self.mealType = mealType
         self.beforeImageData = beforeImageData
         self.afterImageData = afterImageData
+        self.extraImageData = extraImageData
         self.memo = memo
         self.recordedWithoutPhoto = recordedWithoutPhoto
         self.hidePhotoCountBadge = hidePhotoCountBadge
@@ -102,11 +106,26 @@ public struct MealRecord: Identifiable, Codable, Sendable {
     }
 
     /// 같은 기록(id 유지)에 사진만 바꿔 끼운 사본 — 사진을 파일로 빼서 저장하고 다시 붙일 때 쓴다
-    public func replacingImages(before: Data?, after: Data?) -> MealRecord {
-        MealRecord(id: id, date: date, mealType: mealType, beforeImageData: before, afterImageData: after, memo: memo,
-                   recordedWithoutPhoto: recordedWithoutPhoto, hidePhotoCountBadge: hidePhotoCountBadge,
-                   visionAnalysis: visionAnalysis, capturedAt: capturedAt, ateAll: ateAll, place: place, portion: portion,
-                   startedAt: startedAt, finishedAt: finishedAt)
+    /// 더 남긴 사진은 `extras` 를 주지 않으면 그대로 둔다.
+    public func replacingImages(before: Data?, after: Data?, extras: [Data]? = nil) -> MealRecord {
+        var copy = self
+        copy.beforeImageData = before
+        copy.afterImageData = after
+        if let extras { copy.extraImageData = extras }
+        return copy
+    }
+
+    /// 한 기록에 더 남길 수 있는 사진 수 (식전 · 식후 말고)
+    public static let maxExtraPhotos = 4
+
+    /// 사진을 한 장 더 붙일 수 있는지 — 먼저 남긴 사진이 있고, 자리가 남았을 때
+    public var canAddExtraPhoto: Bool {
+        (beforeImageData != nil || afterImageData != nil) && extraImageData.count < Self.maxExtraPhotos
+    }
+
+    /// 이 기록의 사진 수 (식전 · 식후 · 더 남긴 사진)
+    public var photoCount: Int {
+        (beforeImageData != nil ? 1 : 0) + (afterImageData != nil ? 1 : 0) + extraImageData.count
     }
 
     public init(from decoder: Decoder) throws {
@@ -116,6 +135,7 @@ public struct MealRecord: Identifiable, Codable, Sendable {
         mealType = try c.decode(MealType.self, forKey: .mealType)
         beforeImageData = try c.decodeIfPresent(Data.self, forKey: .beforeImageData)
         afterImageData = try c.decodeIfPresent(Data.self, forKey: .afterImageData)
+        extraImageData = try c.decodeIfPresent([Data].self, forKey: .extraImageData) ?? []
         memo = try c.decodeIfPresent(String.self, forKey: .memo)
         recordedWithoutPhoto = try c.decodeIfPresent(Bool.self, forKey: .recordedWithoutPhoto) ?? false
         hidePhotoCountBadge = try c.decodeIfPresent(Bool.self, forKey: .hidePhotoCountBadge) ?? false
@@ -133,11 +153,11 @@ public struct MealRecord: Identifiable, Codable, Sendable {
     public var eatingMinutes: Int? { MealPace.minutes(from: startedAt, to: finishedAt) }
 
     /// 썸네일용 (식후 우선, 없으면 식전)
-    public var thumbnailImageData: Data? { afterImageData ?? beforeImageData }
+    public var thumbnailImageData: Data? { afterImageData ?? beforeImageData ?? extraImageData.first }
 
     /// 사진 1장 이상 / 사진 없이 기록 / "다 먹음" 중 하나라도면 완료
     public var isComplete: Bool {
-        beforeImageData != nil || afterImageData != nil || recordedWithoutPhoto || ateAll
+        beforeImageData != nil || afterImageData != nil || !extraImageData.isEmpty || recordedWithoutPhoto || ateAll
     }
 
     /// 정렬용 시각 (촬영 시각 있으면 그것, 없으면 그날 날짜)

@@ -25,8 +25,14 @@ struct PhotoDetailView: View {
     @State private var showingMemoEditor = false
     @State private var showingDateTimeEditor = false
     @State private var showingDeleteAlert = false
-    @State private var showingAddPhotoSheet = false
-    @State private var selectedPhotoType: MealPhotoView.PhotoType = .before
+    /// 사진을 고르는 화면을 띄우는 요청 — 어느 칸에, 채우는지 · 바꾸는지 · 한 장 더인지
+    struct PhotoPickerRequest: Identifiable {
+        let id = UUID()
+        let type: MealPhotoView.PhotoType
+        let target: CameraPickerView.Target
+    }
+    @State private var photoPicker: PhotoPickerRequest?
+    @State private var showingRemoveExtraAlert = false
     @State private var showingSaveSuccessAlert = false
     @State private var showingSaveErrorAlert = false
     @State private var analyzingFood = false // 식단 분석 중
@@ -56,164 +62,31 @@ struct PhotoDetailView: View {
                 if let record = currentRecord {
                     // 사진 영역 — 정사각형 높이로 고정 (아래 정보가 많아도 사진이 찌그러지지 않게)
                     Group {
-                    if SettingsManager.shared.albumType == .exercise {
-                        // 운동 모드: 사진 1장만 표시
-                        if let beforeData = record.beforeImageData {
-                            // 메인 밖에서 풀고 기억해 둔다 (상태가 바뀔 때마다 큰 사진을 다시 풀지 않게)
-                            MealThumbnail(id: "\(record.id)-before", data: beforeData, maxPixel: Self.displayMaxPixel, contentMode: .fit) { Color(.systemGray6) }
-                                .accessibilityLabel("\(mealType.displayName) 기록 사진")
+                        if !showsAfterPage && record.extraImageData.isEmpty {
+                            // 사진 한 장 (운동 기록 · 식후 사진을 쓰지 않는 설정)
+                            beforePhotoPage(record, isOnlyMainPhoto: true)
                         } else {
-                            VStack(spacing: 12) {
-                                Image(systemName: "photo")
-                                    .font(.system(size: 60))
-                                    .foregroundColor(.gray)
-                                    .accessibilityHidden(true)
-                                Text("사진 없음")
-                                    .scaledFont(size: 18)
-                                    .foregroundColor(.secondary)
-                                Text("탭하여 사진 추가")
-                                    .scaledFont(size: 14)
-                                    .foregroundColor(.accentColor)
-                            }
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background(Color(.systemGray6))
-                            .addPhotoTap {
-                                selectedPhotoType = .before
-                                showingAddPhotoSheet = true
-                            }
-                        }
-                    } else if !SettingsManager.shared.useAfterPhoto {
-                        // 식후 사진을 쓰지 않는 설정: 식전 한 장만 보여준다
-                        if let beforeData = record.beforeImageData {
-                            // 메인 밖에서 풀고 기억해 둔다 (상태가 바뀔 때마다 큰 사진을 다시 풀지 않게)
-                            MealThumbnail(id: "\(record.id)-before", data: beforeData, maxPixel: Self.displayMaxPixel, contentMode: .fit) { Color(.systemGray6) }
-                                .accessibilityLabel("\(mealType.displayName) 기록 사진")
-                        } else {
-                            VStack(spacing: 12) {
-                                Image(systemName: "photo")
-                                    .font(.system(size: 60))
-                                    .foregroundColor(.gray)
-                                    .accessibilityHidden(true)
-                                Text("사진 없음")
-                                    .scaledFont(size: 18)
-                                    .foregroundColor(.secondary)
-                                Text("탭하여 사진 추가")
-                                    .scaledFont(size: 14)
-                                    .foregroundColor(.accentColor)
-                            }
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background(Color(.systemGray6))
-                            .addPhotoTap {
-                                selectedPhotoType = .before
-                                showingAddPhotoSheet = true
-                            }
-                        }
-                    } else {
-                        // 식단 모드: 식전/식후 TabView
-                        TabView(selection: $currentPage) {
-                            // 식전 사진
-                            if let beforeData = record.beforeImageData {
-                                // 메인 밖에서 풀고 기억해 둔다 (상태가 바뀔 때마다 큰 사진을 다시 풀지 않게)
-                                MealThumbnail(id: "\(record.id)-before", data: beforeData, maxPixel: Self.displayMaxPixel, contentMode: .fit) { Color(.systemGray6) }
+                            // 옆으로 넘겨 본다: 식전 → 식후 → 더 남긴 사진
+                            TabView(selection: $currentPage) {
+                                beforePhotoPage(record, isOnlyMainPhoto: !showsAfterPage)
                                     .tag(0)
-                                    .accessibilityLabel("식전 사진")
-                            } else {
-                                VStack(spacing: 12) {
-                                    Image(systemName: "photo")
-                                        .font(.system(size: 60))
-                                        .foregroundColor(.gray)
-                                        .accessibilityHidden(true)
-                                    Text("식전 사진 없음")
-                                        .scaledFont(size: 18)
-                                        .foregroundColor(.secondary)
-                                    Text("탭하여 사진 추가")
-                                        .scaledFont(size: 14)
-                                        .foregroundColor(.accentColor)
+                                if showsAfterPage {
+                                    afterPhotoPage(record)
+                                        .tag(1)
                                 }
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                .background(Color(.systemGray6))
-                                .tag(0)
-                                .addPhotoTap {
-                                    selectedPhotoType = .before
-                                    showingAddPhotoSheet = true
+                                ForEach(Array(record.extraImageData.enumerated()), id: \.offset) { position, data in
+                                    MealThumbnail(id: "\(record.id)-extra-\(position)", data: data, maxPixel: Self.displayMaxPixel, contentMode: .fit) { Color(.systemGray6) }
+                                        .tag(Self.firstExtraPage + position)
+                                        .accessibilityLabel(Text("추가 사진 \(position + 1)"))
                                 }
                             }
-
-                            // 식후 사진
-                            if let afterData = record.afterImageData {
-                                // 메인 밖에서 풀고 기억해 둔다 (상태가 바뀔 때마다 큰 사진을 다시 풀지 않게)
-                                MealThumbnail(id: "\(record.id)-after", data: afterData, maxPixel: Self.displayMaxPixel, contentMode: .fit) { Color(.systemGray6) }
-                                    .tag(1)
-                                    .accessibilityLabel("식후 사진")
-                            } else if record.ateAll {
-                                // 식후 사진 없이 "다 먹음"으로 마친 식사 — 비어 있다고 재촉하지 않는다
-                                VStack(spacing: 12) {
-                                    Image(systemName: "checkmark.circle.fill")
-                                        .font(.system(size: 60))
-                                        .foregroundColor(.greens)
-                                        .accessibilityHidden(true)
-                                    Text("식후 사진 없이 마쳤어요")
-                                        .scaledFont(size: 18)
-                                        .foregroundColor(.secondary)
-                                    Text("탭하여 식후 사진 추가")
-                                        .scaledFont(size: 14)
-                                        .foregroundColor(.accentColor)
-                                }
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                .background(Color(.systemGray6))
-                                .tag(1)
-                                .addPhotoTap {
-                                    selectedPhotoType = .after
-                                    showingAddPhotoSheet = true
-                                }
-                            } else {
-                                VStack(spacing: 12) {
-                                    Image(systemName: "photo")
-                                        .font(.system(size: 60))
-                                        .foregroundColor(.gray)
-                                        .accessibilityHidden(true)
-                                    Text("식후 사진 없음")
-                                        .scaledFont(size: 18)
-                                        .foregroundColor(.secondary)
-                                    Text("탭하여 사진 추가")
-                                        .scaledFont(size: 14)
-                                        .foregroundColor(.accentColor)
-
-                                    // 식후는 찍지 않고 이 식사를 마치고 싶을 때
-                                    if record.beforeImageData != nil {
-                                        Button(action: finishWithoutAfterPhoto) {
-                                            Label("식후 사진 없이 마치기", systemImage: "checkmark.circle")
-                                                .scaledFont(size: 15, weight: .semibold)
-                                                .padding(.horizontal, 16)
-                                                .padding(.vertical, 10)
-                                                .background(Capsule().fill(Color(.systemBackground)))
-                                        }
-                                        .padding(.top, 8)
-                                        // 칸 전체가 '사진 추가' 버튼으로 읽히므로, 이 버튼은 그 칸의 동작으로 옮긴다
-                                        .accessibilityHidden(true)
-                                    }
-                                }
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                .background(Color(.systemGray6))
-                                .tag(1)
-                                .addPhotoTap {
-                                    selectedPhotoType = .after
-                                    showingAddPhotoSheet = true
-                                }
-                                .accessibilityActions {
-                                    if record.beforeImageData != nil {
-                                        Button("식후 사진 없이 마치기", action: finishWithoutAfterPhoto)
-                                    }
-                                }
+                            .tabViewStyle(.page)
+                            .indexViewStyle(.page(backgroundDisplayMode: .always))
+                            // 목록 썸네일(식후가 있으면 식후)과 같은 사진에서 연다 — 누르자마자 다른 사진이 뜨지 않게
+                            .onAppear {
+                                if showsAfterPage, record.afterImageData != nil, currentPage == 0 { currentPage = 1 }
                             }
                         }
-                        .tabViewStyle(.page)
-                        .indexViewStyle(.page(backgroundDisplayMode: .always))
-                        // 목록 썸네일(식후가 있으면 식후)과 같은 사진에서 연다 — 누르자마자 다른 사진이 뜨지 않게
-                        .onAppear {
-                            if record.afterImageData != nil { currentPage = 1 }
-                        }
-                    }
                     }
                     .frame(maxWidth: .infinity)
                     .frame(height: Platform.isMac ? Self.macColumnWidth : fold.appWidth)
@@ -230,7 +103,12 @@ struct PhotoDetailView: View {
                                 .scaledFont(size: 24, weight: .bold)
                                 .lineLimit(1)
                             // 식단 모드 + 식후 사진을 쓸 때만 식전/식후 표시
-                            if !isExercise && SettingsManager.shared.useAfterPhoto {
+                            if currentPage >= Self.firstExtraPage {
+                                Text("추가 사진 \(currentPage - Self.firstExtraPage + 1)")
+                                    .scaledFont(size: 18, weight: .medium)
+                                    .foregroundColor(.secondary)
+                                    .lineLimit(1)
+                            } else if !isExercise && SettingsManager.shared.useAfterPhoto {
                                 Text(currentPage == 0 ? "식전" : "식후")
                                     .scaledFont(size: 18, weight: .medium)
                                     .foregroundColor(.secondary)
@@ -442,12 +320,7 @@ struct PhotoDetailView: View {
                         }
                         #endif
 
-                        Button(action: {
-                            selectedPhotoType = currentPage == 0 ? .before : .after
-                            showingAddPhotoSheet = true
-                        }) {
-                            Label("사진 추가/교체", systemImage: "photo.badge.plus")
-                        }
+                        photoMenuItems
 
                         Button(action: {
                             showingMemoEditor = true
@@ -475,6 +348,173 @@ struct PhotoDetailView: View {
             }
     }
 
+    // MARK: - 사진 칸
+
+    /// 식전 · 식후를 넘겨 보는지 (식단 + 식후 사진을 쓰는 설정). 아니면 먼저 남긴 사진은 한 장이다
+    private var showsAfterPage: Bool {
+        SettingsManager.shared.albumType == .diet && SettingsManager.shared.useAfterPhoto
+    }
+
+    /// 더 남긴 사진의 첫 쪽 번호 (0: 식전, 1: 식후 — 식후를 쓰지 않아도 번호는 비워 둔다)
+    static let firstExtraPage = 2
+
+    /// 그 쪽의 사진 (비어 있으면 nil)
+    private func photoData(onPage page: Int, of record: MealRecord) -> Data? {
+        if page >= Self.firstExtraPage {
+            let position = page - Self.firstExtraPage
+            return record.extraImageData.indices.contains(position) ? record.extraImageData[position] : nil
+        }
+        return showsAfterPage && page == 1 ? record.afterImageData : record.beforeImageData
+    }
+
+    private func openPhotoPicker(_ type: MealPhotoView.PhotoType, target: CameraPickerView.Target = .slot) {
+        photoPicker = PhotoPickerRequest(type: type, target: target)
+    }
+
+    /// 먼저 남긴 사진 (식전). isOnlyMainPhoto 면 식전 · 식후 구분 없이 "기록 사진" 으로 읽는다
+    @ViewBuilder
+    private func beforePhotoPage(_ record: MealRecord, isOnlyMainPhoto: Bool) -> some View {
+        if let beforeData = record.beforeImageData {
+            // 메인 밖에서 풀고 기억해 둔다 (상태가 바뀔 때마다 큰 사진을 다시 풀지 않게)
+            MealThumbnail(id: "\(record.id)-before", data: beforeData, maxPixel: Self.displayMaxPixel, contentMode: .fit) { Color(.systemGray6) }
+                .accessibilityLabel(isOnlyMainPhoto ? Text("\(mealType.displayName) 기록 사진") : Text("식전 사진"))
+        } else {
+            VStack(spacing: 12) {
+                Image(systemName: "photo")
+                    .font(.system(size: 60))
+                    .foregroundColor(.gray)
+                    .accessibilityHidden(true)
+                Text(isOnlyMainPhoto ? "사진 없음" : "식전 사진 없음")
+                    .scaledFont(size: 18)
+                    .foregroundColor(.secondary)
+                Text("탭하여 사진 추가")
+                    .scaledFont(size: 14)
+                    .foregroundColor(.accentColor)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(.systemGray6))
+            .addPhotoTap { openPhotoPicker(.before) }
+        }
+    }
+
+    @ViewBuilder
+    private func afterPhotoPage(_ record: MealRecord) -> some View {
+        if let afterData = record.afterImageData {
+            // 메인 밖에서 풀고 기억해 둔다 (상태가 바뀔 때마다 큰 사진을 다시 풀지 않게)
+            MealThumbnail(id: "\(record.id)-after", data: afterData, maxPixel: Self.displayMaxPixel, contentMode: .fit) { Color(.systemGray6) }
+                .accessibilityLabel("식후 사진")
+        } else if record.ateAll {
+            // 식후 사진 없이 "다 먹음"으로 마친 식사 — 비어 있다고 재촉하지 않는다
+            VStack(spacing: 12) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 60))
+                    .foregroundColor(.greens)
+                    .accessibilityHidden(true)
+                Text("식후 사진 없이 마쳤어요")
+                    .scaledFont(size: 18)
+                    .foregroundColor(.secondary)
+                Text("탭하여 식후 사진 추가")
+                    .scaledFont(size: 14)
+                    .foregroundColor(.accentColor)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(.systemGray6))
+            .addPhotoTap { openPhotoPicker(.after) }
+        } else {
+            VStack(spacing: 12) {
+                Image(systemName: "photo")
+                    .font(.system(size: 60))
+                    .foregroundColor(.gray)
+                    .accessibilityHidden(true)
+                Text("식후 사진 없음")
+                    .scaledFont(size: 18)
+                    .foregroundColor(.secondary)
+                Text("탭하여 사진 추가")
+                    .scaledFont(size: 14)
+                    .foregroundColor(.accentColor)
+
+                // 식후는 찍지 않고 이 식사를 마치고 싶을 때
+                if record.beforeImageData != nil {
+                    Button(action: finishWithoutAfterPhoto) {
+                        Label("식후 사진 없이 마치기", systemImage: "checkmark.circle")
+                            .scaledFont(size: 15, weight: .semibold)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 10)
+                            .background(Capsule().fill(Color(.systemBackground)))
+                    }
+                    .padding(.top, 8)
+                    // 칸 전체가 '사진 추가' 버튼으로 읽히므로, 이 버튼은 그 칸의 동작으로 옮긴다
+                    .accessibilityHidden(true)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(.systemGray6))
+            .addPhotoTap { openPhotoPicker(.after) }
+            .accessibilityActions {
+                if record.beforeImageData != nil {
+                    Button("식후 사진 없이 마치기", action: finishWithoutAfterPhoto)
+                }
+            }
+        }
+    }
+
+    /// 사진을 더하고 바꾸고 지우는 메뉴 항목. 보고 있는 쪽에 따라 달라진다:
+    /// 빈 칸이면 그 칸을 채우고, 사진이 있으면 "한 장 더" 와 "이 사진 바꾸기"(더 남긴 사진이면 "이 사진 지우기").
+    /// 예전의 "사진 추가/교체" 하나는 사진이 있으면 늘 바꾸기만 해서 두 장째를 넣을 길이 없었다 (피드백, 2026-12-06).
+    @ViewBuilder
+    private var photoMenuItems: some View {
+        if let record = currentRecord {
+            let onExtraPage = currentPage >= Self.firstExtraPage
+            if photoData(onPage: currentPage, of: record) == nil && !onExtraPage {
+                Button {
+                    openPhotoPicker(showsAfterPage && currentPage == 1 ? .after : .before)
+                } label: {
+                    Label("사진 추가", systemImage: "photo.badge.plus")
+                }
+            } else {
+                Button {
+                    openPhotoPicker(.before, target: .extra)
+                } label: {
+                    Label("사진 추가", systemImage: "photo.badge.plus")
+                }
+                .disabled(!record.canAddExtraPhoto)
+
+                if onExtraPage {
+                    Button(role: .destructive) {
+                        showingRemoveExtraAlert = true
+                    } label: {
+                        Label("이 사진 지우기", systemImage: "minus.circle")
+                    }
+                } else {
+                    Button {
+                        openPhotoPicker(showsAfterPage && currentPage == 1 ? .after : .before, target: .fixedSlot)
+                    } label: {
+                        Label("이 사진 바꾸기", systemImage: "arrow.triangle.2.circlepath")
+                    }
+                }
+            }
+        }
+    }
+
+    /// 보고 있는 더 남긴 사진을 지운다
+    private func removeCurrentExtraPhoto() {
+        guard currentPage >= Self.firstExtraPage else { return }
+        mealStore.removeExtraPhoto(date: date, mealType: mealType, at: currentPage - Self.firstExtraPage)
+    }
+
+    /// 더 남긴 사진 수가 바뀌면 보는 쪽을 맞춘다: 더했으면 새 사진으로, 마지막 사진을 지웠으면 그 앞 사진으로
+    private func extraPhotoCountChanged(from old: Int, to new: Int) {
+        if new > old {
+            currentPage = Self.firstExtraPage + new - 1
+        } else if currentPage >= Self.firstExtraPage + new {
+            if new > 0 {
+                currentPage = Self.firstExtraPage + new - 1
+            } else {
+                currentPage = showsAfterPage && currentRecord?.afterImageData != nil ? 1 : 0
+            }
+        }
+    }
+
     var body: some View {
         Group {
             if embedInNavigation {
@@ -483,13 +523,21 @@ struct PhotoDetailView: View {
                 detailBody
             }
         }
-        .sheet(isPresented: $showingAddPhotoSheet) {
+        .sheet(item: $photoPicker) { request in
             CameraPickerView(
                 date: date,
                 mealType: mealType,
                 mealStore: mealStore,
-                selectedPhotoType: .constant(selectedPhotoType)
+                selectedPhotoType: .constant(request.type),
+                target: request.target
             )
+        }
+        .onChange(of: currentRecord?.extraImageData.count ?? 0) { old, new in
+            extraPhotoCountChanged(from: old, to: new)
+        }
+        .alert("이 사진을 지울까요?", isPresented: $showingRemoveExtraAlert) {
+            Button("취소", role: .cancel) { }
+            Button("삭제", role: .destructive) { removeCurrentExtraPhoto() }
         }
         .sheet(isPresented: $showingMemoEditor) {
             MemoEditorView(
@@ -549,6 +597,17 @@ struct PhotoDetailView: View {
             // 피드백 로드
             loadFeedbacks()
             #if DEBUG
+            // 시뮬레이터 검증용: ADD_EXTRA_PHOTO_FOR_TEST=2 이면 더 남긴 사진을 모두 지우고 먼저 남긴 사진을 두 장 더 붙인다
+            // (카메라 없이 지우기 · 더하기 · 새 사진으로 넘어가기 확인)
+            if let count = ProcessInfo.processInfo.environment["ADD_EXTRA_PHOTO_FOR_TEST"].flatMap(Int.init),
+               let record = currentRecord, let sample = record.afterImageData ?? record.beforeImageData {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                    for _ in record.extraImageData { mealStore.removeExtraPhoto(date: date, mealType: mealType, at: 0) }
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                    for _ in 0..<count { mealStore.addExtraPhoto(date: date, mealType: mealType, imageData: sample) }
+                }
+            }
             // 시뮬레이터 검증용: OPEN_DATE_EDITOR_FOR_TEST=1 이면 날짜·시간 바꾸기 시트를 바로 연다
             if ProcessInfo.processInfo.environment["OPEN_DATE_EDITOR_FOR_TEST"] == "1" {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { showingDateTimeEditor = true }
@@ -577,21 +636,17 @@ struct PhotoDetailView: View {
 
     // 식단 분석 — 기기 안(Vision)에서 무료로, 횟수 제한 없이
     private func analyzeFoodWithVision() {
-        guard let record = mealRecord else { return }
+        // 사진을 바꾼 뒤에도 새 사진을 분석하게 지금 기록에서 읽는다
+        guard let record = currentRecord else { return }
 
-        // 식단 모드일 때 식후 사진은 분석 불가
-        if SettingsManager.shared.albumType == .diet && currentPage == 1 {
+        // 식단 모드일 때 식후 사진 · 더 남긴 사진은 분석하지 않는다 (먼저 남긴 사진만)
+        if SettingsManager.shared.albumType == .diet && currentPage != 0 {
             Log.analysis.warning("식후 사진은 분석할 수 없습니다")
             return
         }
 
         // 현재 페이지의 이미지 가져오기
-        let imageData: Data?
-        if SettingsManager.shared.albumType == .exercise {
-            imageData = record.beforeImageData
-        } else {
-            imageData = currentPage == 0 ? record.beforeImageData : record.afterImageData
-        }
+        let imageData = photoData(onPage: currentPage, of: record)
 
         // 분석에는 저장 크기면 충분하다 (예전 48MP 사진을 원본 크기로 풀지 않도록)
         guard let data = imageData, let image = MealImageResizer.downsampledImage(from: data, maxPixel: MealImageResizer.storedSide) else {
@@ -818,8 +873,7 @@ struct PhotoDetailView: View {
         let memo = (record.memo ?? "").split(whereSeparator: \.isNewline).first.map { String($0.prefix(80)) } ?? ""
         let link = handoffLink(scheme: "com.leeo.yeoul", path: "/moment", day: day,
                                items: [URLQueryItem(name: "title", value: memo)])
-        let showsAfter = SettingsManager.shared.albumType == .diet && currentPage == 1
-        guard let photo = showsAfter ? record.afterImageData : record.beforeImageData else {
+        guard let photo = photoData(onPage: currentPage, of: record) else {
             openSibling(link, appStoreID: "6808471728")
             return
         }
@@ -839,18 +893,9 @@ struct PhotoDetailView: View {
     }
 
     private func saveCurrentPhotoToAlbum() {
-        guard let record = mealRecord else { return }
-
-        // 운동 모드일 때는 항상 beforeImageData 사용
-        let imageData: Data?
-        if SettingsManager.shared.albumType == .exercise {
-            imageData = record.beforeImageData
-        } else {
-            // 식단 모드: 현재 페이지에 따라 식전/식후 사진 데이터 선택
-            imageData = currentPage == 0 ? record.beforeImageData : record.afterImageData
-        }
-
-        guard let imageData = imageData, let image = UIImage(data: imageData) else {
+        // 이 화면에서 더하거나 바꾼 사진도 저장되게 지금 기록에서, 보고 있는 쪽의 사진을 고른다
+        guard let record = currentRecord else { return }
+        guard let imageData = photoData(onPage: currentPage, of: record), let image = UIImage(data: imageData) else {
             showingSaveErrorAlert = true
             return
         }
