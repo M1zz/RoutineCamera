@@ -30,7 +30,20 @@ struct CameraPickerView: View {
     @State private var mealTimeEdited = false  // 직접 고쳤으면 날짜·끼니를 바꿔도 제안으로 덮지 않는다
     @State private var showingTargetEditor = false
 
-    init(date: Date, mealType: MealType, mealStore: MealRecordStore, selectedPhotoType: Binding<MealPhotoView.PhotoType>) {
+    /// 고른 사진이 들어갈 곳
+    enum Target {
+        /// 식전 · 식후 칸. 식전이 이미 있으면 식후로 연다 (기록할 때의 흐름)
+        case slot
+        /// 넘겨받은 칸 그대로 — 그 칸의 사진을 바꿀 때
+        case fixedSlot
+        /// 있는 사진은 그대로 두고 한 장 더
+        case extra
+    }
+    private let target: Target
+
+    init(date: Date, mealType: MealType, mealStore: MealRecordStore, selectedPhotoType: Binding<MealPhotoView.PhotoType>,
+         target: Target = .slot) {
+        self.target = target
         self._date = State(initialValue: date)
         self._mealType = State(initialValue: mealType)
         self._mealTime = State(initialValue: mealType.suggestedCapturedAt(on: date))
@@ -43,6 +56,9 @@ struct CameraPickerView: View {
             self._localPhotoType = State(initialValue: .before)
         } else if !SettingsManager.shared.useAfterPhoto {
             self._localPhotoType = State(initialValue: .before)
+        } else if target == .fixedSlot {
+            // 보고 있던 사진을 바꾼다 — 식전을 바꾸려는데 식후로 열리면 엉뚱한 사진이 바뀐다
+            self._localPhotoType = State(initialValue: selectedPhotoType.wrappedValue)
         } else {
             // 식단 모드: 식전 사진이 이미 있으면 자동으로 식후 선택
             let meals = mealStore.getMeals(for: date)
@@ -61,7 +77,8 @@ struct CameraPickerView: View {
 
     // 식전만 찍힌 끼니에서 식후를 찍으려는 중인지 — 이때는 식후 사진 없이 끝낼 수 있게 한다
     private var canFinishWithoutAfterPhoto: Bool {
-        guard SettingsManager.shared.albumType == .diet,
+        guard target == .slot,
+              SettingsManager.shared.albumType == .diet,
               SettingsManager.shared.useAfterPhoto,
               localPhotoType == .after,
               let record = existingRecord else { return false }
@@ -73,8 +90,14 @@ struct CameraPickerView: View {
             // 상단 헤더 (ZStack으로 픽커를 정중앙에 고정)
             VStack(spacing: 0) {
                 ZStack {
-                    // 중앙: 식전/식후 선택 (식단 모드 + 식후 사진 사용 시에만)
-                    if SettingsManager.shared.albumType == .diet && SettingsManager.shared.useAfterPhoto {
+                    // 중앙: 한 장 더 붙이거나 보던 사진을 바꿀 때는 무엇을 하는 중인지, 아니면 식전/식후 선택 (식단 모드 + 식후 사진 사용 시에만)
+                    if target != .slot {
+                        Text(target == .extra ? "사진 추가" : "이 사진 바꾸기")
+                            .scaledFont(size: 17, weight: .semibold)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                            .padding(.horizontal, 80)
+                    } else if SettingsManager.shared.albumType == .diet && SettingsManager.shared.useAfterPhoto {
                         Picker("", selection: $localPhotoType) {
                             Text("식전").tag(MealPhotoView.PhotoType.before)
                             Text("식후").tag(MealPhotoView.PhotoType.after)
@@ -190,6 +213,12 @@ struct CameraPickerView: View {
             Task {
                 let encoded = await Task.detached(priority: .userInitiated) { image.jpegData(compressionQuality: 0.8) }.value
                 guard let imageData = encoded else { return }
+                if target == .extra {
+                    // 한 장 더: 먼저 남긴 사진 · 먹은 시각 · 분석 · 알림은 그대로 둔다
+                    mealStore.addExtraPhoto(date: date, mealType: mealType, imageData: imageData)
+                    dismiss()
+                    return
+                }
                 let location = capturedLocation
                 mealStore.addOrUpdateMeal(date: date, mealType: mealType, imageData: imageData,
                                           isBefore: localPhotoType == .before, capturedAt: capturedAt,

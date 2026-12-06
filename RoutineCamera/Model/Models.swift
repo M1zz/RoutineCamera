@@ -301,6 +301,23 @@ class MealRecordStore: ObservableObject {
         countTowardUpgradeNudge()
     }
 
+    // MARK: - 사진 한 장 더
+
+    /// 이미 사진이 있는 기록에 한 장 더 붙인다 (피드백 "한 기록에 사진을 두 장", 2026-12-06).
+    /// 먼저 남긴 사진 · 먹은 시각 · 식사 시간은 그대로다. 운동 기록과 식후 사진을 쓰지 않는 설정에서도 된다.
+    /// - Returns: 붙였으면 true (먼저 남긴 사진이 없거나 자리가 없으면 false)
+    @discardableResult
+    func addExtraPhoto(date: Date, mealType: MealType, imageData: Data) -> Bool {
+        guard withLedger({ $0.addExtraPhoto(date: date, mealType: mealType, imageData: imageData) }) else { return false }
+        LeeoAnalyticsCenter.track(.custom(name: "meal_extra_photo_saved", parameters: [:]))
+        return true
+    }
+
+    /// 더 남긴 사진 한 장을 지운다 (먼저 남긴 사진과 기록은 그대로)
+    func removeExtraPhoto(date: Date, mealType: MealType, at position: Int) {
+        withLedger { $0.removeExtraPhoto(date: date, mealType: mealType, at: position) }
+    }
+
     // MARK: - 일곱 끼째에 한 번 권하기
 
     /// 무료로 쓰는 사람이 사진을 일곱 번 남기면 한 번 요금제를 보여 준다. 닫으면 다시 띄우지 않는다.
@@ -550,6 +567,13 @@ class MealRecordStore: ObservableObject {
     /// 파일을 못 읽어 비어 보일 뿐인 사진인지 (지운 사진과 구분한다)
     func isPhotoUnreadableForSync(_ record: MealRecord, album: AlbumType, kind: String) -> Bool {
         unreadableImageFiles["\(album.rawValue)/\(imageSlotName(for: record, kind: kind))"] != nil
+    }
+
+    /// 더 남긴 사진 가운데 파일을 못 읽어 빠져 보이는 것이 있는지 (지운 사진과 구분한다)
+    func hasUnreadableExtraPhotosForSync(_ record: MealRecord, album: AlbumType) -> Bool {
+        (0..<MealRecord.maxExtraPhotos * 2).contains {
+            unreadableImageFiles["\(album.rawValue)/\(imageSlotName(for: record, kind: MealRecordArchive.extraKind($0)))"] != nil
+        }
     }
 
     /// 다른 기기 · iCloud 에서 받은 변경을 반영한다. saveRecords 를 거치지 않아 다시 올라가지 않는다.
@@ -1174,16 +1198,7 @@ class MealRecordStore: ObservableObject {
 
     // 총 사진 개수
     func getTotalPhotoCount() -> Int {
-        var count = 0
-        for record in records {
-            if record.beforeImageData != nil {
-                count += 1
-            }
-            if record.afterImageData != nil {
-                count += 1
-            }
-        }
-        return count
+        records.reduce(0) { $0 + $1.photoCount }
     }
 
     // 총 메모 개수

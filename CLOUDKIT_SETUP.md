@@ -247,6 +247,15 @@ CloudKit 공개 DB는 앱의 무료 할당량이 활성 사용자 수에 비례�
 - 레코드 타입: `SekkiMeal`, 이름 `meal_<diet|exercise>_<yyyy-MM-dd>_<끼니 케이스>`
 - 필드: `album`, `day`, `mealType`, `fingerprint`(String) · `memo`(String) · `recordedWithoutPhoto`, `hidePhotoCountBadge`, `ateAll`(Int) · `capturedAt`, `modifiedAt`, `startedAt`, `finishedAt`(Date) · `visionAnalysis`(Bytes) · `beforeImage`, `afterImage`(Asset)
 
+#### 더 남긴 사진 `extraImages` (Asset List, 2026-12-06)
+
+한 기록에 붙인 두 장째부터의 사진은 `extraImages` 에 순서대로 올라간다. 더 남긴 사진이 있는 끼니만 이 칸을 쓴다
+(없는 끼니는 예전 모양 그대로 올라간다). 친구 공유(공개 DB)에는 올리지 않는다 — 친구에게는 먼저 남긴 사진만 보인다.
+
+> ⚠️ `extraImages` 는 **Production 스키마에 배포해야** 백업된다. 배포 전 TestFlight · App Store 빌드에서는
+> 그 끼니의 저장이 거절되는데, 앱은 그 칸만 빼고 다시 올려 식전 · 식후 · 메모는 백업하고, 다음 실행에 다시 해 본다
+> (`MealCloudSync.extrasHeldBack`). 사진은 기기에는 그대로 있다. 아래 순서 1 에서 사진을 한 장 더 붙인 기록도 만들 것.
+
 ### 출시 전 필수: Production 스키마 배포
 
 Production 은 레코드 타입을 자동으로 만들지 않는다. 배포하지 않으면 TestFlight · App Store 빌드에서 백업이 실패한다.

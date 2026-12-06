@@ -80,7 +80,16 @@ final class MealCloudSync: ObservableObject {
     private struct PersistedState: Codable {
         var engineState: CKSyncEngine.State.Serialization?
         var slots: [String: SlotState] = [:]
+        /// 더 남긴 사진 칸(extraImages)이 서버 레코드에 올라간 적 있는 끼니 — 다 지웠을 때 서버에서도 비우기 위해 기억한다.
+        /// 없던 끼니에는 그 칸을 아예 쓰지 않는다 (운영 스키마에 칸이 없어도 예전 기록은 그대로 올라가게).
+        var extrasOnServer: Set<String>?
     }
+
+    /// 더 남긴 사진의 CloudKit 칸 (사진 파일 목록)
+    private static let extraImagesField = "extraImages"
+    /// 이번 실행에서 더 남긴 사진 칸을 서버가 받지 않은 끼니 (운영 스키마에 칸을 아직 배포하지 않았을 때).
+    /// 그 끼니는 나머지만 먼저 올리고, "아직 다 못 올림" 으로 두어 다음 실행에 다시 해 본다.
+    private var extrasHeldBack: Set<String> = []
 
     private var state = PersistedState()
     private var engine: CKSyncEngine?
@@ -275,6 +284,22 @@ final class MealCloudSync: ObservableObject {
             guard let url = Self.writeTemporaryAsset(data, name: "\(id.recordName)_\(kind).jpg") else { return nil }
             record.setObject(CKAsset(fileURL: url), forKey: field)
         }
+
+        // 더 남긴 사진 — 있는 끼니와, 올린 적 있는 끼니(다 지웠으면 비운다)만 이 칸을 건드린다.
+        // 파일을 못 읽어 빠져 보이는 사진이 있으면 iCloud 사본을 줄이지 않는다.
+        let name = id.recordName
+        if !store.hasUnreadableExtraPhotosForSync(meal, album: slot.album), !extrasHeldBack.contains(name) {
+            if !meal.extraImageData.isEmpty {
+                var assets: [CKAsset] = []
+                for (position, data) in meal.extraImageData.enumerated() {
+                    guard let url = Self.writeTemporaryAsset(data, name: "\(name)_extra-\(position).jpg") else { return nil }
+                    assets.append(CKAsset(fileURL: url))
+                }
+                record[Self.extraImagesField] = assets
+            } else if state.extrasOnServer?.contains(name) == true {
+                record[Self.extraImagesField] = nil
+            }
+        }
         return record
     }
 
@@ -318,8 +343,15 @@ final class MealCloudSync: ObservableObject {
             let name = record.recordID.recordName
             state.slots[name]?.systemFields = Self.systemFields(of: record)
             // 보내는 사이에 또 고쳤으면 그 변경은 아직 안 올라간 것이다
-            if state.slots[name]?.fingerprint == record["fingerprint"] as? String {
+            // 더 남긴 사진을 빼고 올린 끼니는 아직 다 올라간 것이 아니다 — 다음 실행에 다시 해 본다
+            if state.slots[name]?.fingerprint == record["fingerprint"] as? String, !extrasHeldBack.contains(name) {
                 state.slots[name]?.isDirty = false
+            }
+            // 서버가 더 남긴 사진 칸을 받았다 — 나중에 다 지우면 이 칸을 비워야 한다
+            if record[Self.extraImagesField] != nil {
+                state.extrasOnServer = (state.extrasOnServer ?? []).union([name])
+            } else {
+                state.extrasOnServer?.remove(name)
             }
             Self.removeTemporaryAssets(recordName: name)
         }
@@ -347,6 +379,14 @@ final class MealCloudSync: ObservableObject {
                  .requestRateLimited, .notAuthenticated, .operationCancelled, .batchRequestFailed:
                 break // 엔진이 알아서 다시 시도한다
             default:
+                // 더 남긴 사진 칸 때문에 끼니 전체가 못 올라가면 안 된다 (운영 스키마에 칸을 배포하기 전 등).
+                // 그 칸만 빼고 한 번 다시 보낸다 — 식전 · 식후 · 메모는 백업된다.
+                if failure.record[Self.extraImagesField] != nil, !extrasHeldBack.contains(name) {
+                    extrasHeldBack.insert(name)
+                    Log.sync.error("더 남긴 사진을 빼고 다시 올림 \(name, privacy: .public): \(failure.error.localizedDescription)")
+                    enqueueSave(name)
+                    break
+                }
                 // 무한 반복을 막기 위해 바로 다시 넣지 않는다. 다음에 앱을 열 때 flushDirtySlots 가 다시 넣는다.
                 hadSendFailure = true
                 Log.sync.error("저장 실패 \(name): \(failure.error.localizedDescription)")
@@ -404,6 +444,11 @@ final class MealCloudSync: ObservableObject {
             }
 
             var remote = Self.mealRecord(from: server, date: date, mealType: slot.mealType)
+            if server[Self.extraImagesField] != nil {
+                state.extrasOnServer = (state.extrasOnServer ?? []).union([name])
+            } else {
+                state.extrasOnServer?.remove(name)
+            }
             if Self.hasUnreadableAsset(server, in: remote) {
                 // 서버에는 사진이 있는데 파일을 못 읽었다. 없는 사진으로 받아들이면 이 기기 사진까지 지워진다
                 Log.sync.error("받은 사진을 읽지 못함 \(name, privacy: .public) — 이 기기 사진을 그대로 둔다")
@@ -418,6 +463,7 @@ final class MealCloudSync: ObservableObject {
                 let filled = Self.fillingPhotos(of: remote, from: local)
                 stillDirty = filled.beforeImageData?.count != remote.beforeImageData?.count
                     || filled.afterImageData?.count != remote.afterImageData?.count
+                    || filled.extraImageData.count != remote.extraImageData.count
                 result = filled
             case .keepLocalFillingPhotos:
                 result = Self.fillingPhotos(of: local ?? remote, from: remote)
@@ -575,6 +621,7 @@ final class MealCloudSync: ObservableObject {
                    mealType: mealType,
                    beforeImageData: assetData(server["beforeImage"]),
                    afterImageData: assetData(server["afterImage"]),
+                   extraImageData: extraAssets(server).compactMap(assetData),
                    memo: server["memo"] as? String,
                    recordedWithoutPhoto: server["recordedWithoutPhoto"] as? Bool ?? false,
                    hidePhotoCountBadge: server["hidePhotoCountBadge"] as? Bool ?? false,
@@ -591,6 +638,11 @@ final class MealCloudSync: ObservableObject {
     private static func hasUnreadableAsset(_ server: CKRecord, in record: MealRecord) -> Bool {
         (server["beforeImage"] is CKAsset && record.beforeImageData == nil)
             || (server["afterImage"] is CKAsset && record.afterImageData == nil)
+            || extraAssets(server).count != record.extraImageData.count
+    }
+
+    private static func extraAssets(_ server: CKRecord) -> [CKAsset] {
+        server[extraImagesField] as? [CKAsset] ?? []
     }
 
     private static func place(from server: CKRecord) -> MealPlace? {
@@ -685,7 +737,8 @@ final class MealCloudSync: ObservableObject {
     }
 
     private static func removeTemporaryAssets(recordName: String) {
-        for kind in ["before", "after"] {
+        let extras = (0..<MealRecord.maxExtraPhotos).map { "extra-\($0)" }
+        for kind in ["before", "after"] + extras {
             try? FileManager.default.removeItem(at: assetDirectory.appendingPathComponent("\(recordName)_\(kind).jpg"))
         }
     }

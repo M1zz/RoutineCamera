@@ -191,4 +191,81 @@ final class MealRecordArchiveTests: XCTestCase {
         XCTAssertEqual(MealRecordArchive.slotName(for: record, kind: "after"),
                        "\(DayKey.string(from: day))_snack2_after.jpg")
     }
+
+
+    // MARK: 더 남긴 사진 (피드백 "한 기록에 사진을 두 장", 2026-12-06)
+
+    private func recordWithExtras() -> MealRecord {
+        MealRecord(date: day, mealType: .dinner, beforeImageData: bytes(1), extraImageData: [bytes(3), bytes(4, count: 6000)])
+    }
+
+    func testExtraPhotos_roundTripInOrderAsFiles() throws {
+        let original = recordWithExtras()
+        let encoded = try MealRecordArchive.encode(records: [original], store: store)
+        XCTAssertLessThan(encoded.data.count, 2000)
+        XCTAssertEqual(encoded.referenced.count, 3)
+        XCTAssertTrue(encoded.keptInline.isEmpty)
+
+        let decoded = try MealRecordArchive.decode(encoded.data, store: MealImageFileStore(directory: directory))
+        XCTAssertFalse(decoded.hasInlinePhotos)
+        XCTAssertEqual(decoded.records.first?.extraImageData, original.extraImageData)
+        XCTAssertEqual(decoded.records.first?.beforeImageData, original.beforeImageData)
+    }
+
+    /// 더 남긴 사진이 없는 기록의 저장 모양은 예전과 같다 (파일 이름 칸을 쓰지 않는다)
+    func testExtraPhotos_noneLeavesNoFileListInTheJSON() throws {
+        let encoded = try MealRecordArchive.encode(records: [fullRecord()], store: store)
+        XCTAssertFalse(String(decoding: encoded.data, as: UTF8.self).contains("extraImageFiles"))
+    }
+
+    func testExtraPhotos_withoutStoreStayInline() throws {
+        let original = recordWithExtras()
+        let encoded = try MealRecordArchive.encode(records: [original], store: nil)
+        let decoded = try MealRecordArchive.decode(encoded.data, store: nil)
+        XCTAssertTrue(decoded.hasInlinePhotos)
+        XCTAssertEqual(decoded.records.first?.extraImageData, original.extraImageData)
+    }
+
+    func testExtraPhotos_removingOneCleansItsFileAndKeepsTheRest() throws {
+        var record = recordWithExtras()
+        _ = try MealRecordArchive.encode(records: [record], store: store)
+        record.extraImageData.removeFirst()
+        let second = try MealRecordArchive.encode(records: [record], store: store)
+        XCTAssertEqual(second.referenced.count, 2)
+        XCTAssertEqual(store.removeFiles(keeping: second.referenced), 1)
+
+        let decoded = try MealRecordArchive.decode(second.data, store: MealImageFileStore(directory: directory))
+        XCTAssertEqual(decoded.records.first?.extraImageData, [bytes(4, count: 6000)])
+    }
+
+    /// 잠긴 기기에서 켜졌을 때처럼 파일을 못 읽은 채 사진을 더하고 저장해도, 못 읽은 사진을 덮거나 지우지 않는다
+    func testExtraPhotos_unreadableOnesSurviveASaveThatAddsAnother() throws {
+        let original = recordWithExtras()
+        let first = try MealRecordArchive.encode(records: [original], store: store)
+
+        let elsewhere = MealImageFileStore(directory: directory.appendingPathComponent("missing", isDirectory: true))
+        let decoded = try MealRecordArchive.decode(first.data, store: elsewhere)
+        XCTAssertEqual(decoded.records.first?.extraImageData, [])
+        XCTAssertEqual(MealRecordArchive.unreadableExtraFiles(of: original, in: decoded.unreadable).count, 2)
+
+        var edited = decoded.records
+        edited[0].extraImageData.append(bytes(5, count: 7000))
+        let second = try MealRecordArchive.encode(records: edited, store: store, unreadable: decoded.unreadable)
+        XCTAssertTrue(second.referenced.isSuperset(of: first.referenced))
+        XCTAssertEqual(store.removeFiles(keeping: second.referenced), 0)
+
+        let recovered = try MealRecordArchive.decode(second.data, store: MealImageFileStore(directory: directory))
+        XCTAssertEqual(recovered.records.first?.beforeImageData, original.beforeImageData)
+        XCTAssertEqual(recovered.records.first?.extraImageData, original.extraImageData + [bytes(5, count: 7000)])
+    }
+
+    func testExtraPhotos_twoRecordsInTheSameSlotKeepSeparateFiles() throws {
+        let a = MealRecord(date: day, mealType: .lunch, beforeImageData: bytes(7), extraImageData: [bytes(17)])
+        let b = MealRecord(date: day, mealType: .lunch, beforeImageData: bytes(8), extraImageData: [bytes(18)])
+        let encoded = try MealRecordArchive.encode(records: [a, b], store: store)
+        XCTAssertEqual(encoded.referenced.count, 4)
+        let decoded = try MealRecordArchive.decode(encoded.data, store: MealImageFileStore(directory: directory))
+        XCTAssertEqual(decoded.records.first { $0.id == a.id }?.extraImageData, [bytes(17)])
+        XCTAssertEqual(decoded.records.first { $0.id == b.id }?.extraImageData, [bytes(18)])
+    }
 }

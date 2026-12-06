@@ -49,5 +49,5 @@ extension Array where Element == MealRecord {
 
 extension MealRecord {
     /// 사진 (식전 → 식후 순서)
-    var photos: [Data] { [beforeImageData, afterImageData].compactMap { $0 } }
+    var photos: [Data] { [beforeImageData, afterImageData].compactMap { $0 } + extraImageData }
 }

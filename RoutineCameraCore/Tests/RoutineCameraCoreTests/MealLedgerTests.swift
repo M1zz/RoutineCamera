@@ -313,4 +313,58 @@ final class MealLedgerTests: XCTestCase {
         ledger.addPhoto(date: at(20, 8), mealType: .breakfast, imageData: photo, isBefore: true, capturedAt: at(20, 8), now: at(20, 8))
         XCTAssertEqual(ledger.latestEatingInProgress(asOf: at(20, 9))?.mealType, .breakfast)
     }
+
+
+    // MARK: 사진 한 장 더 (피드백 "한 기록에 사진을 두 장", 2026-12-06)
+
+    /// "사진 추가/교체" 가 먼저 찍은 사진을 바꿔 버렸다 — 더하는 것은 있던 사진과 기록을 건드리지 않는다
+    func testRegression_extraPhotoIsAddedNextToTheFirstNotOverIt() {
+        var ledger = ledger()
+        ledger.addPhoto(date: at(20, 12), mealType: .lunch, imageData: photo, isBefore: true, capturedAt: at(20, 12), now: at(20, 12))
+        let before = ledger.meal(on: at(20, 12), .lunch)
+
+        XCTAssertTrue(ledger.addExtraPhoto(date: at(20, 13), mealType: .lunch, imageData: other))
+        let saved = ledger.meal(on: at(20, 12), .lunch)
+        XCTAssertEqual(saved?.beforeImageData, photo)
+        XCTAssertNil(saved?.afterImageData)
+        XCTAssertEqual(saved?.extraImageData, [other])
+        XCTAssertEqual(saved?.photoCount, 2)
+        XCTAssertEqual(saved?.id, before?.id)
+        XCTAssertEqual(saved?.capturedAt, before?.capturedAt)
+        XCTAssertNil(saved?.finishedAt, "한 장 더 붙인 것은 식사를 마친 것이 아니다")
+        XCTAssertEqual(saved?.isEatingInProgress, true)
+        XCTAssertEqual(saved?.thumbnailImageData, photo, "목록에는 먼저 남긴 사진이 보인다")
+    }
+
+    func testExtraPhoto_needsAFirstPhotoAndStopsAtTheLimit() {
+        var ledger = ledger()
+        XCTAssertFalse(ledger.addExtraPhoto(date: at(20, 12), mealType: .lunch, imageData: other), "기록이 없으면 붙일 곳이 없다")
+        ledger.recordWithoutPhoto(date: at(20, 12), mealType: .lunch, capturedAt: at(20, 12))
+        XCTAssertFalse(ledger.addExtraPhoto(date: at(20, 12), mealType: .lunch, imageData: other))
+        XCTAssertEqual(ledger.changeCount, 1)
+
+        ledger.addPhoto(date: at(20, 12), mealType: .lunch, imageData: photo, isBefore: true, capturedAt: at(20, 12), now: at(20, 12))
+        for _ in 0..<MealRecord.maxExtraPhotos {
+            XCTAssertTrue(ledger.addExtraPhoto(date: at(20, 12), mealType: .lunch, imageData: other))
+        }
+        XCTAssertFalse(ledger.addExtraPhoto(date: at(20, 12), mealType: .lunch, imageData: other))
+        XCTAssertEqual(ledger.meal(on: at(20, 12), .lunch)?.extraImageData.count, MealRecord.maxExtraPhotos)
+    }
+
+    func testRemoveExtraPhoto_takesOnlyThatOne() {
+        var ledger = ledger([MealRecord(date: at(20, 0), mealType: .lunch, beforeImageData: photo,
+                                        extraImageData: [Data([1]), Data([2]), Data([3])])])
+        XCTAssertTrue(ledger.removeExtraPhoto(date: at(20, 12), mealType: .lunch, at: 1))
+        XCTAssertEqual(ledger.meal(on: at(20, 12), .lunch)?.extraImageData, [Data([1]), Data([3])])
+        XCTAssertEqual(ledger.meal(on: at(20, 12), .lunch)?.beforeImageData, photo)
+        XCTAssertFalse(ledger.removeExtraPhoto(date: at(20, 12), mealType: .lunch, at: 5))
+        XCTAssertFalse(ledger.removeExtraPhoto(date: at(21, 12), mealType: .lunch, at: 0))
+    }
+
+    func testMove_carriesExtraPhotos() {
+        let record = MealRecord(date: at(20, 0), mealType: .lunch, beforeImageData: photo, extraImageData: [other], capturedAt: at(20, 12))
+        var ledger = ledger([record])
+        XCTAssertTrue(ledger.move(id: record.id, toDay: at(18, 0), mealType: .lunch, capturedAt: at(18, 12), before: photo, after: nil))
+        XCTAssertEqual(ledger.meal(on: at(18, 12), .lunch)?.extraImageData, [other])
+    }
 }
