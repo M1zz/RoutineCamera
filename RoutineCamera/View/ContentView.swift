@@ -470,9 +470,10 @@ struct ContentView: View {
                     }
                     default: break
                     }
-                    if ProcessInfo.processInfo.environment["OPEN_CAMERA_SHEET_FOR_TEST"] == "1" {
+                    // "1" 이면 점심, "snack" 이면 간식으로 연다 (먹은 시각이 지금을 따르는 경우를 볼 때)
+                    if let meal = ProcessInfo.processInfo.environment["OPEN_CAMERA_SHEET_FOR_TEST"], meal == "1" || meal == "snack" {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                            autoOpenMealType = .lunch
+                            autoOpenMealType = meal == "snack" ? .snack1 : .lunch
                         }
                     }
                     // 시뮬레이터 검증용: 기록이 비어 있으면 샘플 30일치를 만든다 (날짜 도장 · 원본 띠 포함)

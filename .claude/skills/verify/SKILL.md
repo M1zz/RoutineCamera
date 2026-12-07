@@ -47,7 +47,9 @@ simctl은 탭 주입을 지원하지 않음 → `cliclick`으로 macOS 좌표에
 SIMCTL_CHILD_OPEN_CAMERA_SHEET_FOR_TEST=1 xcrun simctl launch booted com.ysoup.RoutineCamera
 ```
 
-(ContentView.onAppear의 `OPEN_CAMERA_SHEET_FOR_TEST` 훅, #if DEBUG 전용)
+(ContentView.onAppear의 `OPEN_CAMERA_SHEET_FOR_TEST` 훅, #if DEBUG 전용. `1` 은 점심, `snack` 은 간식으로 연다.
+`OPEN_RECORD_TARGET_FOR_TEST=1` 을 더하면 "언제 먹었나요?" 시트까지, `SKIP_NOTIFICATION_PROMPT_FOR_TEST=1` 은 알림 권한 창을 띄우지 않는다.
+Xcode 에 Simulator.app 이 없으면 cliclick 을 쓸 수 없으니 이 훅들로만 확인한다.)
 
 ## 알아둘 것 (gotcha)
 
