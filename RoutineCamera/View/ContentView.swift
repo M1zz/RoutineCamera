@@ -30,6 +30,10 @@ struct ContentView: View {
     /// 시트로 연 프로 기능 화면 (주간 리포트 알림 등)
     @State private var openedProTool: ProFeature?
     @State private var showingCaredMealsPrompt = false // 첫 실행: 챙길 식사 물어보기
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false // 첫 실행 안내를 봤는가 (기존 사용자는 본 것으로)
+    @State private var showingOnboarding = false
+    @State private var promptsAfterCamera = false // 안내에서 바로 찍으러 갔으면 카메라를 닫은 뒤 알림 · 챙길 식사를 묻는다
+    @State private var didStartFirstRunPrompts = false // 알림 · 챙길 식사 묻기는 한 번 열 때 한 번만
     @State private var showingUpgradeNudge = false // 일곱 끼째에 한 번: 자세한 통계로 돌아보기 (→ MealRecordStore.upgradeNudge)
     @State private var autoOpenMealType: MealType? = nil // 자동으로 열 식사 타입
     @State private var openedMealRecord: MealRecord? = nil // Siri · Spotlight 에서 누른 식사 기록
@@ -491,27 +495,8 @@ struct ContentView: View {
 
                     }
 
-                    // 알림 권한 요청 — 이미 정해졌으면 묻지 않고 바로 답이 온다.
-                    // 허용돼 있으면 식사 전 알림을 앞으로 며칠 치 새로 건다.
-                    var skipNotificationPrompt = false
-                    #if DEBUG
-                    // UI 검증용: 시뮬레이터 스크린샷에서 권한 창이 화면을 가리지 않게
-                    skipNotificationPrompt = ProcessInfo.processInfo.environment["SKIP_NOTIFICATION_PROMPT_FOR_TEST"] == "1"
-                    #endif
-                    if !skipNotificationPrompt {
-                        notificationManager.requestAuthorization { granted in
-                            if granted {
-                                notificationManager.scheduleMealNotifications()
-                            }
-                        }
-                    }
-
-                    // 첫 실행: "챙길 식사"를 아직 안 골랐으면 물어보기 (삼시세끼 전부 알림 스트레스 완화)
-                    if !settingsManager.hasConfiguredCaredMeals {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-                            showingCaredMealsPrompt = true
-                        }
-                    }
+                    // 처음 연 아이폰이면 안내부터, 아니면 알림 권한 · 챙길 식사를 묻는다
+                    presentOnboardingOrFirstRunPrompts()
                 }
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                     // 앱으로 돌아올 때마다 권한·오늘 기록을 다시 보고 식사 전 알림을 새로 건다
@@ -666,7 +651,21 @@ struct ContentView: View {
             .sheet(item: $openedMealRecord) { record in
                 PhotoDetailView(date: record.date, mealType: record.mealType, mealRecord: record, mealStore: mealStore)
             }
-            .sheet(item: $autoOpenMealType) { mealType in
+            .fullScreenCover(isPresented: $showingOnboarding) {
+                OnboardingView(nextMeal: mealStore.recordableMealType(at: Date()), onFinish: finishOnboarding)
+            }
+            // 새로 깐 기기에 iCloud 기록이 내려오면 이미 쓰던 사람이다 — 안내를 거두고 평소처럼
+            .onChange(of: mealStore.records.isEmpty) { _, isEmpty in
+                guard showingOnboarding, !isEmpty, !Self.forcesOnboarding else { return }
+                hasSeenOnboarding = true
+                showingOnboarding = false
+                startFirstRunPrompts()
+            }
+            .sheet(item: $autoOpenMealType, onDismiss: {
+                guard promptsAfterCamera else { return }
+                promptsAfterCamera = false
+                startFirstRunPrompts()
+            }) { mealType in
                 CameraPickerView(
                     date: todayDate,
                     mealType: mealType,
@@ -685,6 +684,85 @@ struct ContentView: View {
                 autoOpenMealType = mealStore.recordableMealType(at: Date())
             }
         }
+        }
+    }
+
+    // MARK: - 첫 실행
+
+    /// 기록이 없는 아이폰의 첫 실행이면 안내를 띄운다. 이미 쓰던 사람(기록이 있거나 챙길 식사를 고른 적 있음)은 본 것으로 둔다.
+    /// Mac 은 아이폰에서 찍은 기록을 이어 보는 쪽이라 띄우지 않는다.
+    private func presentOnboardingOrFirstRunPrompts() {
+        // 안내가 떠 있거나 안내에서 찍으러 간 사이에 화면이 다시 보여도 끼어들지 않는다
+        guard !showingOnboarding, !promptsAfterCamera else { return }
+        if Self.forcesOnboarding {
+            if !hasSeenOnboarding { showingOnboarding = true }
+            return
+        }
+        if !hasSeenOnboarding, Platform.isMac || !mealStore.records.isEmpty || settingsManager.hasConfiguredCaredMeals {
+            hasSeenOnboarding = true
+        }
+        #if DEBUG
+        // 스크린샷 · UI 검증 실행은 안내 없이 바로 화면으로
+        if ProcessInfo.processInfo.environment.keys.contains(where: { $0.hasSuffix("_FOR_TEST") || $0 == "SEED_SCREENSHOT_DIR" }) {
+            hasSeenOnboarding = true
+        }
+        #endif
+        if hasSeenOnboarding {
+            startFirstRunPrompts()
+        } else {
+            showingOnboarding = true
+        }
+    }
+
+    /// `-ForceOnboarding`: 쓰던 사람이어도 안내를 띄운다. 출시 빌드에는 없다.
+    private static var forcesOnboarding: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-ForceOnboarding")
+        #else
+        false
+        #endif
+    }
+
+    private func finishOnboarding(_ outcome: OnboardingView.Outcome) {
+        hasSeenOnboarding = true
+        showingOnboarding = false
+        LeeoAnalyticsCenter.track(.custom(name: outcome == .skipped ? "onboarding_skipped" : "onboarding_completed", parameters: [:]))
+        guard outcome == .camera else {
+            startFirstRunPrompts()
+            return
+        }
+        // 첫 끼니를 찍고 카메라를 닫으면 그때 알림 · 챙길 식사를 묻는다 (→ 카메라 시트 onDismiss)
+        promptsAfterCamera = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            autoOpenPhotoType = .before
+            autoOpenMealType = mealStore.recordableMealType(at: Date())
+        }
+    }
+
+    /// 알림 권한 요청과 "챙길 식사" 묻기. 앱을 열 때 한 번, 이미 정한 것은 다시 묻지 않는다.
+    private func startFirstRunPrompts() {
+        guard !didStartFirstRunPrompts else { return }
+        didStartFirstRunPrompts = true
+        // 알림 권한 요청 — 이미 정해졌으면 묻지 않고 바로 답이 온다.
+        // 허용돼 있으면 식사 전 알림을 앞으로 며칠 치 새로 건다.
+        var skipNotificationPrompt = false
+        #if DEBUG
+        // UI 검증용: 시뮬레이터 스크린샷에서 권한 창이 화면을 가리지 않게
+        skipNotificationPrompt = ProcessInfo.processInfo.environment["SKIP_NOTIFICATION_PROMPT_FOR_TEST"] == "1"
+        #endif
+        if !skipNotificationPrompt {
+            notificationManager.requestAuthorization { granted in
+                if granted {
+                    notificationManager.scheduleMealNotifications()
+                }
+            }
+        }
+
+        // 첫 실행: "챙길 식사"를 아직 안 골랐으면 물어보기 (삼시세끼 전부 알림 스트레스 완화)
+        if !settingsManager.hasConfiguredCaredMeals {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+                showingCaredMealsPrompt = true
+            }
         }
     }
 
