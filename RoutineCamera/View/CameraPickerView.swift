@@ -29,6 +29,8 @@ struct CameraPickerView: View {
     @State private var mealTime: Date          // 시·분만 쓰고 날짜는 date
     @State private var mealTimeEdited = false  // 직접 고쳤으면 날짜·끼니를 바꿔도 제안으로 덮지 않는다
     @State private var showingTargetEditor = false
+    // 찍으면서 바로 적는 메모 — 기록이 저장될 때 함께 남긴다 (피드백 "메모가 있었으면", 2026-12-07)
+    @State private var memo = ""
 
     /// 고른 사진이 들어갈 곳
     enum Target {
@@ -224,6 +226,7 @@ struct CameraPickerView: View {
                                           isBefore: localPhotoType == .before, capturedAt: capturedAt,
                                           place: location.map { MealPlace(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude) },
                                           stampBacking: capturedStampBacking)
+                saveMemo()
                 if let location {
                     nameCapturedPlace(location, date: date, mealType: mealType)
                 }
@@ -281,6 +284,13 @@ struct CameraPickerView: View {
         return capturedAt
     }
 
+    // 새 기록에만 적을 수 있으니 덮어쓸 메모가 없다. 비어 있으면 아무것도 하지 않는다
+    private func saveMemo() {
+        let text = memo.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard canEditTarget, !text.isEmpty else { return }
+        mealStore.updateMemo(date: date, mealType: mealType, memo: text)
+    }
+
     private func refreshSuggestedTime() {
         guard !mealTimeEdited else { return }
         mealTime = mealType.suggestedCapturedAt(on: date)
@@ -316,6 +326,12 @@ struct CameraPickerView: View {
                 Text(targetSummary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
+                // 적어 둔 메모가 있으면 알아볼 수 있게
+                if !memo.isEmpty {
+                    Image(systemName: "note.text")
+                        .foregroundColor(.secondary)
+                        .accessibilityHidden(true)
+                }
                 Image(systemName: "chevron.down")
                     .scaledFont(size: 12, weight: .semibold)
                     .foregroundColor(.secondary)
@@ -375,6 +391,11 @@ struct CameraPickerView: View {
                 } footer: {
                     Text("바꾸지 않으면 끼니 시간으로 남아요")
                 }
+
+                Section {
+                    TextField("메모", text: $memo, axis: .vertical)
+                        .lineLimit(1...4)
+                }
             }
             .navigationTitle("언제 먹었나요?")
             .navigationBarTitleDisplayMode(.inline)
@@ -426,6 +447,7 @@ struct CameraPickerView: View {
     private var recordWithoutPhotoButton: some View {
         Button {
             mealStore.recordWithoutPhoto(date: date, mealType: mealType, capturedAt: capturedAt)
+            saveMemo()
             // 사진 없이 마감했으므로 "다 드셨어요?" 리마인더는 필요 없다
             NotificationManager.shared.cancelAteAllReminder(date: date, mealType: mealType)
             dismiss()
