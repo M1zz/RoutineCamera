@@ -293,7 +293,8 @@ struct ContentView: View {
                 }
             }
             .listStyle(.sidebar)
-            .navigationTitle(Text(verbatim: RoutineCameraSpec.appName))
+            .navigationTitle("")
+            .navigationBarTitleDisplayMode(.inline)
             .navigationSplitViewColumnWidth(min: 170, ideal: 200, max: 260)
         } detail: {
             switch mac.section {
