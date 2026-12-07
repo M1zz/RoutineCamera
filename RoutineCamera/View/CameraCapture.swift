@@ -192,11 +192,14 @@ struct CustomCameraView: View {
     @Binding var capturedLocation: CLLocation?
     /// 날짜 도장 아래 가려진 원본 띠 — 나중에 날짜 · 글꼴을 바꿔 다시 새길 때 쓴다 (도장을 껐으면 nil)
     @Binding var capturedStampBacking: Data?
+    /// 사진에 새긴 시각 — 기록의 먹은 시각을 도장과 같게 남기려는 쪽이 받아 간다
+    var capturedStampDate: Binding<Date?> = .constant(nil)
     let isActive: Bool
-    /// 사진에 새길 시각. nil 이면 예전처럼 흐르는 "지금" (초까지). 사용자가 날짜 · 먹은 시각을 고쳤을 때만 그 값이 온다
+    /// 사진에 새길 시각. nil 이면 흐르는 "지금" (초까지) — 찍는 순간이 새겨진다. 먹은 시각이 따로 정해져 있을 때만 그 값이 온다
     var stampDate: Date? = nil
     @State private var capturedImage: UIImage?
     @State private var stampBacking: Data?
+    @State private var stampedAt: Date?
     @ObservedObject private var settings = SettingsManager.shared
     @StateObject private var cameraManager = CameraManager()
     @State private var currentDateTime = Date()
@@ -219,6 +222,7 @@ struct CustomCameraView: View {
                     let location = MealLocationProvider.shared.captureLocation()
                     capturedLocation = location
                     capturedStampBacking = stampBacking
+                    capturedStampDate.wrappedValue = stampedAt
                     selectedImage = image
 
                     // 설정에 따라 사진을 "세끼" 앨범에 저장
@@ -386,6 +390,7 @@ struct CustomCameraView: View {
                      style.isEnabled ? MealPhotoStamp.backing(of: image) : nil)
                 }.value
                 self.stampBacking = backing
+                self.stampedAt = date
                 self.capturedImage = stamped
             }
         }

@@ -22,12 +22,12 @@ struct CameraPickerView: View {
     @State private var selectedImage: UIImage?
     @State private var capturedLocation: CLLocation?  // 카메라로 찍었을 때만 (사진앨범에서 고른 사진은 nil)
     @State private var capturedStampBacking: Data?    // 카메라로 찍어 날짜 도장을 새겼을 때만 — 도장 아래 원본 띠
+    @State private var capturedStampDate: Date?       // 카메라로 찍었을 때만 — 사진에 새긴 시각. 먹은 시각도 이 값으로 남긴다
     @State private var localPhotoType: MealPhotoView.PhotoType
 
-    // "언제 먹었는지" — 제안값으로 채워 두고, 사용자가 고칠 수 있다 (점심을 깜빡하고 저녁에 남기는 경우)
+    // "언제 먹었는지" — 제안값을 보여 주고, 사용자가 고칠 수 있다 (점심을 깜빡하고 저녁에 남기는 경우)
     private let canEditTarget: Bool            // 새 식단 기록일 때만 (기존 기록에 사진을 더할 때는 그 기록에 붙는다)
-    @State private var mealTime: Date          // 시·분만 쓰고 날짜는 date
-    @State private var mealTimeEdited = false  // 직접 고쳤으면 날짜·끼니를 바꿔도 제안으로 덮지 않는다
+    @State private var mealTime: Date?         // 직접 고친 시각(시·분만 쓰고 날짜는 date). nil 이면 제안을 따른다
     @State private var showingTargetEditor = false
     // 찍으면서 바로 적는 메모 — 기록이 저장될 때 함께 남긴다 (피드백 "메모가 있었으면", 2026-12-07)
     @State private var memo = ""
@@ -48,7 +48,6 @@ struct CameraPickerView: View {
         self.target = target
         self._date = State(initialValue: date)
         self._mealType = State(initialValue: mealType)
-        self._mealTime = State(initialValue: mealType.suggestedCapturedAt(on: date))
         self.canEditTarget = SettingsManager.shared.albumType == .diet && mealStore.getMeals(for: date)[mealType] == nil
         self.mealStore = mealStore
         self._selectedPhotoType = selectedPhotoType
@@ -142,8 +141,8 @@ struct CameraPickerView: View {
                 TabView(selection: $selectedTab) {
                     // 카메라 탭
                     CustomCameraView(selectedImage: $selectedImage, capturedLocation: $capturedLocation,
-                                     capturedStampBacking: $capturedStampBacking, isActive: selectedTab == 0,
-                                     stampDate: stampDate)
+                                     capturedStampBacking: $capturedStampBacking, capturedStampDate: $capturedStampDate,
+                                     isActive: selectedTab == 0, stampDate: stampDate)
                         .tag(0)
 
                     // 사진앨범 탭
@@ -223,7 +222,7 @@ struct CameraPickerView: View {
                 }
                 let location = capturedLocation
                 mealStore.addOrUpdateMeal(date: date, mealType: mealType, imageData: imageData,
-                                          isBefore: localPhotoType == .before, capturedAt: capturedAt,
+                                          isBefore: localPhotoType == .before, capturedAt: capturedStampDate ?? capturedAt(),
                                           place: location.map { MealPlace(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude) },
                                           stampBacking: capturedStampBacking)
                 saveMemo()
@@ -255,8 +254,6 @@ struct CameraPickerView: View {
         .onChange(of: localPhotoType) { oldValue, newValue in
             selectedPhotoType = newValue
         }
-        .onChange(of: date) { _, _ in refreshSuggestedTime() }
-        .onChange(of: mealType) { _, _ in refreshSuggestedTime() }
         .sheet(isPresented: $showingTargetEditor) {
             recordTargetEditor
         }
@@ -272,16 +269,24 @@ struct CameraPickerView: View {
 
     // MARK: - 언제·어느 끼니로 남길지
 
-    // 저장할 "먹은 시각" — 고른 날짜에 고른 시·분 (미래면 지금)
-    private var capturedAt: Date {
-        MealTimeSuggestion.combine(day: date, time: mealTime, now: Date())
+    // 저장할 "먹은 시각" — 직접 고쳤으면 고른 날짜의 그 시·분 (미래면 지금), 아니면 제안값.
+    // 화면 위 알약 · 카메라의 도장 · 저장되는 기록이 모두 이 값 하나를 쓴다 (피드백 "간식 시각이 도장과 다르다", 2026-12-07)
+    private func capturedAt(now: Date = Date()) -> Date {
+        if let mealTime { return MealTimeSuggestion.combine(day: date, time: mealTime, now: now) }
+        return mealType.suggestedCapturedAt(on: date, now: now)
     }
 
-    // 사진에 새길 시각. 날짜나 먹은 시각을 직접 고쳤을 때만 그 값 — 아니면 nil 로 두어 예전처럼 찍는 순간의 시각이 새겨진다
-    // (어제 점심을 오늘 남기면 사진에도 어제 날짜가 찍힌다)
+    // 먹은 시각이 "지금" 인지 — 오늘 지금 끼니 · 오늘 간식을 손대지 않고 남길 때. 이때는 시각이 흐르고, 찍는 순간으로 남는다
+    private var followsNow: Bool {
+        let now = Date()
+        return mealTime == nil && mealType.suggestedCapturedAt(on: date, now: now) == now
+    }
+
+    // 사진에 새길 시각. 먹은 시각이 정해져 있으면 그 값 (어제 점심을 오늘 남기면 사진에도 어제 날짜가 찍힌다),
+    // "지금" 이면 nil 로 두어 찍는 순간의 시각이 새겨지고 그 시각이 기록에도 남는다
     private var stampDate: Date? {
-        guard canEditTarget, mealTimeEdited || !Calendar.current.isDateInToday(date) else { return nil }
-        return capturedAt
+        guard canEditTarget, !followsNow else { return nil }
+        return capturedAt()
     }
 
     // 새 기록에만 적을 수 있으니 덮어쓸 메모가 없다. 비어 있으면 아무것도 하지 않는다
@@ -289,11 +294,6 @@ struct CameraPickerView: View {
         let text = memo.trimmingCharacters(in: .whitespacesAndNewlines)
         guard canEditTarget, !text.isEmpty else { return }
         mealStore.updateMemo(date: date, mealType: mealType, memo: text)
-    }
-
-    private func refreshSuggestedTime() {
-        guard !mealTimeEdited else { return }
-        mealTime = mealType.suggestedCapturedAt(on: date)
     }
 
     // 그 날 이미 남긴 끼니 — 고를 수 없게 한다 (사진을 덮어쓰지 않도록)
@@ -312,8 +312,8 @@ struct CameraPickerView: View {
         return date.formatted(.dateTime.month().day().weekday(.abbreviated))
     }
 
-    private var targetSummary: String {
-        "\(dayText) \(mealName(mealType)) · \(capturedAt.formatted(date: .omitted, time: .shortened))"
+    private func targetSummary(now: Date) -> String {
+        "\(dayText) \(mealName(mealType)) · \(capturedAt(now: now).formatted(date: .omitted, time: .shortened))"
     }
 
     private var recordTargetButton: some View {
@@ -323,9 +323,12 @@ struct CameraPickerView: View {
             HStack(spacing: 6) {
                 Image(systemName: mealType.symbolName)
                     .foregroundColor(mealType.symbolColor)
-                Text(targetSummary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                // "지금" 을 따를 때는 카메라의 도장과 같이 흐른다 — 열어 둔 채 기다려도 멈춘 시각이 남지 않게
+                SwiftUI.TimelineView(.everyMinute) { context in
+                    Text(targetSummary(now: max(context.date, Date())))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
                 // 적어 둔 메모가 있으면 알아볼 수 있게
                 if !memo.isEmpty {
                     Image(systemName: "note.text")
@@ -344,7 +347,7 @@ struct CameraPickerView: View {
         }
         .buttonStyle(.plain)
         .padding(.bottom, 8)
-        .accessibilityLabel("\(targetSummary)에 기록")
+        .accessibilityLabel("\(targetSummary(now: Date()))에 기록")
         .accessibilityHint("두 번 탭하면 날짜, 끼니, 먹은 시각을 바꿀 수 있습니다")
     }
 
@@ -363,8 +366,8 @@ struct CameraPickerView: View {
             }
         )
         let timeBinding = Binding<Date>(
-            get: { mealTime },
-            set: { mealTime = $0; mealTimeEdited = true }
+            get: { capturedAt() },
+            set: { mealTime = $0 }
         )
         let snackSlot = [mealType].filter(\.isSnack) + MealType.snacks
         let freeSnack = snackSlot.first { !taken.contains($0) }
@@ -389,7 +392,10 @@ struct CameraPickerView: View {
                 Section {
                     DatePicker("먹은 시각", selection: timeBinding, displayedComponents: .hourAndMinute)
                 } footer: {
-                    Text("바꾸지 않으면 끼니 시간으로 남아요")
+                    // 지금을 따르는 중이면 보이는 시각이 곧 지금이라 덧붙일 말이 없다
+                    if !followsNow && mealTime == nil {
+                        Text("바꾸지 않으면 끼니 시간으로 남아요")
+                    }
                 }
 
                 Section {
@@ -446,7 +452,7 @@ struct CameraPickerView: View {
     // 사진을 남기고 싶지 않은 순간을 위한 한 탭 기록. 토글 없이 바로 저장하고 닫는다.
     private var recordWithoutPhotoButton: some View {
         Button {
-            mealStore.recordWithoutPhoto(date: date, mealType: mealType, capturedAt: capturedAt)
+            mealStore.recordWithoutPhoto(date: date, mealType: mealType, capturedAt: capturedAt())
             saveMemo()
             // 사진 없이 마감했으므로 "다 드셨어요?" 리마인더는 필요 없다
             NotificationManager.shared.cancelAteAllReminder(date: date, mealType: mealType)
