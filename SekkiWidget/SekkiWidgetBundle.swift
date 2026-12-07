@@ -10,5 +10,6 @@ import SwiftUI
 struct SekkiWidgetBundle: WidgetBundle {
     var body: some Widget {
         SekkiWidget()
+        SekkiAteAllControl()
     }
 }

@@ -3268,6 +3268,154 @@
           }
         }
       }
+    },
+    "제어 센터, 잠금 화면, 동작 버튼에서 방금 먹은 끼니를 '다 먹음'으로 남겨요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضع علامة «انتهيت» على الوجبة التي أكلتها للتو من مركز التحكم أو شاشة القفل أو زر الإجراء."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Označte právě snědené jídlo jako dojedené z Ovládacího centra, zamčené obrazovky nebo tlačítka Akce."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markér måltidet, du lige har spist, som færdigt fra Kontrolcenter, låseskærmen eller handlingsknappen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markiere die gerade gegessene Mahlzeit über das Kontrollzentrum, den Sperrbildschirm oder die Aktionstaste als fertig."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σημείωσε το γεύμα που μόλις έφαγες ως ολοκληρωμένο από το Κέντρο ελέγχου, την οθόνη κλειδώματος ή το κουμπί Ενέργειας."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark the meal you just ate as finished from Control Center, the Lock Screen or the Action button."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark the meal you just ate as finished from Control Centre, the Lock Screen or the Action button."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marca como terminada la comida que acabas de comer desde el centro de control, la pantalla bloqueada o el botón de acción."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkitse juuri syömäsi ateria syödyksi Ohjauskeskuksesta, lukitulta näytöltä tai toimintopainikkeella."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marquez le repas que vous venez de terminer depuis le centre de contrôle, l’écran verrouillé ou le bouton Action."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tandai makanan yang baru kamu makan sebagai selesai dari Pusat Kontrol, Layar Terkunci, atau tombol Tindakan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segna come finito il pasto appena consumato da Centro di Controllo, schermata di blocco o tasto Azione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コントロールセンター、ロック画面、アクションボタンから、食べたばかりの食事を「完食」として記録します。"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merk måltidet du nettopp spiste som ferdig fra Kontrollsenter, låst skjerm eller handlingsknappen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markeer de maaltijd die je net at als klaar via het bedieningspaneel, het toegangsscherm of de actieknop."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oznacz właśnie zjedzony posiłek jako skończony z centrum sterowania, ekranu blokady lub przycisku czynności."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marque como concluída a refeição que acabou de comer pela Central de Controle, Tela Bloqueada ou botão de Ação."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмечайте только что съеденное как «Доел» из Пункта управления, с экрана блокировки или кнопкой действия."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markera måltiden du just ätit som klar från Kontrollcenter, låsskärmen eller åtgärdsknappen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บันทึกมื้อที่เพิ่งกินว่ากินเสร็จแล้วได้จากศูนย์ควบคุม หน้าจอล็อค หรือปุ่มการทำงาน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az önce yediğin öğünü Denetim Merkezi’nden, Kilitli Ekran’dan veya Eylem düğmesinden bitti olarak işaretle."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đánh dấu bữa vừa ăn là đã ăn xong từ Trung tâm điều khiển, Màn hình khóa hoặc nút Tác vụ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在控制中心、锁定屏幕或操作按钮上，把刚吃完的一餐记为“完食”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在控制中心、鎖定畫面或動作按鈕上，把剛吃完的一餐記為「吃完了」。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

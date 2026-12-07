@@ -235,3 +235,18 @@ struct SekkiWidget: Widget {
         .supportedFamilies([.systemSmall, .accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
 }
+
+// MARK: - 제어 센터 · 잠금 화면 · 동작 버튼
+
+/// 버튼 하나로 "다 먹음". 위젯 버튼과 같은 인텐트라 앱 없이 대기열에 쌓이고, 앱이 다음에 열릴 때 기록이 된다.
+struct SekkiAteAllControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "com.ysoup.RoutineCamera.ateAllControl") {
+            ControlWidgetButton(action: LogAteAllWidgetIntent()) {
+                Label("다 먹음", systemImage: "checkmark.circle.fill")
+            }
+        }
+        .displayName("다 먹음")
+        .description("제어 센터, 잠금 화면, 동작 버튼에서 방금 먹은 끼니를 '다 먹음'으로 남겨요.")
+    }
+}
