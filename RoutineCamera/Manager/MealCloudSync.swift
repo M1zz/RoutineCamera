@@ -267,6 +267,8 @@ final class MealCloudSync: ObservableObject {
         // 식사 시간을 잰 기록만 쓴다 — 재지 않은 기록은 서버에 이 필드가 없어도 올라간다
         if meal.startedAt != nil || record["startedAt"] != nil { record["startedAt"] = meal.startedAt }
         if meal.finishedAt != nil || record["finishedAt"] != nil { record["finishedAt"] = meal.finishedAt }
+        // 열량도 적은 기록만 쓴다 (같은 이유)
+        if meal.calories != nil || record["calories"] != nil { record["calories"] = meal.calories }
         // 찍은 곳 — 내 개인 iCloud 에만. 친구 공개 기록에는 넣지 않는다
         record["placeLatitude"] = meal.place?.latitude
         record["placeLongitude"] = meal.place?.longitude
@@ -631,7 +633,8 @@ final class MealCloudSync: ObservableObject {
                    place: place(from: server),
                    portion: (server["portion"] as? String).flatMap(MealPortion.init(rawValue:)),
                    startedAt: server["startedAt"] as? Date,
-                   finishedAt: server["finishedAt"] as? Date)
+                   finishedAt: server["finishedAt"] as? Date,
+                   calories: server["calories"] as? Int)
     }
 
     /// 서버 레코드에는 사진이 있는데 읽어 온 기록에는 없는 칸이 있는지

@@ -524,6 +524,12 @@ class MealRecordStore: ObservableObject {
         mutateMeal(date: date, mealType: mealType) { $0.portion = portion }
     }
 
+    // 대략의 열량 (nil 이면 지운다)
+    func updateCalories(date: Date, mealType: MealType, calories: Int?) {
+        guard let existing = meal(on: date, mealType), existing.calories != calories else { return }
+        mutateMeal(date: date, mealType: mealType) { $0.calories = calories }
+    }
+
     // 찍은 곳 업데이트 (nil 이면 지운다). 같으면 저장하지 않는다
     func updatePlace(date: Date, mealType: MealType, place: MealPlace?) {
         guard let existing = meal(on: date, mealType), existing.place != place else { return }
@@ -1038,7 +1044,9 @@ class MealRecordStore: ObservableObject {
                             capturedAt: capturedAt,
                             // 식전 · 식후가 다 있는 샘플은 식사 시간도 잰 것처럼 (식사 속도 카드 시험용)
                             startedAt: hasBefore && hasAfter ? capturedAt : nil,
-                            finishedAt: hasBefore && hasAfter ? capturedAt.addingTimeInterval(Double(Int.random(in: 6...28)) * 60) : nil
+                            finishedAt: hasBefore && hasAfter ? capturedAt.addingTimeInterval(Double(Int.random(in: 6...28)) * 60) : nil,
+                            // 가끔 무겁게 먹은 끼니에는 열량도 (열량 적어 두기 시험용)
+                            calories: Double.random(in: 0...1) < 0.25 ? Int.random(in: 6...12) * 100 : nil
                         )
                         currentRecords.append(record)
                     }

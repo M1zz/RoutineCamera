@@ -79,6 +79,29 @@ final class HabitsTests: XCTestCase {
         XCTAssertEqual(HabitStats.portionCounts(of: records), [.half: 2, .all: 1])
     }
 
+    func testCalories_inputIsRoughAndBounded() {
+        XCTAssertEqual(MealRecord.calories(fromInput: "650"), 650)
+        XCTAssertEqual(MealRecord.calories(fromInput: " 1,200 kcal"), 1200)
+        XCTAssertEqual(MealRecord.calories(fromInput: "٦٥٠"), 650)
+        XCTAssertEqual(MealRecord.calories(fromInput: "123456789"), MealRecord.maxCalories)
+        XCTAssertNil(MealRecord.calories(fromInput: "0"))
+        XCTAssertNil(MealRecord.calories(fromInput: ""))
+    }
+
+    func testCalories_roundTripAndOldRecordsStayEmpty() throws {
+        let record = MealRecord(date: day(0), mealType: .lunch, calories: 650)
+        let decoded = try JSONDecoder().decode(MealRecord.self, from: JSONEncoder().encode(record))
+        XCTAssertEqual(decoded.calories, 650)
+
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(record)) as? [String: Any])
+        json["calories"] = nil
+        let old = try JSONDecoder().decode(MealRecord.self, from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertNil(old.calories)
+
+        XCTAssertNotEqual(MealSyncPlanner.fingerprint(of: record), MealSyncPlanner.fingerprint(of: old))
+        XCTAssertEqual(HabitStats.calorieNoteCount(of: [record, old]), 1)
+    }
+
     func testMealRecord_portionRoundTripsAndUnknownValueIsDropped() throws {
         let record = MealRecord(date: day(0), mealType: .lunch, ateAll: true, portion: .little)
         let decoded = try JSONDecoder().decode(MealRecord.self, from: JSONEncoder().encode(record))

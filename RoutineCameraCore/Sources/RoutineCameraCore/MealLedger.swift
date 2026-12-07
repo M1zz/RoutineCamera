@@ -231,7 +231,7 @@ public struct MealLedger: Sendable {
                                     hidePhotoCountBadge: latest.hidePhotoCountBadge, visionAnalysis: latest.visionAnalysis,
                                     capturedAt: capturedAt, ateAll: latest.ateAll, place: latest.place, portion: latest.portion,
                                     // 잰 식사 시간은 "먹은 시각" 을 고쳐도 그대로다
-                                    startedAt: latest.startedAt, finishedAt: latest.finishedAt)
+                                    startedAt: latest.startedAt, finishedAt: latest.finishedAt, calories: latest.calories)
         if dayChanged {
             records.removeAll {
                 $0.id != id && $0.mealType == mealType && calendar.isDate($0.date, inSameDayAs: day) && !$0.isComplete

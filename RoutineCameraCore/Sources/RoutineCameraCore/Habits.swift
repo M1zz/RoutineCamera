@@ -217,6 +217,11 @@ public enum HabitStats {
         return longest
     }
 
+    /// 기간 안에서 열량을 적어 둔 끼니 수 — 평소보다 많이 먹은 끼니가 몇 번이었는지.
+    public static func calorieNoteCount(of records: [MealRecord]) -> Int {
+        records.filter { $0.calories != nil }.count
+    }
+
     /// 기간 안 끼니들의 먹은 양 비율 — 양을 남긴 끼니만 센다.
     public static func portionCounts(of records: [MealRecord]) -> [MealPortion: Int] {
         records.reduce(into: [:]) { counts, record in

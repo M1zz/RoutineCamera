@@ -241,6 +241,8 @@ struct SettingsView: View {
                             ? Text("끼니 사이에 남긴 기록에 \"간식\"이라고 표시해요.")
                             : Text("끼니 사이에 남긴 기록은 이름 없이 시각만 보여요."))
                 }
+                Toggle("열량 적어 두기", isOn: $settingsManager.recordCalories)
+                caption("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 하루 합계나 목표는 세지 않아요.")
                 if settingsManager.useAfterPhoto {
                     Toggle("식후 사진 알림 표시", isOn: $settingsManager.showRemainingPhotoCount)
                 }

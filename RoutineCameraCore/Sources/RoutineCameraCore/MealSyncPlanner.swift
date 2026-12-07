@@ -115,6 +115,10 @@ public enum MealSyncPlanner {
         if let portion = record.portion {
             parts.append("portion:\(portion.rawValue)")
         }
+        // 열량도 적은 기록만 더한다 (같은 이유)
+        if let calories = record.calories {
+            parts.append("kcal:\(calories)")
+        }
         // 식사 시간도 잰 기록만 더한다 (같은 이유)
         if record.startedAt != nil || record.finishedAt != nil {
             parts.append("pace:\(record.startedAt?.timeIntervalSince1970 ?? 0)-\(record.finishedAt?.timeIntervalSince1970 ?? 0)")

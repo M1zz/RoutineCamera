@@ -147,6 +147,19 @@ struct PhotoDetailView: View {
                             }
                         }
 
+                        // 열량 — 켠 사람만. 평소보다 열량이 높은 끼니 · 간식을 대략 적어 둔다 (식단만)
+                        if SettingsManager.shared.albumType == .diet, SettingsManager.shared.recordCalories {
+                            HStack {
+                                Text("열량", comment: "Label: rough calories of this meal")
+                                    .scaledFont(size: 14, weight: .semibold)
+                                    .foregroundColor(.secondary)
+                                Spacer()
+                                CalorieNoteButton(calories: record.calories) { calories in
+                                    mealStore.updateCalories(date: date, mealType: mealType, calories: calories)
+                                }
+                            }
+                        }
+
                         if let memo = record.memo, !memo.isEmpty {
                             VStack(alignment: .leading, spacing: 8) {
                                 Text("메모")

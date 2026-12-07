@@ -85,8 +85,11 @@ public struct MealRecord: Identifiable, Codable, Sendable {
     public var startedAt: Date?
     /// 다 먹은 실제 시각 — 먹는 중이던 식사를 식후 사진이나 "다 먹음" 으로 마쳤을 때만
     public var finishedAt: Date?
+    /// 대략의 열량(kcal). 평소보다 열량이 높은 음식 · 간식을 먹었을 때만 적어 두는 표시라
+    /// 하루 합계나 목표는 세지 않는다 (피드백 "热量记录", 2026-12-07). 적지 않았으면 nil
+    public var calories: Int?
 
-    public init(id: UUID = UUID(), date: Date, mealType: MealType, beforeImageData: Data? = nil, afterImageData: Data? = nil, extraImageData: [Data] = [], memo: String? = nil, recordedWithoutPhoto: Bool = false, hidePhotoCountBadge: Bool = false, visionAnalysis: VisionAnalysisData? = nil, capturedAt: Date? = nil, ateAll: Bool = false, place: MealPlace? = nil, portion: MealPortion? = nil, startedAt: Date? = nil, finishedAt: Date? = nil) {
+    public init(id: UUID = UUID(), date: Date, mealType: MealType, beforeImageData: Data? = nil, afterImageData: Data? = nil, extraImageData: [Data] = [], memo: String? = nil, recordedWithoutPhoto: Bool = false, hidePhotoCountBadge: Bool = false, visionAnalysis: VisionAnalysisData? = nil, capturedAt: Date? = nil, ateAll: Bool = false, place: MealPlace? = nil, portion: MealPortion? = nil, startedAt: Date? = nil, finishedAt: Date? = nil, calories: Int? = nil) {
         self.id = id
         self.date = date
         self.mealType = mealType
@@ -103,6 +106,16 @@ public struct MealRecord: Identifiable, Codable, Sendable {
         self.portion = portion
         self.startedAt = startedAt
         self.finishedAt = finishedAt
+        self.calories = calories
+    }
+
+    /// 적을 수 있는 가장 큰 열량 (kcal)
+    public static let maxCalories = 9999
+
+    /// 사람이 친 글자에서 열량을 읽는다. 숫자가 없거나 0 이면 nil(지움), 너무 크면 가장 큰 값으로.
+    public static func calories(fromInput text: String) -> Int? {
+        let value = text.compactMap(\.wholeNumberValue).prefix(6).reduce(0) { $0 * 10 + $1 }
+        return value > 0 ? min(value, maxCalories) : nil
     }
 
     /// 같은 기록(id 유지)에 사진만 바꿔 끼운 사본 — 사진을 파일로 빼서 저장하고 다시 붙일 때 쓴다
@@ -147,6 +160,7 @@ public struct MealRecord: Identifiable, Codable, Sendable {
         portion = (try? c.decodeIfPresent(MealPortion.self, forKey: .portion)) ?? nil
         startedAt = try c.decodeIfPresent(Date.self, forKey: .startedAt)
         finishedAt = try c.decodeIfPresent(Date.self, forKey: .finishedAt)
+        calories = try c.decodeIfPresent(Int.self, forKey: .calories)
     }
 
     /// 밥 먹는 데 걸린 시간(분). 시작 · 끝을 둘 다 그 자리에서 남긴 식사만, 믿을 만한 길이일 때만

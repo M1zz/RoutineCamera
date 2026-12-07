@@ -297,6 +297,7 @@ struct HabitCalendarView: View {
         let caffeineDays = monthLogs.filter { $0.caffeine > 0 }
         let monthMeals = mealsInMonth
         let portions = HabitStats.portionCounts(of: monthMeals)
+        let calorieNotes = SettingsManager.shared.recordCalories ? HabitStats.calorieNoteCount(of: monthMeals) : 0
         let recordedDays = Set(monthMeals.filter(\.isComplete).map { calendar.startOfDay(for: $0.date) }).count
 
         return VStack(alignment: .leading, spacing: 12) {
@@ -318,7 +319,7 @@ struct HabitCalendarView: View {
                     .font(.subheadline)
                 }
                 .buttonStyle(.plain)
-            } else if recordedDays == 0 && stampCounts.isEmpty && waterDays.isEmpty && caffeineDays.isEmpty && portions.isEmpty {
+            } else if recordedDays == 0 && stampCounts.isEmpty && waterDays.isEmpty && caffeineDays.isEmpty && portions.isEmpty && calorieNotes == 0 {
                 Text("스탬프를 찍거나 물을 마실 때마다 여기에 모여요.", comment: "Calendar summary empty state")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -334,6 +335,10 @@ struct HabitCalendarView: View {
             if !caffeineDays.isEmpty {
                 statRow(String(localized: "카페인 (기록한 날 평균)", comment: "Stat: average caffeinated drinks on logged days"),
                         value: String(localized: "\(average(caffeineDays.map(\.caffeine)))잔", comment: "Number of cups/glasses"))
+            }
+            if calorieNotes > 0 {
+                statRow(String(localized: "열량을 적은 끼니", comment: "Stat: number of meals with a calorie note this month"),
+                        value: String(localized: "\(calorieNotes)끼", comment: "Number of meals"))
             }
             if !portions.isEmpty {
                 Divider()
@@ -464,5 +469,55 @@ struct PortionPicker: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
+    }
+}
+
+/// 대략의 열량 적기 — 평소보다 열량이 높은 음식 · 간식을 먹었을 때만. 누르면 숫자를 적고, 비우면 지운다.
+struct CalorieNoteButton: View {
+    let calories: Int?
+    let change: (Int?) -> Void
+    @State private var editing = false
+    @State private var input = ""
+
+    var body: some View {
+        Button {
+            input = calories.map(String.init) ?? ""
+            editing = true
+        } label: {
+            Group {
+                if let calories {
+                    Text(MealRecord.caloriesLabel(calories))
+                } else {
+                    Image(systemName: "plus")
+                }
+            }
+            .font(.subheadline.weight(calories == nil ? .regular : .semibold))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .foregroundStyle(calories == nil ? Color.primary : Color.white)
+            .background(Capsule().fill(calories == nil ? Color(.tertiarySystemBackground) : Color.accentColor))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("열량", comment: "Label: rough calories of this meal"))
+        .accessibilityValue(calories.map(MealRecord.caloriesLabel) ?? "")
+        .alert(Text("열량", comment: "Label: rough calories of this meal"), isPresented: $editing) {
+            TextField(String("kcal"), text: $input)
+                .keyboardType(.numberPad)
+            Button("저장") { change(MealRecord.calories(fromInput: input)) }
+            if calories != nil {
+                Button("지우기", role: .destructive) { change(nil) }
+            }
+            Button("취소", role: .cancel) {}
+        } message: {
+            Text("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 하루 합계나 목표는 세지 않아요.")
+        }
+    }
+}
+
+extension MealRecord {
+    /// "650kcal" — 단위는 그 언어의 표기를 따른다
+    nonisolated static func caloriesLabel(_ calories: Int) -> String {
+        Measurement(value: Double(calories), unit: UnitEnergy.kilocalories)
+            .formatted(.measurement(width: .abbreviated, usage: .asProvided))
     }
 }

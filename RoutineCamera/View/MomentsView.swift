@@ -438,6 +438,9 @@ struct MomentsView: View {
                     if let portion = record.portion, portion != .all {
                         tag(LocalizedStringKey(portion.tagTitle), system: "chart.pie.fill", color: .purple)
                     }
+                    if let calories = record.calories, settingsManager.recordCalories {
+                        tag(LocalizedStringKey(MealRecord.caloriesLabel(calories)), system: "flame.fill", color: .orange)
+                    }
                     if !(record.memo ?? "").isEmpty {
                         tag("메모", system: "note.text", color: .gochujang)
                     }
@@ -514,8 +517,10 @@ struct MomentsView: View {
                 let pending = pendingWork(record)
                 // 양은 줄인 끼니만 표시한다
                 let portion: MealPortion? = isExercise || record.portion == .all ? nil : record.portion
+                // 열량은 적어 둔 끼니만 (켠 사람만)
+                let calories: Int? = isExercise || !SettingsManager.shared.recordCalories ? nil : record.calories
                 let hasMemo = !(record.memo ?? "").isEmpty
-                if pending != nil || portion != nil || hasMemo {
+                if pending != nil || portion != nil || calories != nil || hasMemo {
                     HStack(spacing: 6) {
                         switch pending {
                         case .afterPhotoToday:
@@ -530,6 +535,9 @@ struct MomentsView: View {
                         }
                         if let portion {
                             tag(LocalizedStringKey(portion.tagTitle), system: "chart.pie.fill", color: .purple)
+                        }
+                        if let calories {
+                            tag(LocalizedStringKey(MealRecord.caloriesLabel(calories)), system: "flame.fill", color: .orange)
                         }
                         if hasMemo {
                             tag("메모", system: "note.text", color: .gochujang)
