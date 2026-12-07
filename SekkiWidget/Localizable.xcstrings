@@ -668,7 +668,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "加餐"
+            "value" : "零食"
           }
         },
         "it" : {
@@ -822,7 +822,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "加餐 %lld"
+            "value" : "零食 %lld"
           }
         },
         "it" : {
