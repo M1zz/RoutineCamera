@@ -1,5 +1,207 @@
 # 릴리스 노트
 
+## 2026.50.1
+
+### 앱스토어 (한국어)
+
+한 기록에 사진을 여러 장 남기고 넘겨 봐요
+복용 약을 챙기고 제때 알림을 받아요
+사진을 찍으면서 메모를 바로 적어요
+Siri와 단축어로 끼니를 기록해요
+열량이 높은 끼니는 대략 적어 둘 수 있어요
+
+### App Store (English)
+
+Add more photos to an entry and swipe
+Track medication with timely reminders
+Write a note while you take the photo
+Log meals with Siri and Shortcuts
+Note rough calories for heavier meals
+
+### App Store (en-GB)
+
+Add more photos to an entry and swipe
+Track medication with timely reminders
+Write a note while you take the photo
+Log meals with Siri and Shortcuts
+Note rough calories for heavier meals
+
+### App Store (Chinese Simplified, zh-Hans)
+
+一条记录可添加多张照片，左右滑动查看
+记录服药并按时收到提醒
+拍照时即可写下备注
+用 Siri 和快捷指令记录三餐
+热量较高的一餐可大致记下热量
+
+### App Store (Chinese Traditional, zh-Hant)
+
+一筆紀錄可加入多張照片，左右滑動查看
+記錄服藥並準時收到提醒
+拍照時就能寫下備註
+用 Siri 和捷徑記錄三餐
+熱量較高的一餐可大致記下熱量
+
+### App Store (Japanese, ja)
+
+1つの記録に写真を何枚も残してめくれます
+服用中の薬を記録し、時間に通知が届きます
+撮りながらメモを書けます
+Siriとショートカットで食事を記録できます
+カロリーが高い食事はおおよそメモできます
+
+### App Store (Russian, ru)
+
+Несколько фото в одной записи
+Отмечайте приём лекарств с напоминаниями
+Пишите заметку прямо во время съёмки
+Записывайте еду через Siri и Команды
+Отмечайте примерные калории блюд
+
+### App Store (Spanish, es)
+
+Añade varias fotos a un mismo registro
+Apunta tu medicación y recibe avisos
+Escribe una nota al hacer la foto
+Registra comidas con Siri y Atajos
+Anota las calorías aproximadas
+
+### App Store (German, de)
+
+Mehrere Fotos pro Eintrag, zum Wischen
+Medikamente abhaken, pünktlich erinnert
+Notiz gleich beim Fotografieren
+Mahlzeiten per Siri und Kurzbefehl
+Ungefähre Kalorien bei Bedarf notieren
+
+### App Store (French, fr)
+
+Plusieurs photos pour un même repas
+Suivez vos médicaments avec des rappels
+Ajoutez une note en prenant la photo
+Notez vos repas avec Siri et Raccourcis
+Notez les calories approximatives
+
+### App Store (Italian, it)
+
+Più foto nella stessa voce, da sfogliare
+Segna i farmaci e ricevi i promemoria
+Scrivi una nota mentre scatti
+Pasti con Siri e Comandi Rapidi
+Annota le calorie indicative dei pasti
+
+### App Store (Portuguese Brazil, pt-BR)
+
+Várias fotos no mesmo registro
+Marque seus remédios e receba lembretes
+Escreva uma nota ao tirar a foto
+Registre refeições com Siri e Atalhos
+Anote as calorias aproximadas
+
+### App Store (Thai, th)
+
+เพิ่มรูปได้หลายรูปในบันทึกเดียว
+บันทึกการกินยาพร้อมแจ้งเตือนตามเวลา
+เขียนโน้ตได้ตอนถ่ายรูป
+บันทึกมื้ออาหารด้วย Siri และคำสั่งลัด
+จดแคลอรีคร่าว ๆ ของมื้อหนักได้
+
+### App Store (Vietnamese, vi)
+
+Thêm nhiều ảnh vào cùng một bản ghi
+Ghi lại việc uống thuốc, nhắc đúng giờ
+Viết ghi chú ngay khi chụp ảnh
+Ghi bữa ăn bằng Siri và Phím tắt
+Ghi ước lượng calo cho bữa ăn nặng
+
+### App Store (Czech, cs)
+
+Více fotek u jednoho záznamu
+Hlídejte si léky s připomínkami
+Napište poznámku už při focení
+Zapisujte jídla přes Siri a Zkratky
+Poznamenejte si přibližné kalorie
+
+### App Store (Danish, da)
+
+Flere fotos i samme registrering
+Hold styr på medicin med påmindelser
+Skriv en note, mens du tager billedet
+Registrer måltider med Siri og Genveje
+Notér omtrentlige kalorier
+
+### App Store (Greek, el)
+
+Πολλές φωτογραφίες στην ίδια καταγραφή
+Σημείωνε τα φάρμακα με υπενθυμίσεις
+Γράψε σημείωση την ώρα της λήψης
+Γεύματα με Siri και Συντομεύσεις
+Σημείωσε τις θερμίδες κατά προσέγγιση
+
+### App Store (Finnish, fi)
+
+Useita kuvia samaan merkintään
+Merkitse lääkkeet ja saa muistutukset
+Kirjoita muistiinpano kuvaa ottaessasi
+Ateriat Sirillä ja Pikakomennoilla
+Merkitse kalorit suurin piirtein
+
+### App Store (Indonesian, id)
+
+Beberapa foto dalam satu catatan
+Catat obat dan dapatkan pengingat
+Tulis catatan sambil memotret
+Catat makan dengan Siri dan Pintasan
+Catat perkiraan kalori makanan berat
+
+### App Store (Norwegian, nb)
+
+Flere bilder i samme registrering
+Hold orden på medisiner med påminnelser
+Skriv et notat mens du tar bildet
+Registrer måltider med Siri og Snarveier
+Noter omtrentlige kalorier
+
+### App Store (Dutch, nl)
+
+Meerdere foto’s bij één registratie
+Houd medicijnen bij met herinneringen
+Typ een notitie terwijl je de foto maakt
+Maaltijden via Siri en Opdrachten
+Noteer calorieën bij benadering
+
+### App Store (Polish, pl)
+
+Kilka zdjęć w jednym wpisie
+Odhaczaj leki i dostawaj przypomnienia
+Dodaj notatkę podczas robienia zdjęcia
+Zapisuj posiłki przez Siri i Skróty
+Zanotuj przybliżone kalorie
+
+### App Store (Swedish, sv)
+
+Flera bilder i samma registrering
+Håll koll på mediciner med påminnelser
+Skriv en anteckning när du tar bilden
+Logga måltider med Siri och Genvägar
+Anteckna ungefärliga kalorier
+
+### App Store (Turkish, tr)
+
+Tek kayda birden fazla fotoğraf ekle
+İlaçlarını işaretle, zamanında hatırla
+Fotoğraf çekerken not yaz
+Siri ve Kısayollar ile öğün kaydet
+Yaklaşık kaloriyi not al
+
+### App Store (Arabic, ar)
+
+أضف عدة صور إلى السجل نفسه
+سجّل أدويتك وتلقَّ تذكيرات في وقتها
+اكتب ملاحظة أثناء التقاط الصورة
+سجّل وجباتك عبر Siri والاختصارات
+دوّن السعرات التقريبية للوجبات الدسمة
+
 ## 2026.49.3
 
 ### 앱스토어 (한국어)

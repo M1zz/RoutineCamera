@@ -24,7 +24,7 @@ extension RoutineCameraSpec {
         .init(id: "portion", status: .shipped("1.2.3"),
               title: NSLocalizedString("끼니마다 얼마나 먹었는지 남겨요", comment: "Roadmap item: portion per meal"),
               detail: NSLocalizedString("열량을 세는 대신 다, 절반, 조금으로 남겨 먹는 양이 줄어드는 걸 봐요.", comment: "Roadmap item detail: portion per meal")),
-        .init(id: "calories.note", status: .building,
+        .init(id: "calories.note", status: .shipped("2026.50.1"),
               title: NSLocalizedString("열량이 높은 끼니를 적어 둬요", comment: "Roadmap item: note rough calories on heavier meals"),
               detail: NSLocalizedString("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 하루 합계나 목표는 세지 않아요.", comment: "Settings caption: what the calorie note is for")),
         .init(id: "water.caffeine", status: .shipped("1.2.3"),
@@ -60,7 +60,7 @@ extension RoutineCameraSpec {
         .init(id: "lang.more", status: .shipped("1.2.1"),
               title: NSLocalizedString("더 많은 언어", comment: "Roadmap item: more languages"),
               detail: NSLocalizedString("더 많은 나라 말로 앱을 쓸 수 있게 해요.", comment: "Roadmap item detail: more languages")),
-        .init(id: "onboarding", status: .building,
+        .init(id: "onboarding", status: .shipped("2026.50.1"),
               title: NSLocalizedString("처음 쓰는 분을 위한 안내", comment: "Roadmap item: first-run guide"),
               detail: NSLocalizedString("처음 열었을 때 끼니를 어떻게 남기는지 짧게 보여 줘요.", comment: "Roadmap item detail: first-run guide")),
         // 피드백 "음료 · 간식 기록, 계획표가 있으면" (2026-12-07)
