@@ -64,11 +64,11 @@ extension RoutineCameraSpec {
               title: NSLocalizedString("처음 쓰는 분을 위한 안내", comment: "Roadmap item: first-run guide"),
               detail: NSLocalizedString("처음 열었을 때 끼니를 어떻게 남기는지 짧게 보여 줘요.", comment: "Roadmap item detail: first-run guide")),
         // 피드백 "체중 기록 입구가 있으면 — 식사와 운동이 체중에 주는 영향을 보고 싶다" (2026-12-09)
-        .init(id: "weight", status: .building,
+        .init(id: "weight", status: .shipped("2026.50.2"),
               title: NSLocalizedString("몸무게를 적고 흐름을 봐요", comment: "Roadmap item: log body weight and see the trend"),
               detail: NSLocalizedString("하루 기록에 몸무게를 적고, 식사와 운동 기록과 나란히 흐름을 봐요. Apple 건강 앱과도 이어져요.", comment: "Roadmap item detail: log body weight and see the trend")),
         // 피드백 "응원글이나 메모가 메뉴 사진과 같이 보였으면" (2026-12-09)
-        .init(id: "feed.caption", status: .building,
+        .init(id: "feed.caption", status: .shipped("2026.50.2"),
               title: NSLocalizedString("사진 위에 메모와 응원을 한 줄로", comment: "Roadmap item: show a note or cheer on each meal photo"),
               detail: NSLocalizedString("홈에서 사진마다 받은 응원이나 내가 쓴 메모를 바로 읽어요.", comment: "Roadmap item detail: show a note or cheer on each meal photo")),
         // 피드백 "음료 · 간식 기록, 계획표가 있으면" (2026-12-07)
