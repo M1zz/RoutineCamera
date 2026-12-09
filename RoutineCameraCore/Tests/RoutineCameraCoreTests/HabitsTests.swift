@@ -40,6 +40,34 @@ final class HabitsTests: XCTestCase {
         XCTAssertEqual(log, DayLog(water: 3))
     }
 
+    func testDayLog_weightRoundTripsAndOldLogsKeepTheirBytes() throws {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        // 몸무게가 없는 기록은 예전과 같은 바이트여야 한다 — 바뀌면 모든 지난 기록이 다시 올라간다
+        let old = try encoder.encode(DayLog(stamps: ["fish"], water: 2))
+        XCTAssertEqual(String(decoding: old, as: UTF8.self), #"{"caffeine":0,"stamps":["fish"],"water":2}"#)
+        let withWeight = DayLog(water: 1, weight: 63.4)
+        XCTAssertEqual(try JSONDecoder().decode(DayLog.self, from: encoder.encode(withWeight)), withWeight)
+        XCTAssertFalse(DayLog(weight: 63.4).isEmpty, "몸무게만 적은 날도 남긴다")
+    }
+
+    func testValidWeight() {
+        XCTAssertEqual(DayLog.validWeight(63.44), 63.4)
+        XCTAssertNil(DayLog.validWeight(0))
+        XCTAssertNil(DayLog.validWeight(1200))
+        XCTAssertNil(DayLog.validWeight(.nan))
+    }
+
+    func testWeightSeries_mergesHealthAndPrefersAppEntry() {
+        let logs = ["2026-12-01": DayLog(weight: 70.0), "2026-12-03": DayLog(water: 2)]
+        let health = ["2026-12-01": 71.5, "2026-12-02": 69.8]
+        let points = WeightSeries.merge(logs: logs, health: health)
+        XCTAssertEqual(points.map(\.kg), [70.0, 69.8], "같은 날은 세끼 값, 몸무게 없는 날은 빠진다")
+        XCTAssertEqual(points.map { DayKey.string(from: $0.day) }, ["2026-12-01", "2026-12-02"])
+        XCTAssertEqual(WeightSeries.change(in: points), -0.2)
+        XCTAssertNil(WeightSeries.change(in: Array(points.prefix(1))))
+    }
+
     func testClampedCups() {
         XCTAssertEqual(DayLog.clampedCups(-1), 0)
         XCTAssertEqual(DayLog.clampedCups(8), 8)

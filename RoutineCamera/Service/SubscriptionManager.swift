@@ -29,9 +29,10 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
     case weeklyReport  // 지난 주를 한 장으로 + 월요일 알림
     case pdfExport     // 기간을 골라 PDF 로 내보내기
     case bulkSave      // 기간을 골라 사진앱에 한꺼번에 저장
+    case weightTrend   // 몸무게 흐름을 식사 · 운동과 나란히 (몸무게 적기는 무료 — 사용자 결정 2026-12-09)
 
     static let plusFeatures: [ProFeature] = [.groupCreate, .insights, .appLock, .habitHistory, .customStamps]
-    static let proFeatures: [ProFeature] = [.mealMap, .weeklyReport, .pdfExport, .bulkSave]
+    static let proFeatures: [ProFeature] = [.mealMap, .weeklyReport, .pdfExport, .bulkSave, .weightTrend]
 
     /// 이 기능을 여는 등급 이름 (배지 · 안내용)
     var tierName: String {
@@ -51,6 +52,7 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
         case .weeklyReport: return String(localized: "지난 주를 한 장으로 받아 봐요")
         case .pdfExport:    return String(localized: "기록을 PDF로 내보내요")
         case .bulkSave:     return String(localized: "사진을 한꺼번에 저장해요")
+        case .weightTrend:  return String(localized: "몸무게 흐름을 봐요")
         }
     }
 
@@ -65,6 +67,7 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
         case .weeklyReport: return String(localized: "월요일 아침마다 지난 주에 언제 무엇을 먹었는지 정리해 알려 드려요.")
         case .pdfExport:    return String(localized: "기간을 골라 사진, 시각, 메모를 PDF로 만들어 영양사나 트레이너에게 보내요.")
         case .bulkSave:     return String(localized: "기간을 골라 그동안 찍은 사진을 사진앱에 한 번에 저장해요.")
+        case .weightTrend:  return String(localized: "몸무게가 바뀌는 모습을 식사, 운동 기록과 나란히 봐요.")
         }
     }
 
@@ -79,6 +82,7 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
         case .weeklyReport: return "calendar.badge.clock"
         case .pdfExport:    return "doc.richtext"
         case .bulkSave:     return "square.and.arrow.down.on.square"
+        case .weightTrend:  return "scalemass.fill"
         }
     }
 }

@@ -2,7 +2,7 @@
 //  DayCheckInCard.swift
 //  RoutineCamera
 //
-//  하루 한 장: 내 스탬프를 눌러 찍고, 물 · 카페인 잔 수를 센다.
+//  하루 한 장: 내 스탬프를 눌러 찍고, 물 · 카페인 잔 수를 세고, 몸무게를 적는다.
 //  홈 피드 맨 위(오늘)와 달력에서 고른 날에 같은 카드를 쓴다.
 //
 
@@ -71,6 +71,8 @@ struct DayCheckInCard: View {
                            title: String(localized: "카페인", comment: "Counter: caffeinated drinks"),
                            count: log.caffeine) { habits.addCaffeine($0, on: date) }
             }
+
+            WeightRow(date: date, kg: log.weight)
         }
         .padding(14)
         .background(Color(.secondarySystemBackground))

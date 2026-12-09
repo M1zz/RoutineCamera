@@ -417,6 +417,8 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSCameraUsageDescription = "식단을 저장하기 위해서 카메라를 사용합니다.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "앱 잠금을 켜면 Face ID로 내 식단 기록을 지킵니다.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "건강 앱에 있는 몸무게를 읽어 식사와 운동 기록 옆에 흐름으로 보여 줍니다.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "세끼에 적은 몸무게를 건강 앱에도 저장합니다.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "찍은 곳 함께 남기기를 켜면 식단 사진을 찍은 곳을 기록합니다.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "찍은 식단 사진을 사진 보관함의 세끼 앨범에 저장합니다.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "식단을 불러오기 위해서 앨범을 사용합니다.";
@@ -461,6 +463,8 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSCameraUsageDescription = "식단을 저장하기 위해서 카메라를 사용합니다.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "앱 잠금을 켜면 Face ID로 내 식단 기록을 지킵니다.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "건강 앱에 있는 몸무게를 읽어 식사와 운동 기록 옆에 흐름으로 보여 줍니다.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "세끼에 적은 몸무게를 건강 앱에도 저장합니다.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "찍은 곳 함께 남기기를 켜면 식단 사진을 찍은 곳을 기록합니다.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "찍은 식단 사진을 사진 보관함의 세끼 앨범에 저장합니다.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "식단을 불러오기 위해서 앨범을 사용합니다.";
@@ -593,7 +597,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.69.0;
+				minimumVersion = 3.70.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

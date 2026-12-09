@@ -70,6 +70,20 @@ struct StatisticsView: View {
         }
     }
 
+    // 몸무게 흐름 — 식사 · 운동과 나란히 (세끼 프로. 몸무게 적기는 무료)
+    @ViewBuilder private var weightCard: some View {
+        if subscription.allows(.weightTrend) {
+            WeightTrendCard(mealStore: mealStore)
+        } else {
+            ProLockedStatsCard(title: "몸무게 흐름",
+                               detail: "몸무게가 바뀌는 모습을 식사, 운동 기록과 나란히 봐요.",
+                               feature: .weightTrend) {
+                paywallLead = .weightTrend
+                showingPaywall = true
+            }
+        }
+    }
+
     // 기록 꺼내 보기 — 지도 · 주간 리포트 · PDF · 사진 한꺼번에 저장 (세끼 프로)
     private var proToolsCard: some View {
         ProToolsCard(mealStore: mealStore) { feature in
@@ -85,6 +99,7 @@ struct StatisticsView: View {
             AchievementsSectionView()
             beforeAfterCard
             paceCard
+            weightCard
             WeeklyStatsView(mealStore: mealStore)
             MonthlyStatsView(mealStore: mealStore)
             mealTypeCard
@@ -103,6 +118,7 @@ struct StatisticsView: View {
                     WeeklyStatsView(mealStore: mealStore)
                     MonthlyStatsView(mealStore: mealStore)
                     paceCard
+                    weightCard
                     AchievementsSectionView()
                 }
                 .frame(maxWidth: .infinity)

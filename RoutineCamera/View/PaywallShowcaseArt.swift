@@ -33,6 +33,7 @@ extension ProFeature {
         case .weeklyReport: WeeklyReportArt()
         case .pdfExport:    PDFExportArt()
         case .bulkSave:     BulkSaveArt()
+        case .weightTrend:  WeightTrendArt()
         }
     }
 }
@@ -281,6 +282,38 @@ private struct BulkSaveArt: View {
                 .frame(width: 76, height: 76)
                 .overlay { Image(systemName: "photo.on.rectangle.angled").font(.system(size: 34)).foregroundStyle(.orange) }
                 .shadow(color: .black.opacity(0.08), radius: 5, y: 2)
+        }
+        .padding(16)
+    }
+}
+
+/// 몸무게 흐름: 내려가는 선 아래로 끼니 · 운동한 날
+private struct WeightTrendArt: View {
+    private let points: [CGFloat] = [0.2, 0.3, 0.25, 0.45, 0.5, 0.48, 0.65, 0.7]
+    var body: some View {
+        ArtCard {
+            VStack(spacing: 8) {
+                GeometryReader { geo in
+                    Path { path in
+                        for (i, y) in points.enumerated() {
+                            let point = CGPoint(x: geo.size.width * CGFloat(i) / CGFloat(points.count - 1),
+                                                y: geo.size.height * y)
+                            if i == 0 { path.move(to: point) } else { path.addLine(to: point) }
+                        }
+                    }
+                    .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+                }
+                .frame(width: 200, height: 70)
+                HStack(spacing: 0) {
+                    ForEach(points.indices, id: \.self) { i in
+                        Image(systemName: i % 3 == 1 ? "figure.run" : "fork.knife")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(i % 3 == 1 ? Color.green : Color.orange)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                .frame(width: 214)
+            }
         }
         .padding(16)
     }

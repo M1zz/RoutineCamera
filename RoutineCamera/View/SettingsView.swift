@@ -247,7 +247,7 @@ struct SettingsView: View {
                     Toggle("식후 사진 알림 표시", isOn: $settingsManager.showRemainingPhotoCount)
                 }
             }
-            Toggle("메모 아이콘 표시", isOn: $settingsManager.showMemoIcon)
+            Toggle("사진에 메모와 응원 보기", isOn: $settingsManager.showMemoIcon)
         }
     }
 

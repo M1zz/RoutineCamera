@@ -68,6 +68,19 @@ final class HabitStore: ObservableObject {
         update(date) { $0.caffeine = DayLog.clampedCups($0.caffeine + delta) }
     }
 
+    /// 그날 몸무게(kg)를 적는다. nil 이면 지운다. 건강 앱 연동을 켰으면 거기에도 남긴다.
+    func setWeight(_ kg: Double?, on date: Date) {
+        let value = kg.flatMap(DayLog.validWeight)
+        guard value != nil || kg == nil else { return }
+        update(date) { $0.weight = value }
+        Task { await HealthWeight.shared.save(kg: value, on: date) }
+    }
+
+    /// 세끼에 적은 값과 건강 앱 값을 합친 몸무게 흐름
+    var weightSeries: [WeightSeries.Point] {
+        WeightSeries.merge(logs: logs, health: HealthWeight.shared.byDay)
+    }
+
     private func update(_ date: Date, _ change: (inout DayLog) -> Void) {
         let key = DayKey.string(from: date)
         var log = logs[key] ?? DayLog()
@@ -202,6 +215,8 @@ final class HabitStore: ObservableObject {
             if offset % 4 == 1 { log.stamps.insert("avocado") }
             if offset < 6 || offset % 3 != 2 { log.stamps.insert("nosugar") }
             if offset % 5 != 4 { log.stamps.insert("nolatesnack") }
+            // 몸무게: 이틀에 한 번쯤, 조금씩 내려가는 흐름
+            if offset % 2 == 0 || offset < 3 { log.weight = DayLog.validWeight(66.2 + Double(offset) * 0.09 + Double((offset * 7) % 5) * 0.08) }
             seeded[DayKey.string(from: day)] = log
         }
         logs = seeded

@@ -23,6 +23,7 @@ struct MealPhotoView: View {
     @State private var selectedImage: UIImage?
     @State private var selectedPhotoType: PhotoType = .before // 식전/식후 선택
     @State private var unreadFeedbackCount: Int = 0 // 안읽은 피드백 개수
+    @State private var latestCheer: String? // 가장 최근 받은 응원 (사진 위 한 줄)
 
     enum PhotoType {
         case before // 식전
@@ -177,25 +178,43 @@ struct MealPhotoView: View {
         VStack {
             Spacer()
             HStack(alignment: .bottom) {
-                memoBadge(for: record)
                 Spacer()
                 photoCountBadge(for: record)
             }
             .padding(6)
+            captionLine(for: record)
         }
         .frame(width: photoSize, height: photoSize)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
-    // 메모 뱃지
+    /// 사진 아래쪽 한 줄: 가장 최근 받은 응원, 없으면 내 메모 (피드백 2026-12-09 "응원글이나 메모가 사진과 같이 보였으면").
+    /// 설정 ▸ "사진에 메모와 응원 보기" 로 끈다.
+    private func caption(for record: MealRecord) -> (symbol: String, text: String)? {
+        guard SettingsManager.shared.showMemoIcon else { return nil }
+        if let cheer = latestCheer { return ("bubble.left.fill", cheer) }
+        if let memo = record.memo?.trimmingCharacters(in: .whitespacesAndNewlines), !memo.isEmpty {
+            return ("note.text", memo.replacingOccurrences(of: "\n", with: " "))
+        }
+        return nil
+    }
+
     @ViewBuilder
-    private func memoBadge(for record: MealRecord) -> some View {
-        if SettingsManager.shared.showMemoIcon && record.memo != nil && !record.memo!.isEmpty {
-            Image(systemName: "note.text")
-                .font(.system(size: 12))
-                .foregroundColor(.white)
-                .frame(width: 26, height: 26)
-                .background(Color.black.opacity(0.6))
-                .clipShape(Circle())
+    private func captionLine(for record: MealRecord) -> some View {
+        if let caption = caption(for: record) {
+            HStack(spacing: 4) {
+                Image(systemName: caption.symbol)
+                    .font(.system(size: 9, weight: .semibold))
+                Text(caption.text)
+                    .font(.caption2.weight(.medium))
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 5)
+            .frame(maxWidth: .infinity)
+            .background(LinearGradient(colors: [.black.opacity(0), .black.opacity(0.65)], startPoint: .top, endPoint: .bottom))
         }
     }
 
@@ -331,10 +350,14 @@ struct MealPhotoView: View {
     private func loadUnreadFeedbackCount() {
         Task {
             do {
-                let count = try await FriendManager.shared.getUnreadFeedbackCount(
+                let feedbacks = try await FriendManager.shared.getMyFeedbacks(
                     date: date, mealType: mealType, album: SettingsManager.shared.albumType)
                 await MainActor.run {
-                    self.unreadFeedbackCount = count
+                    self.unreadFeedbackCount = feedbacks.filter { !$0.isRead }.count
+                    // 최신순으로 온다 — 맨 앞이 가장 최근 응원
+                    self.latestCheer = feedbacks.first.map { "\($0.authorNickname): \($0.content)" }
+                    MealCheerCache.shared.store(self.latestCheer, date: date, mealType: mealType,
+                                                album: SettingsManager.shared.albumType)
                 }
             } catch {
                 Log.friends.error("안읽은 피드백 개수 로드 실패: \(error.localizedDescription)")
@@ -349,18 +372,14 @@ struct MealPhotoView: View {
         RoundedRectangle(cornerRadius: 12)
             .fill(color.opacity(0.2))
             .overlay {
-                VStack(spacing: 6) {
-                    Image(systemName: icon)
-                        .font(.system(size: min(photoSize * 0.4, 36)))
-                        .foregroundColor(color)
-
-                    if let record = mealRecord, SettingsManager.shared.showMemoIcon && record.memo != nil && !record.memo!.isEmpty {
-                        Image(systemName: "note.text")
-                            .font(.system(size: 12))
-                            .foregroundColor(color.opacity(0.7))
-                    }
-                }
+                Image(systemName: icon)
+                    .font(.system(size: min(photoSize * 0.4, 36)))
+                    .foregroundColor(color)
             }
+            .overlay(alignment: .bottom) {
+                if let record = mealRecord { captionLine(for: record) }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     // 메인 오버레이 컨텐츠

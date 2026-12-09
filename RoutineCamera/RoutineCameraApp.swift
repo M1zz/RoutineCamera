@@ -48,8 +48,10 @@ struct RoutineCameraApp: App {
                 Task { await MealRecordEntity.reindex() }
             }
             if phase == .active {
+                MealCheerCache.shared.reset()
                 Task {
                     await SubscriptionManager.shared.refresh()
+                    await HealthWeight.shared.refresh()
                     NotificationManager.shared.scheduleWeeklyReport()
                 }
                 // 받은 친구 요청 점이 앱을 다시 열 때마다 맞도록

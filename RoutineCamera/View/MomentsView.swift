@@ -441,12 +441,10 @@ struct MomentsView: View {
                     if let calories = record.calories, settingsManager.recordCalories {
                         tag(LocalizedStringKey(MealRecord.caloriesLabel(calories)), system: "flame.fill", color: .orange)
                     }
-                    if !(record.memo ?? "").isEmpty {
-                        tag("메모", system: "note.text", color: .gochujang)
-                    }
                 }
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
+                MealCaptionLine(record: record)
             }
             .contentShape(Rectangle())
         }
@@ -519,8 +517,7 @@ struct MomentsView: View {
                 let portion: MealPortion? = isExercise || record.portion == .all ? nil : record.portion
                 // 열량은 적어 둔 끼니만 (켠 사람만)
                 let calories: Int? = isExercise || !SettingsManager.shared.recordCalories ? nil : record.calories
-                let hasMemo = !(record.memo ?? "").isEmpty
-                if pending != nil || portion != nil || calories != nil || hasMemo {
+                if pending != nil || portion != nil || calories != nil {
                     HStack(spacing: 6) {
                         switch pending {
                         case .afterPhotoToday:
@@ -539,14 +536,13 @@ struct MomentsView: View {
                         if let calories {
                             tag(LocalizedStringKey(MealRecord.caloriesLabel(calories)), system: "flame.fill", color: .orange)
                         }
-                        if hasMemo {
-                            tag("메모", system: "note.text", color: .gochujang)
-                        }
                     }
                     // 좁은 화면에서 표시가 "…" 로 잘리지 않게 한 줄에 맞춰 줄인다
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 }
+                // "메모" 딱지 대신 글 자체를 — 받은 응원이 있으면 그것을 먼저
+                MealCaptionLine(record: record)
             }
             Spacer(minLength: 0)
         }

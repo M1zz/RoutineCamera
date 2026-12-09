@@ -1092,6 +1092,318 @@
           }
         }
       }
+    },
+    "NSHealthShareUsageDescription" : {
+      "comment" : "Privacy - Health Share Usage Description",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reads your weight from Health to show its trend next to your meals and workouts."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reads your weight from Health to show its trend next to your meals and workouts."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取“健康”中的体重，在饮食和运动记录旁显示变化趋势。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讀取「健康」中的體重，在飲食和運動記錄旁顯示變化趨勢。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルスケアの体重を読み取り、食事や運動の記録と並べて推移を表示します。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читает вес из «Здоровья», чтобы показать динамику рядом с едой и тренировками."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee tu peso de Salud para mostrar su evolución junto a tus comidas y ejercicio."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liest dein Gewicht aus Health, um den Verlauf neben Mahlzeiten und Training zu zeigen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lit votre poids dans Santé pour afficher son évolution à côté de vos repas et séances."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legge il peso da Salute per mostrarne l’andamento accanto a pasti e allenamenti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lê seu peso do Saúde para mostrar a evolução ao lado das refeições e treinos."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อ่านน้ำหนักจากแอปสุขภาพเพื่อแสดงแนวโน้มคู่กับมื้ออาหารและการออกกำลังกาย"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc cân nặng từ Sức khỏe để hiển thị xu hướng bên cạnh bữa ăn và buổi tập."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čte hmotnost ze Zdraví a ukazuje její vývoj vedle jídel a cvičení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læser din vægt fra Sundhed for at vise udviklingen ved siden af måltider og træning."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαβάζει το βάρος σου από την Υγεία για να δείξει την πορεία του δίπλα σε γεύματα και προπονήσεις."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lukee painosi Terveydestä ja näyttää kehityksen aterioiden ja treenien rinnalla."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Membaca berat badan dari Kesehatan untuk menampilkan trennya bersama makan dan olahraga."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leser vekten din fra Helse for å vise utviklingen ved siden av måltider og trening."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leest je gewicht uit Gezondheid om het verloop naast je maaltijden en workouts te tonen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytuje wagę z aplikacji Zdrowie, by pokazać jej zmiany obok posiłków i treningów."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läser din vikt från Hälsa för att visa utvecklingen bredvid måltider och träning."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilonu Sağlık’tan okuyarak gidişatını öğünler ve egzersizle yan yana gösterir."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرأ وزنك من تطبيق الصحة ليعرض مساره بجانب وجباتك وتمارينك."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건강 앱에 있는 몸무게를 읽어 식사와 운동 기록 옆에 흐름으로 보여 줍니다."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "comment" : "Privacy - Health Update Usage Description",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saves the weight you log in the app to Health as well."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saves the weight you log in the app to Health as well."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将在 App 中记录的体重也保存到“健康”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將在 App 中記錄的體重也儲存到「健康」。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリで記録した体重をヘルスケアにも保存します。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраняет записанный в приложении вес и в «Здоровье»."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda también en Salud el peso que registras en la app."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichert das in der App eingetragene Gewicht auch in Health."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre aussi dans Santé le poids saisi dans l’app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva anche in Salute il peso inserito nell’app."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva também no Saúde o peso registrado no app."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บันทึกน้ำหนักที่จดในแอปลงในแอปสุขภาพด้วย"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu cả cân nặng bạn nhập trong ứng dụng vào Sức khỏe."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukládá hmotnost zadanou v aplikaci i do Zdraví."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemmer også den vægt, du angiver i appen, i Sundhed."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποθηκεύει και στην Υγεία το βάρος που καταχωρίζεις στην εφαρμογή."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallentaa apissa lisäämäsi painon myös Terveyteen."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menyimpan berat badan yang kamu catat di app ke Kesehatan juga."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagrer også vekten du legger inn i appen, i Helse."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaart het gewicht dat je in de app invoert ook in Gezondheid."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisuje wagę wpisaną w aplikacji także w aplikacji Zdrowie."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparar även vikten du anger i appen i Hälsa."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamada girdiğin kiloyu Sağlık’a da kaydeder."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحفظ الوزن الذي تسجّله في التطبيق في تطبيق الصحة أيضًا."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세끼에 적은 몸무게를 건강 앱에도 저장합니다."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

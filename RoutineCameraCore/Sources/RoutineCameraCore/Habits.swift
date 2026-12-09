@@ -102,26 +102,38 @@ public struct DayLog: Codable, Equatable, Sendable {
     public var stamps: Set<String>
     public var water: Int
     public var caffeine: Int
+    /// 그날 잰 몸무게(kg). 적지 않은 날은 nil
+    public var weight: Double?
 
-    public init(stamps: Set<String> = [], water: Int = 0, caffeine: Int = 0) {
+    public init(stamps: Set<String> = [], water: Int = 0, caffeine: Int = 0, weight: Double? = nil) {
         self.stamps = stamps
         self.water = water
         self.caffeine = caffeine
+        self.weight = weight
     }
 
-    public var isEmpty: Bool { stamps.isEmpty && water == 0 && caffeine == 0 }
+    public var isEmpty: Bool { stamps.isEmpty && water == 0 && caffeine == 0 && weight == nil }
 
     /// 잔 수를 바꾼다. 0 아래로 내려가지 않고, 잘못 눌러 끝없이 늘지 않게 하루 30잔에서 멈춘다.
     public static func clampedCups(_ value: Int) -> Int { min(max(value, 0), 30) }
+
+    /// 사람이 잴 수 있는 몸무게(kg)만 받는다. 0.1kg 단위로 맞춘다 — 저울도 그만큼만 보인다.
+    public static func validWeight(_ kg: Double) -> Double? {
+        guard kg.isFinite, weightRange.contains(kg) else { return nil }
+        return (kg * 10).rounded() / 10
+    }
+
+    public static let weightRange: ClosedRange<Double> = 2...400
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         stamps = try c.decodeIfPresent(Set<String>.self, forKey: .stamps) ?? []
         water = try c.decodeIfPresent(Int.self, forKey: .water) ?? 0
         caffeine = try c.decodeIfPresent(Int.self, forKey: .caffeine) ?? 0
+        weight = try c.decodeIfPresent(Double.self, forKey: .weight)
     }
 
-    private enum CodingKeys: String, CodingKey { case stamps, water, caffeine }
+    private enum CodingKeys: String, CodingKey { case stamps, water, caffeine, weight }
 
     public func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
@@ -129,6 +141,36 @@ public struct DayLog: Codable, Equatable, Sendable {
         try c.encode(stamps.sorted(), forKey: .stamps)
         try c.encode(water, forKey: .water)
         try c.encode(caffeine, forKey: .caffeine)
+        // 적은 날만 쓴다 — 몸무게가 없는 지난 기록은 바이트가 그대로라 다시 올라가지 않는다
+        try c.encodeIfPresent(weight, forKey: .weight)
+    }
+}
+
+/// 몸무게 흐름. 세끼에 적은 값과 건강 앱에서 읽은 값을 하루 하나로 모은다.
+public enum WeightSeries {
+    public struct Point: Equatable, Sendable {
+        public let day: Date
+        public let kg: Double
+        public init(day: Date, kg: Double) { self.day = day; self.kg = kg }
+    }
+
+    /// - Parameters:
+    ///   - logs: 날짜 키 → 하루 기록 (세끼에 적은 몸무게)
+    ///   - health: 날짜 키 → 그날 건강 앱의 마지막 몸무게
+    /// - Returns: 날짜 순. 같은 날은 세끼에 적은 값이 이긴다 — 사용자가 여기서 고친 값이 마지막 말이다.
+    public static func merge(logs: [String: DayLog], health: [String: Double] = [:]) -> [Point] {
+        var byDay = health
+        for (key, log) in logs { if let kg = log.weight { byDay[key] = kg } }
+        return byDay.compactMap { key, kg in
+            DayKey.date(from: key).map { Point(day: $0, kg: kg) }
+        }
+        .sorted { $0.day < $1.day }
+    }
+
+    /// 기간 안의 첫 값에서 마지막 값까지 바뀐 양(kg). 두 번 이상 재야 말할 수 있다.
+    public static func change(in points: [Point]) -> Double? {
+        guard points.count >= 2, let first = points.first, let last = points.last else { return nil }
+        return ((last.kg - first.kg) * 10).rounded() / 10
     }
 }
 
