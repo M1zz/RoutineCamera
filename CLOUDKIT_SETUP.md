@@ -55,6 +55,8 @@
 > 앱은 이 경우 `visibility` 없이 그룹을 만들어 넘어가고(= `full`), 사용자가 "기록 여부만"을 골랐을 때는
 > 의도보다 많이 공개하지 않도록 그룹을 만들지 않고 안내한다.
 > CloudKit Console → Schema → **Deploy Schema Changes**로 Development 스키마를 Production에 반영할 것.
+>
+> ✅ 2026-12-09: `RCGroup.visibility`(String, 인덱스 없음)를 Production 에 배포했다. 위 대비 코드는 그대로 둔다.
 
 ### 음식 / 운동 (1.0.8)
 
@@ -245,7 +247,8 @@ CloudKit 공개 DB는 앱의 무료 할당량이 활성 사용자 수에 비례�
 
 - 영역(zone): `SekkiMeals`
 - 레코드 타입: `SekkiMeal`, 이름 `meal_<diet|exercise>_<yyyy-MM-dd>_<끼니 케이스>`
-- 필드: `album`, `day`, `mealType`, `fingerprint`(String) · `memo`(String) · `recordedWithoutPhoto`, `hidePhotoCountBadge`, `ateAll`(Int) · `capturedAt`, `modifiedAt`, `startedAt`, `finishedAt`(Date) · `visionAnalysis`(Bytes) · `beforeImage`, `afterImage`(Asset)
+- 필드: `album`, `day`, `mealType`, `fingerprint`(String) · `memo`(String) · `recordedWithoutPhoto`, `hidePhotoCountBadge`, `ateAll`(Int) · `capturedAt`, `modifiedAt`, `startedAt`, `finishedAt`(Date) · `visionAnalysis`(Bytes) · `beforeImage`, `afterImage`(Asset) · `calories`(Int, 열량을 적은 끼니만) · `placeLatitude`, `placeLongitude`(Double) · `placeName`, `portion`(String)
+- 레코드 타입: `SekkiHabit` (하루 기록 · 스탬프 목록, JSON 한 덩어리) — 필드 `payload`(Bytes) · `modifiedAt`(Date) · `fingerprint`(String). 쿼리하지 않아 인덱스가 없다
 
 #### 더 남긴 사진 `extraImages` (Asset List, 2026-12-06)
 
@@ -255,6 +258,8 @@ CloudKit 공개 DB는 앱의 무료 할당량이 활성 사용자 수에 비례�
 > ⚠️ `extraImages` 는 **Production 스키마에 배포해야** 백업된다. 배포 전 TestFlight · App Store 빌드에서는
 > 그 끼니의 저장이 거절되는데, 앱은 그 칸만 빼고 다시 올려 식전 · 식후 · 메모는 백업하고, 다음 실행에 다시 해 본다
 > (`MealCloudSync.extrasHeldBack`). 사진은 기기에는 그대로 있다. 아래 순서 1 에서 사진을 한 장 더 붙인 기록도 만들 것.
+>
+> ✅ 2026-12-09: `extraImages` · `calories` 와 `SekkiHabit` 타입을 Production 에 배포했다 (Console 에서 Development 에 직접 만든 뒤 Deploy).
 
 ### 출시 전 필수: Production 스키마 배포
 
