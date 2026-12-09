@@ -9,7 +9,7 @@
 - [x] 사진앱에 저장 · 여울에 남기기는 보고 있는 사진으로. 사진 모아 저장 · PDF 의 사진 목록, 통계의 사진 수에도 들어감
 - [x] iCloud 백업: `extraImages`(사진 목록) — 있는 끼니만 씀. 서버가 그 칸을 안 받으면 그 칸만 빼고 올리고 다음 실행에 다시
 - [x] 문구 4개 × 25개 언어 ("이 사진 바꾸기" · "이 사진 지우기" · "이 사진을 지울까요?" · "추가 사진 N"), "사진 추가/교체" 는 지움
-- [ ] 출시 전 필수: CloudKit Production 스키마에 `SekkiMeal.extraImages` 배포 (CLOUDKIT_SETUP.md). 실기기 Debug 빌드에서 사진을 한 장 더 붙인 기록을 만들어 Development 에 칸을 만든 뒤 Deploy
+- [x] 출시 전 필수: CloudKit Production 스키마에 `SekkiMeal.extraImages` 배포 (CLOUDKIT_SETUP.md) — Console 에서 Development 에 `extraImages`(Asset List) 를 직접 만들고 Deploy, Production 에서 확인 (2026-12-09)
 - [ ] 실기기: 메뉴 세 가지, 카메라로 한 장 더 찍기, 다른 기기로 넘어오는지, 예전 버전 기기가 그 끼니를 고쳐도 추가 사진이 남는지
 - [ ] 시뮬레이터 훅: OPEN_FIRST_DETAIL_FOR_TEST=1 + ADD_EXTRA_PHOTO_FOR_TEST=2 (더 남긴 사진을 지우고 두 장 붙임)
 - [ ] 친구 공유에는 먼저 남긴 사진만 올라감. 목록 썸네일에 "여러 장" 표시 없음. 추가 사진은 날짜 도장 다시 새기기 · 음식 분석 대상이 아님
