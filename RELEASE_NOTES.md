@@ -8,6 +8,7 @@
 몸무게 흐름을 식사, 운동과 나란히 봐요
 Apple 건강 앱과 몸무게를 주고받아요
 사진 옆에 받은 응원과 메모가 보여요
+플러스에서 배경을 지우고 음식만 남겨요
 
 ### App Store (English)
 
@@ -15,6 +16,7 @@ Log your weight in your daily check-in
 See your weight trend beside meals
 Sync your weight with Apple Health
 See cheers and notes next to photos
+Plus: remove the background, keep the food
 
 ### App Store (en-GB)
 
@@ -22,6 +24,7 @@ Log your weight in your daily check-in
 See your weight trend beside meals
 Sync your weight with Apple Health
 See cheers and notes next to photos
+Plus: remove the background, keep the food
 
 ### App Store (Chinese Simplified, zh-Hans)
 
@@ -29,6 +32,7 @@ See cheers and notes next to photos
 体重趋势与饮食、运动放在一起看
 体重可与 Apple“健康”同步
 照片旁直接显示收到的鼓励和备注
+Plus 可以去掉背景，只留下食物
 
 ### App Store (Chinese Traditional, zh-Hant)
 
@@ -36,6 +40,7 @@ See cheers and notes next to photos
 體重趨勢與飲食、運動放在一起看
 體重可與 Apple「健康」同步
 照片旁直接顯示收到的加油和備註
+Plus 可以去除背景，只留下食物
 
 ### App Store (Japanese, ja)
 
@@ -43,6 +48,7 @@ See cheers and notes next to photos
 体重の推移を食事や運動と並べて見られます
 体重をヘルスケアと連携できます
 写真の横に応援とメモが表示されます
+Plusで背景を消して料理だけ残せます
 
 ### App Store (Russian, ru)
 
@@ -50,6 +56,7 @@ See cheers and notes next to photos
 Динамика веса рядом с едой и спортом
 Вес синхронизируется со «Здоровьем»
 Поддержка и заметки видны у фото
+В Plus можно убрать фон и оставить еду
 
 ### App Store (Spanish, es)
 
@@ -57,6 +64,7 @@ Anota tu peso en el registro del día
 Mira tu peso junto a comidas y ejercicio
 Sincroniza tu peso con Salud
 Ve ánimos y notas junto a las fotos
+Con Plus, quita el fondo y deja la comida
 
 ### App Store (German, de)
 
@@ -64,6 +72,7 @@ Gewicht beim Check-in eintragen
 Gewichtsverlauf neben Essen und Sport
 Gewicht mit Apple Health abgleichen
 Zuspruch und Notizen direkt am Foto
+Mit Plus: Hintergrund weg, nur das Essen
 
 ### App Store (French, fr)
 
@@ -71,6 +80,7 @@ Notez votre poids chaque jour
 Votre poids à côté des repas et séances
 Poids synchronisé avec Santé
 Encouragements et notes sur les photos
+Avec Plus, effacez le fond, gardez le plat
 
 ### App Store (Italian, it)
 
@@ -78,6 +88,7 @@ Registra il peso ogni giorno
 Andamento del peso accanto ai pasti
 Sincronizza il peso con Salute
 Incoraggiamenti e note sulle foto
+Con Plus togli lo sfondo e resta il cibo
 
 ### App Store (Portuguese Brazil, pt-BR)
 
@@ -85,6 +96,7 @@ Registre seu peso no resumo do dia
 Peso ao lado de refeições e treinos
 Sincronize o peso com o app Saúde
 Incentivos e anotações junto às fotos
+No Plus, apague o fundo e deixe só a comida
 
 ### App Store (Thai, th)
 
@@ -92,6 +104,7 @@ Incentivos e anotações junto às fotos
 ดูน้ำหนักคู่กับอาหารและการออกกำลังกาย
 ซิงค์น้ำหนักกับแอปสุขภาพ
 เห็นกำลังใจและโน้ตข้างรูปอาหาร
+Plus ลบพื้นหลังให้เหลือแต่อาหารได้
 
 ### App Store (Vietnamese, vi)
 
@@ -99,6 +112,7 @@ Ghi cân nặng trong ghi chép hằng ngày
 Xem cân nặng bên cạnh bữa ăn, buổi tập
 Đồng bộ cân nặng với Sức khỏe
 Lời cổ vũ và ghi chú hiện cạnh ảnh
+Bản Plus xóa nền, chỉ giữ lại món ăn
 
 ### App Store (Czech, cs)
 
@@ -106,6 +120,7 @@ Zapisujte hmotnost do denního přehledu
 Vývoj hmotnosti vedle jídel a cvičení
 Hmotnost se synchronizuje se Zdravím
 Povzbuzení a poznámky přímo u fotek
+S Plus odstraníte pozadí a zbude jídlo
 
 ### App Store (Danish, da)
 
@@ -113,6 +128,7 @@ Angiv din vægt i dagens tjek-ind
 Vægten ved siden af måltider og træning
 Synkroniser vægten med Sundhed
 Opmuntringer og noter ved billederne
+Med Plus fjerner du baggrunden om maden
 
 ### App Store (Greek, el)
 
@@ -120,6 +136,7 @@ Opmuntringer og noter ved billederne
 Το βάρος δίπλα σε γεύματα και άσκηση
 Συγχρονισμός βάρους με την Υγεία
 Ενθαρρύνσεις και σημειώσεις στις φωτό
+Με το Plus σβήνετε το φόντο, μένει το φαγητό
 
 ### App Store (Finnish, fi)
 
@@ -127,6 +144,7 @@ Kirjaa paino päivän merkintöihin
 Paino aterioiden ja treenien rinnalla
 Paino synkronoituu Terveyteen
 Kannustukset ja muistiinpanot kuvissa
+Plusilla poistat taustan, ruoka jää
 
 ### App Store (Indonesian, id)
 
@@ -134,6 +152,7 @@ Catat berat badan di catatan harian
 Tren berat bersama makan dan olahraga
 Sinkronkan berat badan dengan Kesehatan
 Dukungan dan catatan di samping foto
+Dengan Plus, hapus latar dan sisakan makanan
 
 ### App Store (Norwegian, nb)
 
@@ -141,6 +160,7 @@ Legg inn vekten i dagens innsjekk
 Vekten ved siden av måltider og trening
 Synkroniser vekten med Helse
 Heiarop og notater ved bildene
+Med Plus fjerner du bakgrunnen rundt maten
 
 ### App Store (Dutch, nl)
 
@@ -148,6 +168,7 @@ Vul je gewicht in bij het dagoverzicht
 Gewicht naast maaltijden en sport
 Synchroniseer je gewicht met Gezondheid
 Aanmoedigingen en notities bij foto’s
+Met Plus wis je de achtergrond, eten blijft
 
 ### App Store (Polish, pl)
 
@@ -155,6 +176,7 @@ Wpisuj wagę w dziennym podsumowaniu
 Zmiany wagi obok posiłków i treningów
 Synchronizuj wagę z aplikacją Zdrowie
 Doping i notatki przy zdjęciach
+W Plus usuniesz tło i zostawisz jedzenie
 
 ### App Store (Swedish, sv)
 
@@ -162,6 +184,7 @@ Ange vikten i dagens incheckning
 Se vikten bredvid måltider och träning
 Synka vikten med Hälsa
 Pepp och anteckningar vid bilderna
+Med Plus tar du bort bakgrunden runt maten
 
 ### App Store (Turkish, tr)
 
@@ -169,6 +192,7 @@ Kilonu günlük kayda girebilirsin
 Kilo gidişatını öğün ve egzersizle gör
 Kilonu Apple Sağlık ile eşitle
 Destekler ve notlar fotoğrafın yanında
+Plus ile arka planı silin, yemek kalsın
 
 ### App Store (Arabic, ar)
 
@@ -176,6 +200,7 @@ Destekler ve notlar fotoğrafın yanında
 تابع وزنك بجانب الوجبات والتمارين
 زامن وزنك مع تطبيق الصحة
 التشجيعات والملاحظات بجانب الصور
+مع Plus احذف الخلفية وأبقِ الطعام فقط
 
 ## 2026.50.1
 
