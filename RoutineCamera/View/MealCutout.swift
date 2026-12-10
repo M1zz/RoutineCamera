@@ -2,46 +2,23 @@
 //  MealCutout.swift
 //  RoutineCamera
 //
-//  찍은 사진에서 음식만 남기고 배경을 지운다 (세끼 플러스).
-//  피드백 "배경이 어지러워 한 주를 모아 볼 때 지저분하다 — 음식만 남기는 기능을 켜고 끌 수 있게"(2026-12-10).
+//  사진을 펀칭 스티커처럼 — 음식만 오려 흰 칼선 테두리 · 살짝 들뜬 그림자를 두르고 연한 바탕 위에 올린다 (세끼 플러스).
+//  피드백 "배경이 어지러워 한 주를 모아 볼 때 지저분하다"(2026-12-10).
 //
-//  사진은 JPEG 로 남아 투명한 곳을 둘 수 없으니, 지운 자리는 단색으로 채운다. 모양은 둘:
-//  - 흰 배경: 음식만 흰 바탕 위에
-//  - 스티커: 펀칭 스티커처럼 음식 모양을 따라 흰 테두리를 두르고 살짝 들뜬 그림자를 깔아 연한 바탕 위에 (기본)
-//  틀(정사각형 · 크기 · 구도)은 그대로 두고 배경만 바꾼다 — 날짜 도장 · 띠가 같은 자리에 놓인다.
-//  Vision 이 주인공을 찾지 못하거나 실패하면 nil — 부르는 쪽은 원본을 그대로 쓴다.
+//  저장은 예전처럼 원본 그대로다. 상세 화면에서 사진을 탭하면 스티커로 보이고, 다시 탭하면 원본으로 돌아온다
+//  (사용자 결정 2026-12-10). 보여 줄 때만 만들고 기억해 둔다 — 저장 공간 · 동기화 · 친구 공유는 그대로.
+//  Vision 이 주인공을 찾지 못하거나 실패하면 nil.
 //
 
-import UIKit
+import SwiftUI
 import Vision
 import CoreImage
 
-/// 배경을 지운 모양. rawValue 는 저장값이라 바꾸지 않는다.
-nonisolated enum MealCutoutStyle: String, CaseIterable, Identifiable, StoredValue {
-    case sticker
-    case white
-
-    var id: String { rawValue }
-
-    var displayName: String {
-        switch self {
-        case .sticker: return String(localized: "스티커", comment: "Background removal style: die-cut sticker with a white outline")
-        case .white: return String(localized: "흰 배경", comment: "Background removal style: food on a plain white background")
-        }
-    }
-}
-
 nonisolated enum MealCutout {
-    /// 지금 찍는 사진에 쓸 배경 지우기 모양 — 설정에서 켰고 플러스 이상일 때만, 아니면 nil
-    @MainActor static var style: MealCutoutStyle? {
-        guard SettingsManager.shared.removeBackground, SubscriptionManager.shared.allows(.cutout) else { return nil }
-        return SettingsManager.shared.cutoutStyle
-    }
-
     private static let context = CIContext()
 
-    /// 주인공(음식 · 그릇)만 남기고 배경을 지운 사진. 찾지 못하면 nil
-    static func apply(to image: UIImage, style: MealCutoutStyle) -> UIImage? {
+    /// 주인공(음식 · 그릇)만 오린 스티커 사진. 찾지 못하면 nil
+    static func sticker(from image: UIImage) -> UIImage? {
         guard let cgImage = upright(image).cgImage else { return nil }
         let handler = VNImageRequestHandler(cgImage: cgImage)
         let request = VNGenerateForegroundInstanceMaskRequest()
@@ -51,10 +28,7 @@ nonisolated enum MealCutout {
             let mask = try observation.generateScaledMaskForImage(forInstances: observation.allInstances, from: handler)
             let source = CIImage(cgImage: cgImage)
             let subject = gray(CIImage(cvPixelBuffer: mask))
-            let output = switch style {
-            case .white: blend(source, over: solid(.white, source.extent), mask: subject)
-            case .sticker: sticker(source, subject: subject)
-            }
+            let output = sticker(source, subject: subject)
             guard let result = context.createCGImage(output, from: source.extent) else { return nil }
             return UIImage(cgImage: result, scale: image.scale, orientation: .up)
         } catch {
@@ -134,6 +108,84 @@ nonisolated enum MealCutout {
         format.opaque = true
         return UIGraphicsImageRenderer(size: image.size, format: format).image { _ in
             image.draw(in: CGRect(origin: .zero, size: image.size))
+        }
+    }
+}
+
+// MARK: - 탭하면 스티커
+
+/// 사진 한 장. 탭하면 스티커로, 다시 탭하면 원본으로 (플러스 — 아니면 onLocked)
+struct MealStickerTapPhoto: View {
+    let id: String
+    let data: Data
+    let maxPixel: CGFloat
+    let onLocked: () -> Void
+
+    @State private var sticker: UIImage?
+    @State private var showsSticker = false
+    @State private var isMaking = false
+    @State private var notFound = false
+
+    /// 한 번 만든 스티커는 화면을 오가도 다시 만들지 않는다
+    private static let cache = NSCache<NSString, UIImage>()
+    private var key: NSString { "\(id)-\(data.count)" as NSString }
+
+    var body: some View {
+        ZStack {
+            MealThumbnail(id: id, data: data, maxPixel: maxPixel, contentMode: .fit) { Color(.systemGray6) }
+                .opacity(showsSticker ? 0 : 1)
+            if showsSticker, let sticker {
+                Image(uiImage: sticker)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .transition(.opacity)
+            }
+            if isMaking {
+                ProgressView().controlSize(.large)
+            }
+            if notFound {
+                Text("음식을 찾지 못했어요")
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .transition(.opacity)
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture(perform: toggle)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint(showsSticker ? Text("두 번 탭하면 원본 사진으로 봐요") : Text("두 번 탭하면 음식만 스티커처럼 봐요"))
+    }
+
+    private func toggle() {
+        guard !isMaking else { return }
+        if showsSticker {
+            withAnimation(.easeInOut(duration: 0.25)) { showsSticker = false }
+            return
+        }
+        guard SubscriptionManager.shared.allows(.cutout) else { onLocked(); return }
+        if let made = sticker ?? Self.cache.object(forKey: key) {
+            sticker = made
+            withAnimation(.easeInOut(duration: 0.25)) { showsSticker = true }
+            return
+        }
+        isMaking = true
+        let (data, maxPixel, key) = (data, maxPixel, key)
+        Task {
+            // 큰 사진을 풀고 Vision 을 돌리는 일이라 메인 밖에서
+            let made = await Task.detached(priority: .userInitiated) {
+                MealImageResizer.downsampledImage(from: data, maxPixel: maxPixel).flatMap(MealCutout.sticker(from:))
+            }.value
+            isMaking = false
+            guard let made else {
+                withAnimation { notFound = true }
+                try? await Task.sleep(for: .seconds(1.5))
+                withAnimation { notFound = false }
+                return
+            }
+            Self.cache.setObject(made, forKey: key)
+            sticker = made
+            withAnimation(.easeInOut(duration: 0.25)) { showsSticker = true }
         }
     }
 }

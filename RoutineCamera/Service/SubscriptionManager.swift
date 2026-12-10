@@ -24,7 +24,7 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
     case appLock       // Face ID 잠금
     case habitHistory  // 지난 달의 스탬프 · 물 · 카페인, 스탬프별 이어 온 날과 횟수 (달력을 넘겨 먹은 사진을 보는 것은 무료)
     case customStamps  // 나만의 스탬프 만들기 (기본 스탬프는 무료)
-    case cutout        // 찍은 사진의 배경을 지우고 음식만 남기기 (사용자 결정으로 플러스, 2026-12-10)
+    case cutout        // 사진을 탭하면 음식만 펀칭 스티커처럼 (사용자 결정으로 플러스, 2026-12-10)
     // 프로
     case mealMap       // 찍은 곳을 지도에 모아 보기
     case weeklyReport  // 지난 주를 한 장으로 + 월요일 알림
@@ -49,7 +49,7 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
         case .appLock:     return String(localized: "Face ID로 잠가요")
         case .habitHistory: return String(localized: "지난 달 스탬프 기록을 돌아봐요")
         case .customStamps: return String(localized: "나만의 스탬프를 만들어요")
-        case .cutout:       return String(localized: "배경을 지우고 음식만 남겨요")
+        case .cutout:       return String(localized: "음식 사진을 스티커처럼 봐요")
         case .mealMap:      return String(localized: "어디서 먹었는지 지도로 봐요")
         case .weeklyReport: return String(localized: "지난 주를 한 장으로 받아 봐요")
         case .pdfExport:    return String(localized: "기록을 PDF로 내보내요")
@@ -65,7 +65,7 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
         case .appLock:     return String(localized: "앱을 열 때 Face ID나 Touch ID로 내 식단 기록을 지켜요.")
         case .habitHistory: return String(localized: "지난 달에 찍은 스탬프를 달력으로 보고, 스탬프마다 몇 번 찍었는지와 며칠째 이어 가는지 봐요.")
         case .customStamps: return String(localized: "기본 스탬프에 없는 음식이나 습관을 이모지와 이름으로 만들어 찍어요.")
-        case .cutout:       return String(localized: "찍은 사진에서 음식만 스티커처럼 오려 내, 한 주를 모아 봐도 깔끔하게 보여요.")
+        case .cutout:       return String(localized: "사진을 탭하면 음식만 오려 흰 테두리를 두른 스티커로 바뀌어요. 다시 탭하면 원본이에요.")
         case .mealMap:      return String(localized: "찍은 곳을 남긴 기록을 지도 위에 모아 봐요.")
         case .weeklyReport: return String(localized: "월요일 아침마다 지난 주에 언제 무엇을 먹었는지 정리해 알려 드려요.")
         case .pdfExport:    return String(localized: "기간을 골라 사진, 시각, 메모를 PDF로 만들어 영양사나 트레이너에게 보내요.")

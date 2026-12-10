@@ -25,6 +25,7 @@ struct PhotoDetailView: View {
     @State private var showingMemoEditor = false
     @State private var showingDateTimeEditor = false
     @State private var showingDeleteAlert = false
+    @State private var showingStickerPaywall = false
     /// 사진을 고르는 화면을 띄우는 요청 — 어느 칸에, 채우는지 · 바꾸는지 · 한 장 더인지
     struct PhotoPickerRequest: Identifiable {
         let id = UUID()
@@ -75,7 +76,7 @@ struct PhotoDetailView: View {
                                         .tag(1)
                                 }
                                 ForEach(Array(record.extraImageData.enumerated()), id: \.offset) { position, data in
-                                    MealThumbnail(id: "\(record.id)-extra-\(position)", data: data, maxPixel: Self.displayMaxPixel, contentMode: .fit) { Color(.systemGray6) }
+                                    stickerPhoto(id: "\(record.id)-extra-\(position)", data: data)
                                         .tag(Self.firstExtraPage + position)
                                         .accessibilityLabel(Text("추가 사진 \(position + 1)"))
                                 }
@@ -384,12 +385,17 @@ struct PhotoDetailView: View {
         photoPicker = PhotoPickerRequest(type: type, target: target)
     }
 
+    /// 사진 한 장 — 탭하면 스티커처럼 (세끼 플러스)
+    private func stickerPhoto(id: String, data: Data) -> some View {
+        MealStickerTapPhoto(id: id, data: data, maxPixel: Self.displayMaxPixel) { showingStickerPaywall = true }
+    }
+
     /// 먼저 남긴 사진 (식전). isOnlyMainPhoto 면 식전 · 식후 구분 없이 "기록 사진" 으로 읽는다
     @ViewBuilder
     private func beforePhotoPage(_ record: MealRecord, isOnlyMainPhoto: Bool) -> some View {
         if let beforeData = record.beforeImageData {
             // 메인 밖에서 풀고 기억해 둔다 (상태가 바뀔 때마다 큰 사진을 다시 풀지 않게)
-            MealThumbnail(id: "\(record.id)-before", data: beforeData, maxPixel: Self.displayMaxPixel, contentMode: .fit) { Color(.systemGray6) }
+            stickerPhoto(id: "\(record.id)-before", data: beforeData)
                 .accessibilityLabel(isOnlyMainPhoto ? Text("\(mealType.displayName) 기록 사진") : Text("식전 사진"))
         } else {
             VStack(spacing: 12) {
@@ -414,7 +420,7 @@ struct PhotoDetailView: View {
     private func afterPhotoPage(_ record: MealRecord) -> some View {
         if let afterData = record.afterImageData {
             // 메인 밖에서 풀고 기억해 둔다 (상태가 바뀔 때마다 큰 사진을 다시 풀지 않게)
-            MealThumbnail(id: "\(record.id)-after", data: afterData, maxPixel: Self.displayMaxPixel, contentMode: .fit) { Color(.systemGray6) }
+            stickerPhoto(id: "\(record.id)-after", data: afterData)
                 .accessibilityLabel("식후 사진")
         } else if record.ateAll {
             // 식후 사진 없이 "다 먹음"으로 마친 식사 — 비어 있다고 재촉하지 않는다
@@ -536,6 +542,7 @@ struct PhotoDetailView: View {
                 detailBody
             }
         }
+        .proPaywall(isPresented: $showingStickerPaywall, lead: .cutout)
         .sheet(item: $photoPicker) { request in
             CameraPickerView(
                 date: date,

@@ -72,10 +72,6 @@ class SettingsManager: ObservableObject {
     @Stored("autoSaveToPhotoLibrary") var autoSaveToPhotoLibrary = true
     /// 찍은 곳 함께 남기기 (기본 끔 — 켤 때 위치 권한을 묻는다)
     @Stored("recordPlace") var recordPlace = false
-    /// 음식만 남기고 배경 지우기 (기본 끔 · 플러스) — MealCutout
-    @Stored("removeBackground") var removeBackground = false
-    /// 배경을 지운 모양 — 펀칭 스티커(기본) 또는 흰 배경
-    @Stored("cutoutStyle") var cutoutStyle = MealCutoutStyle.sticker
     /// 열량 적어 두기 (기본 끔 — 켠 사람만 끼니에 대략의 열량을 적는다)
     @Stored("recordCalories") var recordCalories = false
     @Stored("writeSnack") var writeSnack = true
