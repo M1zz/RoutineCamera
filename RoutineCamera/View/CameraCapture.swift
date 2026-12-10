@@ -200,6 +200,9 @@ struct CustomCameraView: View {
     @State private var capturedImage: UIImage?
     @State private var stampBacking: Data?
     @State private var stampedAt: Date?
+    /// 배경을 지운 쪽 · 원본 쪽 (배경 지우기를 켜지 않았거나 음식을 못 찾았으면 cutoutShot 은 nil)
+    @State private var cutoutShot: StampedShot?
+    @State private var originalShot: StampedShot?
     @ObservedObject private var settings = SettingsManager.shared
     @StateObject private var cameraManager = CameraManager()
     @State private var currentDateTime = Date()
@@ -212,8 +215,17 @@ struct CustomCameraView: View {
             // 미리보기 화면
             PreviewView(
                 image: image,
+                // 배경을 지운 사진이 있을 때만 — 결과가 이상하면 이 사진만 원본으로 되돌린다
+                cutoutChoice: cutoutShot.map { cutout in
+                    Binding(get: { capturedImage === cutout.image },
+                            set: { useCutout in
+                                if let shot = useCutout ? cutout : originalShot { show(shot) }
+                            })
+                },
                 onRetake: {
                     capturedImage = nil
+                    cutoutShot = nil
+                    originalShot = nil
                 },
                 onConfirm: {
                     // 이미 날짜/시간이 추가된 이미지 사용.
@@ -383,17 +395,31 @@ struct CustomCameraView: View {
             let date = stampDate ?? Date()
             // 도장 새기기 · 띠 만들기는 2048px 사진을 통째로 다시 그리고 JPEG 로 굽는 일이라 메인 밖에서 한다.
             // 메인에서 하면 찍을 때마다 화면이 멈췄다(1.2.6 · 1.2.7 의 멈춤 시간).
+            // 배경 지우기(플러스)는 도장보다 먼저 한다 — 뒤에 하면 도장까지 지워진다.
+            // 원본 쪽도 함께 구워 두어 미리보기에서 "원본으로" 를 누르면 바로 바꾼다.
+            let cutout = MealCutout.isEnabled
             Task {
-                let (stamped, backing) = await Task.detached(priority: .userInitiated) {
+                let (shots, cutoutFound) = await Task.detached(priority: .userInitiated) { () -> ([StampedShot], Bool) in
                     // 도장을 새기기 전 원본의 아래쪽 띠를 남겨, 나중에 날짜 · 글꼴을 바꿔 다시 새길 수 있게 한다
-                    (MealPhotoStamp.apply(to: image, date: date, style: style, includeSeconds: stampDate == nil),
-                     style.isEnabled ? MealPhotoStamp.backing(of: image) : nil)
+                    func stamp(_ clean: UIImage) -> StampedShot {
+                        StampedShot(image: MealPhotoStamp.apply(to: clean, date: date, style: style, includeSeconds: stampDate == nil),
+                                    backing: style.isEnabled ? MealPhotoStamp.backing(of: clean) : nil)
+                    }
+                    let original = stamp(image)
+                    guard cutout, let lifted = MealCutout.apply(to: image) else { return ([original], false) }
+                    return ([stamp(lifted), original], true)
                 }.value
-                self.stampBacking = backing
+                self.cutoutShot = cutoutFound ? shots[0] : nil
+                self.originalShot = shots.last
                 self.stampedAt = date
-                self.capturedImage = stamped
+                self.show(shots[0])
             }
         }
+    }
+
+    private func show(_ shot: StampedShot) {
+        stampBacking = shot.backing
+        capturedImage = shot.image
     }
 
     // 이미지를 앨범에 저장
@@ -451,8 +477,16 @@ private struct CameraPermissionNotice: View {
 }
 
 // 미리보기 화면
+/// 도장을 새긴 사진과 그 아래 가려진 원본 띠
+nonisolated struct StampedShot: @unchecked Sendable {
+    let image: UIImage
+    let backing: Data?
+}
+
 struct PreviewView: View {
     let image: UIImage
+    /// 배경 지우기 켬/끔 (배경을 지운 사진이 있을 때만)
+    var cutoutChoice: Binding<Bool>? = nil
     let onRetake: () -> Void
     let onConfirm: () -> Void
 
@@ -470,6 +504,17 @@ struct PreviewView: View {
                     .padding(.horizontal, 16)
                     .padding(.top, 16)
                     .accessibilityLabel("찍은 사진")
+
+                if let cutoutChoice {
+                    Picker("배경", selection: cutoutChoice) {
+                        Text("음식만").tag(true)
+                        Text("원본").tag(false)
+                    }
+                    .pickerStyle(.segmented)
+                    .frame(maxWidth: 240)
+                    .padding(.top, 16)
+                    .environment(\.colorScheme, .dark)
+                }
 
                 Spacer()
 
@@ -734,8 +779,11 @@ struct ImagePicker: UIViewControllerRepresentable {
                 // 시트는 CameraPickerView 가 selectedImage 변화를 받아 한 번만 닫는다.
                 let parent = parent
                 Task {
+                    let cutout = MealCutout.isEnabled
                     parent.selectedImage = await Task.detached(priority: .userInitiated) {
-                        MealImageResizer.squareImage(originalImage)
+                        let square = MealImageResizer.squareImage(originalImage)
+                        // 배경 지우기(플러스) — 음식을 못 찾으면 원본 그대로
+                        return cutout ? (MealCutout.apply(to: square) ?? square) : square
                     }.value
                 }
             }

@@ -436,6 +436,22 @@ struct SettingsView: View {
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+
+            // 배경 지우기 — 플러스가 아니면 켜려 할 때 페이월
+            Toggle(isOn: Binding(
+                get: { settingsManager.removeBackground && subscription.allows(.cutout) },
+                set: { on in
+                    if on && !subscription.allows(.cutout) {
+                        paywallLead = .cutout
+                        showingPaywall = true
+                    } else {
+                        settingsManager.removeBackground = on
+                    }
+                }
+            )) {
+                Label("배경 지우고 음식만 남기기", systemImage: "wand.and.stars")
+            }
+            caption(Text("찍거나 고른 사진의 배경을 흰색으로 지워요. 찍은 뒤 미리보기에서 원본으로 되돌릴 수 있어요."))
         }
     }
 
