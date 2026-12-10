@@ -397,7 +397,7 @@ struct CustomCameraView: View {
             // 메인에서 하면 찍을 때마다 화면이 멈췄다(1.2.6 · 1.2.7 의 멈춤 시간).
             // 배경 지우기(플러스)는 도장보다 먼저 한다 — 뒤에 하면 도장까지 지워진다.
             // 원본 쪽도 함께 구워 두어 미리보기에서 "원본으로" 를 누르면 바로 바꾼다.
-            let cutout = MealCutout.isEnabled
+            let cutout = MealCutout.style
             Task {
                 let (shots, cutoutFound) = await Task.detached(priority: .userInitiated) { () -> ([StampedShot], Bool) in
                     // 도장을 새기기 전 원본의 아래쪽 띠를 남겨, 나중에 날짜 · 글꼴을 바꿔 다시 새길 수 있게 한다
@@ -406,7 +406,7 @@ struct CustomCameraView: View {
                                     backing: style.isEnabled ? MealPhotoStamp.backing(of: clean) : nil)
                     }
                     let original = stamp(image)
-                    guard cutout, let lifted = MealCutout.apply(to: image) else { return ([original], false) }
+                    guard let cutout, let lifted = MealCutout.apply(to: image, style: cutout) else { return ([original], false) }
                     return ([stamp(lifted), original], true)
                 }.value
                 self.cutoutShot = cutoutFound ? shots[0] : nil
@@ -779,11 +779,12 @@ struct ImagePicker: UIViewControllerRepresentable {
                 // 시트는 CameraPickerView 가 selectedImage 변화를 받아 한 번만 닫는다.
                 let parent = parent
                 Task {
-                    let cutout = MealCutout.isEnabled
+                    let cutout = MealCutout.style
                     parent.selectedImage = await Task.detached(priority: .userInitiated) {
                         let square = MealImageResizer.squareImage(originalImage)
                         // 배경 지우기(플러스) — 음식을 못 찾으면 원본 그대로
-                        return cutout ? (MealCutout.apply(to: square) ?? square) : square
+                        guard let cutout else { return square }
+                        return MealCutout.apply(to: square, style: cutout) ?? square
                     }.value
                 }
             }

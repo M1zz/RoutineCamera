@@ -29,7 +29,7 @@ extension RoutineCameraSpec {
               detail: NSLocalizedString("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 하루 합계나 목표는 세지 않아요.", comment: "Settings caption: what the calorie note is for")),
         .init(id: "cutout", status: .building,
               title: NSLocalizedString("배경을 지우고 음식만 남겨요", comment: "Plus feature title: remove photo background"),
-              detail: NSLocalizedString("찍은 사진의 어지러운 배경을 흰색으로 지워, 한 주를 모아 봐도 음식만 깔끔하게 보여요.", comment: "Plus feature detail: remove photo background")),
+              detail: NSLocalizedString("찍은 사진에서 음식만 스티커처럼 오려 내, 한 주를 모아 봐도 깔끔하게 보여요.", comment: "Plus feature detail: remove photo background")),
         .init(id: "water.caffeine", status: .shipped("1.2.3"),
               title: NSLocalizedString("물과 카페인을 잔으로 세요", comment: "Roadmap item: water and caffeine cups"),
               detail: NSLocalizedString("마실 때마다 한 번 눌러 하루에 몇 잔 마셨는지 남겨요.", comment: "Roadmap item detail: water and caffeine cups")),

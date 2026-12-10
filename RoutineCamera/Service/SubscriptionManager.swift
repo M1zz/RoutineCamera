@@ -65,7 +65,7 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
         case .appLock:     return String(localized: "앱을 열 때 Face ID나 Touch ID로 내 식단 기록을 지켜요.")
         case .habitHistory: return String(localized: "지난 달에 찍은 스탬프를 달력으로 보고, 스탬프마다 몇 번 찍었는지와 며칠째 이어 가는지 봐요.")
         case .customStamps: return String(localized: "기본 스탬프에 없는 음식이나 습관을 이모지와 이름으로 만들어 찍어요.")
-        case .cutout:       return String(localized: "찍은 사진의 어지러운 배경을 흰색으로 지워, 한 주를 모아 봐도 음식만 깔끔하게 보여요.")
+        case .cutout:       return String(localized: "찍은 사진에서 음식만 스티커처럼 오려 내, 한 주를 모아 봐도 깔끔하게 보여요.")
         case .mealMap:      return String(localized: "찍은 곳을 남긴 기록을 지도 위에 모아 봐요.")
         case .weeklyReport: return String(localized: "월요일 아침마다 지난 주에 언제 무엇을 먹었는지 정리해 알려 드려요.")
         case .pdfExport:    return String(localized: "기간을 골라 사진, 시각, 메모를 PDF로 만들어 영양사나 트레이너에게 보내요.")

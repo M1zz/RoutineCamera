@@ -186,33 +186,34 @@ private struct CustomStampsArt: View {
     }
 }
 
-/// 배경 지우기: 어지러운 배경의 사진 → 흰 바탕에 음식만
+/// 배경 지우기: 어지러운 배경의 사진 → 펀칭 스티커처럼 흰 테두리를 두른 음식만
 private struct CutoutArt: View {
     var body: some View {
         HStack(spacing: 14) {
-            tile(clean: false)
+            tile(sticker: false)
             Image(systemName: "arrow.right").font(.title3.weight(.bold)).foregroundStyle(.secondary)
-            tile(clean: true)
+            tile(sticker: true)
         }
         .padding(20)
     }
 
-    private func tile(clean: Bool) -> some View {
+    private func tile(sticker: Bool) -> some View {
         ZStack {
             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(clean ? AnyShapeStyle(Color.white)
-                            : AnyShapeStyle(LinearGradient(colors: [.brown.opacity(0.55), .gray.opacity(0.5), .orange.opacity(0.35)],
-                                                           startPoint: .topLeading, endPoint: .bottomTrailing)))
-            if !clean {
+                .fill(sticker ? AnyShapeStyle(Color(red: 0.93, green: 0.91, blue: 0.87))
+                              : AnyShapeStyle(LinearGradient(colors: [.brown.opacity(0.55), .gray.opacity(0.5), .orange.opacity(0.35)],
+                                                             startPoint: .topLeading, endPoint: .bottomTrailing)))
+            if !sticker {
                 Image(systemName: "cup.and.saucer.fill").font(.system(size: 20)).foregroundStyle(.white.opacity(0.6)).offset(x: -26, y: -26)
                 Image(systemName: "iphone").font(.system(size: 18)).foregroundStyle(.black.opacity(0.35)).offset(x: 28, y: 26)
             }
-            Circle().fill(Color(white: 0.96)).frame(width: 60, height: 60)
-                .overlay(Circle().stroke(Color.black.opacity(0.08), lineWidth: 1))
-                .overlay { ArtMealTile(hue: 0.06, size: 40).clipShape(Circle()) }
+            ArtMealTile(hue: 0.06, size: 48)
+                .clipShape(Circle())
+                .padding(sticker ? 5 : 0)
+                .background(Circle().fill(.white))
+                .shadow(color: .black.opacity(sticker ? 0.2 : 0), radius: 3, y: 2)
         }
         .frame(width: 110, height: 110)
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.black.opacity(0.08), lineWidth: 1))
     }
 }
 

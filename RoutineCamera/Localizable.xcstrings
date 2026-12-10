@@ -58294,150 +58294,156 @@
       }
     },
     "모양" : {
-      "comment" : "Section: stamp emoji",
+      "comment" : "Settings picker label: background removal style",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ikona"
+            "value" : "Styl"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ikon"
+            "value" : "Stil"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Symbol"
+            "value" : "Stil"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Εικονίδιο"
+            "value" : "Στυλ"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icon"
+            "value" : "Style"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icon"
+            "value" : "Style"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icono"
+            "value" : "Estilo"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kuvake"
+            "value" : "Tyyli"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icône"
+            "value" : "Style"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ikon"
+            "value" : "Gaya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icona"
+            "value" : "Stile"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アイコン"
+            "value" : "スタイル"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ikon"
+            "value" : "Stil"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icoon"
+            "value" : "Stijl"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ikona"
+            "value" : "Styl"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ícone"
+            "value" : "Estilo"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Значок"
+            "value" : "Вид"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Symbol"
+            "value" : "Stil"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ไอคอน"
+            "value" : "รูปแบบ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Simge"
+            "value" : "Stil"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Biểu tượng"
+            "value" : "Kiểu"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "图标"
+            "value" : "样式"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "圖示"
+            "value" : "樣式"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الأيقونة"
+            "value" : "الشكل"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모양"
           }
         }
       }
@@ -174776,161 +174782,6 @@
         }
       }
     },
-    "찍은 사진의 어지러운 배경을 흰색으로 지워, 한 주를 모아 봐도 음식만 깔끔하게 보여요." : {
-      "comment" : "Plus feature detail: remove photo background",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Messy backgrounds turn white, so a week of meals looks clean with just the food."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Messy backgrounds turn white, so a week of meals looks tidy with just the food."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ごちゃごちゃした背景を白にして、1週間分を並べても料理だけがすっきり見えます。"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "把杂乱的背景变成白色，一周的照片放在一起也只看到干净的食物。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "把雜亂的背景變成白色，一週的照片放在一起也只看到乾淨的食物。"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unruhige Hintergründe werden weiß, damit eine ganze Woche aufgeräumt aussieht."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les fonds encombrés deviennent blancs : une semaine de repas reste nette, rien que les plats."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los fondos desordenados se vuelven blancos y tu semana se ve limpia, solo con la comida."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gli sfondi disordinati diventano bianchi e la settimana si vede pulita, solo con i piatti."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fundos bagunçados ficam brancos e a semana inteira aparece limpa, só com a comida."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rommelige achtergronden worden wit, zodat een hele week er netjes uitziet."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Röriga bakgrunder blir vita så att en hel vecka ser prydlig ut, bara maten."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rodede baggrunde bliver hvide, så en hel uge ser ryddelig ud med kun maden."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rotete bakgrunner blir hvite, så en hel uke ser ryddig ut med bare maten."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sotkuinen tausta muuttuu valkoiseksi, joten koko viikko näyttää siistiltä."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bałagan w tle zmienia się w biel, więc cały tydzień wygląda schludnie."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nepořádek v pozadí zbělá, takže celý týden vypadá úhledně."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Τα ακατάστατα φόντα γίνονται λευκά, ώστε όλη η εβδομάδα να δείχνει καθαρή."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пёстрый фон становится белым, и вся неделя выглядит аккуратно — только еда."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dağınık arka planlar beyaz olur, bütün hafta derli toplu görünür."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تتحول الخلفيات المزدحمة إلى الأبيض، فيبدو أسبوعك مرتبًا بالطعام وحده."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "พื้นหลังรกๆ จะกลายเป็นสีขาว ดูรูปทั้งสัปดาห์ก็เห็นแต่อาหารสะอาดตา"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nền lộn xộn chuyển thành màu trắng, xem lại cả tuần vẫn gọn gàng chỉ có món ăn."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Latar yang berantakan jadi putih, jadi seminggu foto terlihat rapi, hanya makanannya."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "찍은 사진의 어지러운 배경을 흰색으로 지워, 한 주를 모아 봐도 음식만 깔끔하게 보여요."
-          }
-        }
-      }
-    },
     "배경 지우고 음식만 남기기" : {
       "comment" : "Settings toggle: erase the photo background and keep only the food",
       "localizations" : {
@@ -175082,161 +174933,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "배경 지우고 음식만 남기기"
-          }
-        }
-      }
-    },
-    "찍거나 고른 사진의 배경을 흰색으로 지워요. 찍은 뒤 미리보기에서 원본으로 되돌릴 수 있어요." : {
-      "comment" : "Settings caption under the remove-background toggle",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turns the background of photos you take or pick white. You can switch back to the original in the preview."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turns the background of photos you take or choose white. You can switch back to the original in the preview."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "撮った写真や選んだ写真の背景を白にします。撮影後のプレビューで元の写真に戻せます。"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拍摄或选择的照片会把背景变成白色。拍完后可以在预览里换回原图。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拍攝或選擇的照片會把背景變成白色。拍完後可以在預覽中換回原圖。"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Macht den Hintergrund aufgenommener oder ausgewählter Fotos weiß. In der Vorschau kannst du zum Original zurück."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rend blanc le fond des photos prises ou choisies. Vous pouvez revenir à l’original dans l’aperçu."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pone en blanco el fondo de las fotos que tomas o eliges. Puedes volver a la original en la vista previa."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rende bianco lo sfondo delle foto scattate o scelte. Nell’anteprima puoi tornare all’originale."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deixa branco o fundo das fotos que você tira ou escolhe. Dá para voltar à original na prévia."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maakt de achtergrond van foto’s die je maakt of kiest wit. In het voorbeeld kun je terug naar het origineel."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gör bakgrunden vit på bilder du tar eller väljer. Du kan byta tillbaka till originalet i förhandsvisningen."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gør baggrunden hvid på billeder, du tager eller vælger. Du kan skifte tilbage til originalen i forhåndsvisningen."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gjør bakgrunnen hvit på bilder du tar eller velger. Du kan bytte tilbake til originalen i forhåndsvisningen."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Muuttaa ottamiesi tai valitsemiesi kuvien taustan valkoiseksi. Esikatselussa voit palata alkuperäiseen."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zmienia na białe tło zdjęć, które robisz lub wybierasz. W podglądzie możesz wrócić do oryginału."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pozadí pořízených nebo vybraných fotek změní na bílé. V náhledu se můžeš vrátit k originálu."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Κάνει λευκό το φόντο στις φωτογραφίες που τραβάτε ή επιλέγετε. Στην προεπισκόπηση μπορείτε να γυρίσετε στο πρωτότυπο."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Делает белым фон снятых или выбранных фото. В предпросмотре можно вернуть оригинал."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Çektiğin ya da seçtiğin fotoğrafların arka planını beyaz yapar. Önizlemede orijinale dönebilirsin."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يجعل خلفية الصور التي تلتقطها أو تختارها بيضاء. يمكنك الرجوع إلى الأصل في المعاينة."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เปลี่ยนพื้นหลังของรูปที่ถ่ายหรือเลือกเป็นสีขาว กลับไปใช้รูปเดิมได้ในหน้าตัวอย่าง"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Làm trắng nền của ảnh bạn chụp hoặc chọn. Bạn có thể đổi lại ảnh gốc ở bản xem trước."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Membuat latar foto yang kamu ambil atau pilih menjadi putih. Kamu bisa kembali ke foto asli di pratinjau."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "찍거나 고른 사진의 배경을 흰색으로 지워요. 찍은 뒤 미리보기에서 원본으로 되돌릴 수 있어요."
           }
         }
       }
@@ -175702,6 +175398,626 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "원본"
+          }
+        }
+      }
+    },
+    "찍거나 고른 사진에서 음식만 오려 내요. 스티커는 펀칭한 것처럼 흰 테두리를 둘러요. 찍은 뒤 미리보기에서 원본으로 되돌릴 수 있어요." : {
+      "comment" : "Settings caption under the remove-background toggle",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuts out just the food from photos you take or pick. Sticker adds a white die-cut border. You can switch back to the original in the preview."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuts out just the food from photos you take or choose. Sticker adds a white die-cut border. You can switch back to the original in the preview."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撮った写真や選んだ写真から料理だけを切り抜きます。ステッカーは型抜きしたように白いふちを付けます。撮影後のプレビューで元の写真に戻せます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从拍摄或选择的照片中只抠出食物。贴纸会像冲压贴纸一样加上白边。拍完后可以在预览里换回原图。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從拍攝或選擇的照片中只去背留下食物。貼紙會像沖壓貼紙一樣加上白邊。拍完後可以在預覽中換回原圖。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schneidet nur das Essen aus aufgenommenen oder ausgewählten Fotos aus. Sticker gibt einen weißen Stanzrand. In der Vorschau kannst du zum Original zurück."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détoure uniquement le plat sur les photos prises ou choisies. Autocollant ajoute un contour blanc prédécoupé. Vous pouvez revenir à l’original dans l’aperçu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorta solo la comida de las fotos que tomas o eliges. Pegatina añade un borde blanco troquelado. Puedes volver a la original en la vista previa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritaglia solo il cibo dalle foto scattate o scelte. Adesivo aggiunge un bordo bianco fustellato. Nell’anteprima puoi tornare all’originale."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorta só a comida das fotos que você tira ou escolhe. Adesivo coloca uma borda branca recortada. Dá para voltar à original na prévia."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knipt alleen het eten uit foto’s die je maakt of kiest. Sticker geeft een witte gestanste rand. In het voorbeeld kun je terug naar het origineel."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klipper ut bara maten ur bilder du tar eller väljer. Klistermärke ger en vit stansad kant. Du kan byta tillbaka till originalet i förhandsvisningen."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klipper kun maden ud af billeder, du tager eller vælger. Klistermærke giver en hvid udstanset kant. Du kan skifte tilbage til originalen i forhåndsvisningen."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klipper ut bare maten fra bilder du tar eller velger. Klistremerke gir en hvit utstanset kant. Du kan bytte tilbake til originalen i forhåndsvisningen."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leikkaa ottamistasi tai valitsemistasi kuvista vain ruoan. Tarra lisää valkoisen stanssatun reunan. Esikatselussa voit palata alkuperäiseen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wycina samo jedzenie ze zdjęć, które robisz lub wybierasz. Naklejka dodaje biały wykrojony brzeg. W podglądzie możesz wrócić do oryginału."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vystřihne z pořízených nebo vybraných fotek jen jídlo. Samolepka přidá bílý vysekaný okraj. V náhledu se můžeš vrátit k originálu."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κόβει μόνο το φαγητό από τις φωτογραφίες που τραβάτε ή επιλέγετε. Το αυτοκόλλητο προσθέτει λευκό περίγραμμα κοπής. Στην προεπισκόπηση μπορείτε να γυρίσετε στο πρωτότυπο."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вырезает только еду со снятых или выбранных фото. Стикер добавляет белую вырубную кромку. В предпросмотре можно вернуть оригинал."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çektiğin ya da seçtiğin fotoğraflardan sadece yemeği keser. Çıkartma, kesilmiş gibi beyaz bir kenar ekler. Önizlemede orijinale dönebilirsin."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقص الطعام وحده من الصور التي تلتقطها أو تختارها. يضيف الملصق حافة بيضاء كأنه مقصوص. يمكنك الرجوع إلى الأصل في المعاينة."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัดเอาแค่อาหารจากรูปที่ถ่ายหรือเลือก แบบสติกเกอร์จะมีขอบขาวเหมือนไดคัท กลับไปใช้รูปเดิมได้ในหน้าตัวอย่าง"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cắt riêng món ăn từ ảnh bạn chụp hoặc chọn. Kiểu nhãn dán thêm viền trắng như bế khuôn. Bạn có thể đổi lại ảnh gốc ở bản xem trước."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memotong hanya makanannya dari foto yang kamu ambil atau pilih. Stiker menambahkan tepi putih seperti potongan die-cut. Kamu bisa kembali ke foto asli di pratinjau."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "찍거나 고른 사진에서 음식만 오려 내요. 스티커는 펀칭한 것처럼 흰 테두리를 둘러요. 찍은 뒤 미리보기에서 원본으로 되돌릴 수 있어요."
+          }
+        }
+      }
+    },
+    "스티커" : {
+      "comment" : "Background removal style: die-cut sticker with a white outline",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sticker"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sticker"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステッカー"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "贴纸"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "貼紙"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sticker"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autocollant"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pegatina"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adesivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adesivo"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sticker"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klistermärke"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klistermærke"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klistremerke"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarra"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naklejka"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samolepka"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτοκόλλητο"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стикер"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çıkartma"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملصق"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สติกเกอร์"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhãn dán"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stiker"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스티커"
+          }
+        }
+      }
+    },
+    "흰 배경" : {
+      "comment" : "Background removal style: food on a plain white background",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White background"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White background"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "白い背景"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "白色背景"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "白色背景"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weißer Hintergrund"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fond blanc"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fondo blanco"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sfondo bianco"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fundo branco"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Witte achtergrond"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vit bakgrund"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvid baggrund"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvit bakgrunn"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valkoinen tausta"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Białe tło"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bílé pozadí"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Λευκό φόντο"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Белый фон"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beyaz arka plan"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خلفية بيضاء"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "พื้นหลังขาว"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nền trắng"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latar putih"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "흰 배경"
+          }
+        }
+      }
+    },
+    "찍은 사진에서 음식만 스티커처럼 오려 내, 한 주를 모아 봐도 깔끔하게 보여요." : {
+      "comment" : "Plus feature detail: remove photo background",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut out just the food like a sticker, so a week of meals looks clean."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut out just the food like a sticker, so a week of meals looks tidy."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撮った写真から料理だけをステッカーのように切り抜いて、1週間分を並べてもすっきり見えます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把照片里的食物像贴纸一样抠出来，一周的照片放在一起也干净整齐。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把照片裡的食物像貼紙一樣去背剪下，一週的照片放在一起也乾淨整齊。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schneide nur das Essen wie einen Sticker aus, damit eine ganze Woche aufgeräumt aussieht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détourez le plat comme un autocollant : une semaine de repas reste nette."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorta solo la comida como una pegatina y tu semana se verá limpia."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritaglia solo il cibo come un adesivo, così la settimana si vede pulita."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorte só a comida como um adesivo e a semana inteira fica limpa."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knip alleen het eten uit als een sticker, zodat een hele week er netjes uitziet."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klipp ut bara maten som ett klistermärke, så ser en hel vecka prydlig ut."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klip kun maden ud som et klistermærke, så en hel uge ser ryddelig ud."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klipp ut bare maten som et klistremerke, så ser en hel uke ryddig ut."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leikkaa vain ruoka irti kuin tarra, niin koko viikko näyttää siistiltä."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wytnij samo jedzenie jak naklejkę, a cały tydzień będzie wyglądał schludnie."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vystřihni jen jídlo jako samolepku a celý týden bude vypadat úhledně."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κόψτε μόνο το φαγητό σαν αυτοκόλλητο, ώστε όλη η εβδομάδα να δείχνει καθαρή."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вырежьте только еду, как стикер, — и вся неделя будет выглядеть аккуратно."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yemeği çıkartma gibi kesip ayır, bütün hafta derli toplu görünsün."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اقصص الطعام وحده كأنه ملصق، فيبدو أسبوعك مرتبًا."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัดเอาแค่อาหารออกมาเหมือนสติกเกอร์ ดูรูปทั้งสัปดาห์ก็สะอาดตา"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cắt riêng món ăn như nhãn dán, xem lại cả tuần vẫn gọn gàng."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potong hanya makanannya seperti stiker, jadi seminggu foto terlihat rapi."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "찍은 사진에서 음식만 스티커처럼 오려 내, 한 주를 모아 봐도 깔끔하게 보여요."
           }
         }
       }
