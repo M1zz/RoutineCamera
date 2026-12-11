@@ -26,6 +26,8 @@ struct PhotoDetailView: View {
     @State private var showingDateTimeEditor = false
     @State private var showingDeleteAlert = false
     @State private var showingStickerPaywall = false
+    /// 크게 보는 사진 — 사진을 두 손가락으로 벌리면 연다(`PhotoZoomViewer`)
+    @State private var zoomPhoto: ZoomPhoto?
     /// 사진을 고르는 화면을 띄우는 요청 — 어느 칸에, 채우는지 · 바꾸는지 · 한 장 더인지
     struct PhotoPickerRequest: Identifiable {
         let id = UUID()
@@ -388,6 +390,13 @@ struct PhotoDetailView: View {
     /// 사진 한 장 — 탭하면 스티커처럼 (세끼 플러스)
     private func stickerPhoto(id: String, data: Data) -> some View {
         MealStickerTapPhoto(id: id, data: data, maxPixel: Self.displayMaxPixel) { showingStickerPaywall = true }
+            // 벌리면 크게 보기 — 탭은 스티커, 옆으로 끌기는 다음 사진이라 벌리기만 쓴다
+            .simultaneousGesture(
+                MagnifyGesture().onChanged { value in
+                    if value.magnification > 1.08, zoomPhoto == nil { zoomPhoto = ZoomPhoto(data: data) }
+                }
+            )
+            .accessibilityAction(named: Text("크게 보기")) { zoomPhoto = ZoomPhoto(data: data) }
     }
 
     /// 먼저 남긴 사진 (식전). isOnlyMainPhoto 면 식전 · 식후 구분 없이 "기록 사진" 으로 읽는다
@@ -543,6 +552,7 @@ struct PhotoDetailView: View {
             }
         }
         .proPaywall(isPresented: $showingStickerPaywall, lead: .cutout)
+        .fullScreenCover(item: $zoomPhoto) { PhotoZoomViewer(photo: $0) }
         .sheet(item: $photoPicker) { request in
             CameraPickerView(
                 date: date,
