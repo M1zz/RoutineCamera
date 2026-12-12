@@ -109,6 +109,11 @@ struct MomentsView: View {
         case record(MealRecord)
         case ghost(MealType, Date)
 
+        var mealRecord: MealRecord? {
+            if case .record(let r) = self { return r }
+            return nil
+        }
+
         var id: String {
             switch self {
             case .record(let r): return r.id.uuidString
@@ -218,7 +223,7 @@ struct MomentsView: View {
                                         }
                                     }
                                 } header: {
-                                    dayHeader(group.day, count: group.recordCount)
+                                    dayHeader(group.day, count: group.recordCount, calories: calorieTotal(group.rows.compactMap(\.mealRecord)))
                                 }
                             }
                         }
@@ -394,9 +399,14 @@ struct MomentsView: View {
 
     private func macDayRow(_ day: Date, records: [MealRecord]) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Text(dayLabel(day))
-                .font(.headline)
-                .frame(width: Self.macDayWidth, alignment: .leading)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(dayLabel(day))
+                    .font(.headline)
+                if let calories = calorieTotal(records) {
+                    tag(LocalizedStringKey(MealRecord.caloriesLabel(calories)), system: "flame.fill", color: .orange)
+                }
+            }
+            .frame(width: Self.macDayWidth, alignment: .leading)
             ForEach(Self.macMeals, id: \.self) { meal in
                 VStack(spacing: 8) {
                     if let record = records.first(where: { $0.mealType == meal }) { macMealCell(record) }
@@ -462,7 +472,13 @@ struct MomentsView: View {
 
     // MARK: - 일자 헤더
 
-    private func dayHeader(_ day: Date, count: Int) -> some View {
+    /// 그날 직접 적어 둔 열량의 합 — 열량 적어 두기를 켠 식단에서만, 적은 것이 있을 때만.
+    private func calorieTotal(_ records: [MealRecord]) -> Int? {
+        guard !isExercise, settingsManager.recordCalories else { return nil }
+        return HabitStats.calorieTotal(of: records)
+    }
+
+    private func dayHeader(_ day: Date, count: Int, calories: Int?) -> some View {
         HStack(spacing: 8) {
             Text(dayLabel(day))
                 .font(.headline)
@@ -473,6 +489,10 @@ struct MomentsView: View {
                 .foregroundColor(.secondary)
                 .textCase(nil)
             Spacer()
+            if let calories {
+                tag(LocalizedStringKey(MealRecord.caloriesLabel(calories)), system: "flame.fill", color: .orange)
+                    .textCase(nil)
+            }
         }
         .accessibilityElement(children: .combine)
     }

@@ -26,7 +26,11 @@ extension RoutineCameraSpec {
               detail: NSLocalizedString("열량을 세는 대신 다, 절반, 조금으로 남겨 먹는 양이 줄어드는 걸 봐요.", comment: "Roadmap item detail: portion per meal")),
         .init(id: "calories.note", status: .shipped("2026.50.1"),
               title: NSLocalizedString("열량이 높은 끼니를 적어 둬요", comment: "Roadmap item: note rough calories on heavier meals"),
-              detail: NSLocalizedString("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 하루 합계나 목표는 세지 않아요.", comment: "Settings caption: what the calorie note is for")),
+              detail: NSLocalizedString("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 적은 열량은 하루씩 더해 보여 주고, 목표는 세지 않아요.", comment: "Settings caption: what the calorie note is for")),
+        // 피드백 "热量计算" (2026-12-12) — 직접 적은 열량만 더한다. 앱이 짐작한 숫자는 없다
+        .init(id: "calories.total", status: .building,
+              title: NSLocalizedString("적은 열량을 하루 합계로 봐요", comment: "Roadmap item: daily total of the calories the user noted by hand"),
+              detail: NSLocalizedString("끼니마다 직접 적은 열량을 하루씩 더해 날짜 옆에 보여 줘요.", comment: "Roadmap item detail: daily total of the calories the user noted by hand")),
         .init(id: "cutout", status: .building,
               title: NSLocalizedString("음식 사진을 스티커처럼 봐요", comment: "Plus feature title: food photo as a sticker"),
               detail: NSLocalizedString("사진을 탭하면 음식만 오려 흰 테두리를 두른 스티커로 바뀌어요. 다시 탭하면 원본이에요.", comment: "Plus feature detail: food photo as a sticker")),

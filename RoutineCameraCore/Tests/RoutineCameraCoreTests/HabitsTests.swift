@@ -116,6 +116,15 @@ final class HabitsTests: XCTestCase {
         XCTAssertNil(MealRecord.calories(fromInput: ""))
     }
 
+    func testCalories_dayTotalAddsOnlyWhatWasNoted() {
+        let lunch = MealRecord(date: day(0), mealType: .lunch, calories: 650)
+        let snack = MealRecord(date: day(0), mealType: .snack1, calories: 1200)
+        let plain = MealRecord(date: day(0), mealType: .dinner)
+        XCTAssertEqual(HabitStats.calorieTotal(of: [lunch, snack, plain]), 1850)
+        XCTAssertNil(HabitStats.calorieTotal(of: [plain]))
+        XCTAssertNil(HabitStats.calorieTotal(of: []))
+    }
+
     func testCalories_roundTripAndOldRecordsStayEmpty() throws {
         let record = MealRecord(date: day(0), mealType: .lunch, calories: 650)
         let decoded = try JSONDecoder().decode(MealRecord.self, from: JSONEncoder().encode(record))

@@ -168653,161 +168653,6 @@
         }
       }
     },
-    "평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 하루 합계나 목표는 세지 않아요." : {
-      "comment" : "Settings caption: what the calorie note is for",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لتدوين رقم تقريبي عندما تتناول وجبة أو وجبة خفيفة سعراتها أعلى من المعتاد. بلا مجموع يومي ولا أهداف."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro chvíle, kdy sníte něco kaloričtějšího než obvykle, ať už jídlo, nebo svačinu. Stačí přibližné číslo. Žádné denní součty ani cíle."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Til når du spiser noget med flere kalorier end normalt, et måltid eller en snack. Et cirkatal er nok. Ingen daglige totaler eller mål."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Für Mahlzeiten oder Snacks, die kalorienreicher sind als sonst. Eine grobe Zahl genügt. Keine Tagessummen, keine Ziele."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Για όταν τρως κάτι με περισσότερες θερμίδες από το συνηθισμένο, γεύμα ή σνακ. Αρκεί ένας αριθμός στο περίπου. Χωρίς ημερήσια σύνολα ή στόχους."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For when you eat something heavier than usual, like a rich meal or a snack. A rough number is fine. No daily totals or goals."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For when you eat something heavier than usual, like a rich meal or a snack. A rough number is fine. No daily totals or goals."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para cuando comes algo más calórico de lo habitual, sea una comida o un tentempié. Basta con un número aproximado. Sin totales diarios ni objetivos."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Niitä kertoja varten, kun syöt tavallista kaloripitoisemman aterian tai välipalan. Karkea luku riittää. Ei päivän summia eikä tavoitteita."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pour les fois où vous mangez plus calorique que d’habitude, repas ou en-cas. Un chiffre approximatif suffit. Ni total journalier ni objectif."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Untuk saat kamu makan makanan atau camilan yang kalorinya lebih tinggi dari biasanya. Angka kira-kira saja cukup. Tanpa total harian atau target."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Per quando mangi qualcosa di più calorico del solito, che sia un pasto o uno spuntino. Basta un numero indicativo. Niente totali giornalieri né obiettivi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "いつもよりカロリーの高い食事やおやつを食べたときに、だいたいの数字を残せます。1日の合計や目標は数えません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 하루 합계나 목표는 세지 않아요."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For når du spiser noe med flere kalorier enn vanlig, et måltid eller en snack. Et omtrentlig tall holder. Ingen dagssummer eller mål."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voor als je iets eet met meer calorieën dan normaal, een maaltijd of een snack. Een ruwe schatting is genoeg. Geen dagtotalen of doelen."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Na chwile, gdy zjesz coś bardziej kalorycznego niż zwykle, posiłek albo przekąskę. Wystarczy przybliżona liczba. Bez dziennych sum i celów."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para quando você comer algo mais calórico que o normal, seja uma refeição ou um lanche. Um número aproximado já serve. Sem totais diários nem metas."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Когда съели что-то калорийнее обычного, плотное блюдо или перекус, запишите примерное число. Без суточных итогов и целей."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "För de gånger du äter något med mer kalorier än vanligt, en måltid eller ett mellanmål. En ungefärlig siffra räcker. Inga dagssummor eller mål."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ไว้จดคร่าว ๆ เมื่อกินอาหารหรือของว่างที่แคลอรีสูงกว่าปกติ ไม่นับยอดรวมต่อวันและไม่มีเป้าหมาย"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Her zamankinden daha kalorili bir yemek ya da atıştırmalık yediğinde yaklaşık bir sayı yazman yeter. Günlük toplam ya da hedef yok."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dùng khi bạn ăn món hoặc đồ ăn vặt nhiều calo hơn thường lệ. Chỉ cần ghi con số ước chừng. Không tính tổng mỗi ngày, không đặt mục tiêu."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "吃了比平时热量高的饭菜或零食时，大概记一下就好。不统计每日总量，也不设目标。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "吃了比平常熱量高的餐點或零食時，大概記一下就好。不統計每日總量，也不設目標。"
-          }
-        }
-      }
-    },
     "열량" : {
       "comment" : "Label: rough calories of this meal",
       "localizations" : {
@@ -176165,6 +176010,471 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "صور الطعام كملصقات في الرئيسية أيضًا"
+          }
+        }
+      }
+    },
+    "평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 적은 열량은 하루씩 더해 보여 주고, 목표는 세지 않아요." : {
+      "comment" : "Settings caption: what the calorie note is for",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لتدوين رقم تقريبي عندما تتناول وجبة أو وجبة خفيفة سعراتها أعلى من المعتاد. يُجمع ما تدوّنه لكل يوم، بلا أهداف."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro chvíle, kdy sníte něco kaloričtějšího než obvykle, ať už jídlo, nebo svačinu. Stačí přibližné číslo. Zapsaná čísla se za každý den sečtou. Žádné cíle."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Til når du spiser noget med flere kalorier end normalt, et måltid eller en snack. Et cirkatal er nok. Det, du noterer, lægges sammen for hver dag. Ingen mål."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Mahlzeiten oder Snacks, die kalorienreicher sind als sonst. Eine grobe Zahl genügt. Deine Einträge werden pro Tag addiert. Keine Ziele."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Για όταν τρως κάτι με περισσότερες θερμίδες από το συνηθισμένο, γεύμα ή σνακ. Αρκεί ένας αριθμός στο περίπου. Όσα σημειώνεις αθροίζονται ανά ημέρα. Χωρίς στόχους."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For when you eat something heavier than usual, like a rich meal or a snack. A rough number is fine. What you note is added up for each day. No goals."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For when you eat something heavier than usual, like a rich meal or a snack. A rough number is fine. What you note is added up for each day. No goals."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para cuando comes algo más calórico de lo habitual, sea una comida o un tentempié. Basta con un número aproximado. Lo que anotes se suma por día. Sin objetivos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niitä kertoja varten, kun syöt tavallista kaloripitoisemman aterian tai välipalan. Karkea luku riittää. Merkintäsi lasketaan yhteen päivittäin. Ei tavoitteita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les fois où vous mangez plus calorique que d’habitude, repas ou en-cas. Un chiffre approximatif suffit. Vos notes sont additionnées pour chaque jour. Aucun objectif."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk saat kamu makan makanan atau camilan yang kalorinya lebih tinggi dari biasanya. Angka kira-kira saja cukup. Yang kamu catat dijumlahkan per hari. Tanpa target."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per quando mangi qualcosa di più calorico del solito, che sia un pasto o uno spuntino. Basta un numero indicativo. Ciò che annoti viene sommato giorno per giorno. Nessun obiettivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いつもよりカロリーの高い食事やおやつを食べたときに、だいたいの数字を残せます。メモした分は1日ごとに合計します。目標はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 적은 열량은 하루씩 더해 보여 주고, 목표는 세지 않아요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For når du spiser noe med flere kalorier enn vanlig, et måltid eller en snack. Et omtrentlig tall holder. Det du noterer, legges sammen for hver dag. Ingen mål."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor als je iets eet met meer calorieën dan normaal, een maaltijd of een snack. Een ruwe schatting is genoeg. Wat je noteert, wordt per dag opgeteld. Geen doelen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na chwile, gdy zjesz coś bardziej kalorycznego niż zwykle, posiłek albo przekąskę. Wystarczy przybliżona liczba. Zapisane liczby sumują się dla każdego dnia. Bez celów."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para quando você comer algo mais calórico que o normal, seja uma refeição ou um lanche. Um número aproximado já serve. O que você anotar é somado por dia. Sem metas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда съели что-то калорийнее обычного, плотное блюдо или перекус, запишите примерное число. Записанное складывается за каждый день. Без целей."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "För de gånger du äter något med mer kalorier än vanligt, en måltid eller ett mellanmål. En ungefärlig siffra räcker. Det du antecknar räknas ihop för varje dag. Inga mål."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไว้จดคร่าว ๆ เมื่อกินอาหารหรือของว่างที่แคลอรีสูงกว่าปกติ ตัวเลขที่จดจะรวมให้เป็นรายวัน ไม่มีเป้าหมาย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her zamankinden daha kalorili bir yemek ya da atıştırmalık yediğinde yaklaşık bir sayı yazman yeter. Yazdıkların gün gün toplanır. Hedef yok."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng khi bạn ăn món hoặc đồ ăn vặt nhiều calo hơn thường lệ. Chỉ cần ghi con số ước chừng. Số bạn ghi được cộng lại theo từng ngày. Không đặt mục tiêu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "吃了比平时热量高的饭菜或零食时，大概记一下就好。记下的热量会按天合计，不设目标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "吃了比平常熱量高的餐點或零食時，大概記一下就好。記下的熱量會按天合計，不設目標。"
+          }
+        }
+      }
+    },
+    "적은 열량을 하루 합계로 봐요" : {
+      "comment" : "Roadmap item: daily total of the calories the user noted by hand",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شاهد مجموع السعرات التي دوّنتها لكل يوم"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapsané kalorie jako denní součet"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se dine noterede kalorier som dagstotal"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notierte Kalorien als Tagessumme sehen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δες τις θερμίδες που σημείωσες ως ημερήσιο σύνολο"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See your noted calories as a daily total"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See your noted calories as a daily total"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mira las calorías anotadas como total del día"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näe merkitsemäsi kalorit päivän summana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voyez vos calories notées en total du jour"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat kalori yang dicatat sebagai total harian"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi le calorie annotate come totale del giorno"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモしたカロリーを1日の合計で見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "적은 열량을 하루 합계로 봐요"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se noterte kalorier som dagssum"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk je genoteerde calorieën als dagtotaal"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz zapisane kalorie jako sumę dnia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja as calorias anotadas como total do dia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записанные калории суммой за день"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se dina antecknade kalorier som dagssumma"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดูแคลอรีที่จดไว้เป็นยอดรวมรายวัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not ettiğin kalorileri günlük toplam olarak gör"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem calo đã ghi thành tổng mỗi ngày"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按天合计记下的热量"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按天合計記下的熱量"
+          }
+        }
+      }
+    },
+    "끼니마다 직접 적은 열량을 하루씩 더해 날짜 옆에 보여 줘요." : {
+      "comment" : "Roadmap item detail: daily total of the calories the user noted by hand",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُجمع السعرات التي تدخلها بنفسك لكل وجبة وتظهر بجانب كل يوم."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalorie, které si u jídel sami zapíšete, se sečtou a zobrazí u každého dne."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De kalorier, du selv noterer ved hvert måltid, lægges sammen og vises ud for hver dag."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kalorien, die du selbst zu jeder Mahlzeit einträgst, werden addiert und neben jedem Tag angezeigt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι θερμίδες που γράφεις εσύ σε κάθε γεύμα αθροίζονται και εμφανίζονται δίπλα σε κάθε ημέρα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calories you enter for each meal are added up and shown next to each day."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calories you enter for each meal are added up and shown next to each day."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las calorías que anotas tú en cada comida se suman y aparecen junto a cada día."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itse aterioille merkitsemäsi kalorit lasketaan yhteen ja näytetään kunkin päivän kohdalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les calories que vous saisissez vous-même pour chaque repas sont additionnées et affichées à côté de chaque jour."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalori yang kamu isi sendiri di tiap makan dijumlahkan dan ditampilkan di samping tiap hari."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le calorie che inserisci tu per ogni pasto vengono sommate e mostrate accanto a ogni giorno."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "食事ごとに自分で入力したカロリーを1日ごとに合計して、日付の横に表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끼니마다 직접 적은 열량을 하루씩 더해 날짜 옆에 보여 줘요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaloriene du selv noterer for hvert måltid, legges sammen og vises ved hver dag."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De calorieën die je zelf per maaltijd invult, worden opgeteld en naast elke dag getoond."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalorie, które samodzielnie wpisujesz przy posiłkach, są sumowane i pokazywane przy każdym dniu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As calorias que você mesmo anota em cada refeição são somadas e aparecem ao lado de cada dia."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Калории, которые вы сами вводите для каждого приёма пищи, складываются и показываются рядом с каждым днём."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalorierna du själv antecknar för varje måltid räknas ihop och visas vid varje dag."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แคลอรีที่คุณกรอกเองในแต่ละมื้อจะรวมกันและแสดงไว้ข้างวันที่ของแต่ละวัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her öğün için kendi yazdığın kaloriler toplanır ve her günün yanında gösterilir."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lượng calo bạn tự nhập cho từng bữa được cộng lại và hiển thị bên cạnh mỗi ngày."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把你每餐手动记下的热量按天相加，显示在日期旁边。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把你每餐手動記下的熱量按天相加，顯示在日期旁邊。"
           }
         }
       }

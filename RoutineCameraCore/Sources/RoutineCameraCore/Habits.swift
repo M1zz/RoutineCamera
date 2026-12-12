@@ -264,6 +264,13 @@ public enum HabitStats {
         records.filter { $0.calories != nil }.count
     }
 
+    /// 끼니에 직접 적어 둔 열량의 합. 하나도 적지 않았으면 nil — 0 을 보여 주지 않는다.
+    /// 앱이 짐작한 숫자는 없다: 사람이 적은 것만 더한다.
+    public static func calorieTotal(of records: [MealRecord]) -> Int? {
+        let noted = records.compactMap(\.calories)
+        return noted.isEmpty ? nil : noted.reduce(0, +)
+    }
+
     /// 기간 안 끼니들의 먹은 양 비율 — 양을 남긴 끼니만 센다.
     public static func portionCounts(of records: [MealRecord]) -> [MealPortion: Int] {
         records.reduce(into: [:]) { counts, record in

@@ -243,7 +243,7 @@ struct SettingsView: View {
                 }
                 homeStickerToggle
                 Toggle("열량 적어 두기", isOn: $settingsManager.recordCalories)
-                caption("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 하루 합계나 목표는 세지 않아요.")
+                caption("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 적은 열량은 하루씩 더해 보여 주고, 목표는 세지 않아요.")
                 if settingsManager.useAfterPhoto {
                     Toggle("식후 사진 알림 표시", isOn: $settingsManager.showRemainingPhotoCount)
                 }
