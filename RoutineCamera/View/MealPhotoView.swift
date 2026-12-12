@@ -14,6 +14,7 @@ struct MealPhotoView: View {
     let mealType: MealType
     let mealRecord: MealRecord?
     @ObservedObject var mealStore: MealRecordStore
+    @ObservedObject private var settings = SettingsManager.shared // 스티커로 보기를 켜고 끄면 바로 바뀌게
     let isToday: Bool
     let photoSize: CGFloat
 
@@ -163,7 +164,7 @@ struct MealPhotoView: View {
     private func photoContentView(record: MealRecord, imageData: Data) -> some View {
         ZStack {
             // 원본 크기로 풀지 않고 칸 크기에 맞춰 작게, 메인 밖에서 푼다
-            MealThumbnail(id: record.id, data: imageData, maxPixel: 600) { Color(.systemGray6) }
+            MealThumbnail(id: record.id, data: imageData, maxPixel: 600, sticker: settings.showsHomeSticker) { Color(.systemGray6) }
                 .frame(width: photoSize, height: photoSize)
                 .clipped()
                 .clipShape(RoundedRectangle(cornerRadius: 12))

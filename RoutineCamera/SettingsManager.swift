@@ -92,6 +92,12 @@ class SettingsManager: ObservableObject {
 
     @Stored("showRemainingPhotoCount") var showRemainingPhotoCount = true
     @Stored("showMemoIcon") var showMemoIcon = true
+    /// 홈의 식단 사진을 음식만 오린 스티커로 보기 (세끼 플러스, 피드백 2026-12-12). 기본은 원본
+    @Stored("homeShowsSticker") var homeShowsSticker = false
+    /// 지금 홈을 스티커로 그릴지 — 켜 두었어도 플러스가 끝났거나 운동 모드면 원본
+    var showsHomeSticker: Bool {
+        homeShowsSticker && albumType == .diet && SubscriptionManager.shared.allows(.cutout)
+    }
     @Stored("showAlbumSwitcher") var showAlbumSwitcher = true
     // 순간 피드(슬롯 없는 시간순 사진 일기) 사용 여부. false면 격자 화면.
     @Stored("useMomentsFeed") var useMomentsFeed = true

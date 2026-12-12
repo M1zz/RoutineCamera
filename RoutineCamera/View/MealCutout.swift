@@ -17,23 +17,24 @@ import CoreImage
 nonisolated enum MealCutout {
     private static let context = CIContext()
 
-    /// 주인공(음식 · 그릇)만 오린 스티커 사진. 찾지 못하면 nil
+    /// 주인공(음식 · 그릇)만 오린 스티커 사진. 찾지 못하거나 실패하면 nil
     static func sticker(from image: UIImage) -> UIImage? {
+        (try? make(from: image)) ?? nil
+    }
+
+    /// 찾지 못하면 nil, Vision 이 실패하면 던진다 — "이 사진엔 음식이 없다" 와 "이번엔 못 만들었다" 를 가른다
+    static func make(from image: UIImage) throws -> UIImage? {
         guard let cgImage = upright(image).cgImage else { return nil }
         let handler = VNImageRequestHandler(cgImage: cgImage)
         let request = VNGenerateForegroundInstanceMaskRequest()
-        do {
-            try handler.perform([request])
-            guard let observation = request.results?.first, !observation.allInstances.isEmpty else { return nil }
-            let mask = try observation.generateScaledMaskForImage(forInstances: observation.allInstances, from: handler)
-            let source = CIImage(cgImage: cgImage)
-            let subject = gray(CIImage(cvPixelBuffer: mask))
-            let output = sticker(source, subject: subject)
-            guard let result = context.createCGImage(output, from: source.extent) else { return nil }
-            return UIImage(cgImage: result, scale: image.scale, orientation: .up)
-        } catch {
-            return nil
-        }
+        try handler.perform([request])
+        guard let observation = request.results?.first, !observation.allInstances.isEmpty else { return nil }
+        let mask = try observation.generateScaledMaskForImage(forInstances: observation.allInstances, from: handler)
+        let source = CIImage(cgImage: cgImage)
+        let subject = gray(CIImage(cvPixelBuffer: mask))
+        let output = sticker(source, subject: subject)
+        guard let result = context.createCGImage(output, from: source.extent) else { return nil }
+        return UIImage(cgImage: result, scale: image.scale, orientation: .up)
     }
 
     // MARK: - 스티커
@@ -112,6 +113,31 @@ nonisolated enum MealCutout {
     }
 }
 
+// MARK: - 만든 스티커 보관
+
+/// 홈 칸에 보일 스티커를 한 번에 하나씩 만들고 디스크(Caches)에 남긴다.
+/// 홈은 수십 장을 한꺼번에 띄우므로, 열 때마다 · 여러 장을 동시에 Vision 에 돌리면 느리고 뜨거워진다.
+/// 음식을 찾지 못한 사진은 빈 파일로 적어 두어 다시 찾지 않는다.
+actor MealStickerStore {
+    static let shared = MealStickerStore()
+
+    private let folder = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+        .appendingPathComponent("MealStickers", isDirectory: true)
+
+    func sticker(named name: String, from image: UIImage) -> UIImage? {
+        guard !Task.isCancelled else { return nil }   // 기다리는 사이 화면 밖으로 나간 칸
+        let file = folder.appendingPathComponent(name.replacingOccurrences(of: "/", with: "_") + ".jpg")
+        if let saved = try? Data(contentsOf: file) {
+            return UIImage(data: saved)?.preparingForDisplay()
+        }
+        let made: UIImage?
+        do { made = try MealCutout.make(from: image) } catch { return nil }   // 실패는 적지 않는다 — 다음에 다시
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try? (made?.jpegData(compressionQuality: 0.85) ?? Data()).write(to: file, options: .atomic)
+        return made
+    }
+}
+
 // MARK: - 탭하면 스티커
 
 /// 사진 한 장. 탭하면 스티커로, 다시 탭하면 원본으로 (플러스 — 아니면 onLocked)
@@ -153,6 +179,8 @@ struct MealStickerTapPhoto: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: toggle)
+        // 홈을 스티커로 보는 사람은 여기서도 스티커부터 본다 (못 찾으면 조용히 원본)
+        .task { if SettingsManager.shared.showsHomeSticker, !showsSticker { show(announcesMiss: false) } }
         .accessibilityAddTraits(.isButton)
         .accessibilityHint(showsSticker ? Text("두 번 탭하면 원본 사진으로 봐요") : Text("두 번 탭하면 음식만 스티커처럼 봐요"))
     }
@@ -164,6 +192,11 @@ struct MealStickerTapPhoto: View {
             return
         }
         guard SubscriptionManager.shared.allows(.cutout) else { onLocked(); return }
+        show(announcesMiss: true)
+    }
+
+    private func show(announcesMiss: Bool) {
+        guard !isMaking else { return }
         if let made = sticker ?? Self.cache.object(forKey: key) {
             sticker = made
             withAnimation(.easeInOut(duration: 0.25)) { showsSticker = true }
@@ -178,6 +211,7 @@ struct MealStickerTapPhoto: View {
             }.value
             isMaking = false
             guard let made else {
+                guard announcesMiss else { return }
                 withAnimation { notFound = true }
                 try? await Task.sleep(for: .seconds(1.5))
                 withAnimation { notFound = false }

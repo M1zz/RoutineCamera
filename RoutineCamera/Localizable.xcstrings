@@ -175703,6 +175703,471 @@
           }
         }
       }
+    },
+    "홈 사진을 스티커로 보기" : {
+      "comment" : "Settings toggle: show meal photos on the home screen as die-cut stickers instead of the original photos",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈 사진을 스티커로 보기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Home Photos as Stickers"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Home Photos as Stickers"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首页照片显示为贴纸"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首頁照片顯示為貼紙"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームの写真をステッカーで表示"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фото на главной как стикеры"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver las fotos de inicio como pegatinas"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos auf dem Startbildschirm als Sticker"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos de l’accueil en autocollants"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto della home come adesivi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver fotos da tela inicial como adesivos"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แสดงรูปหน้าหลักเป็นสติกเกอร์"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện ảnh trang chính dạng nhãn dán"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotky na hlavní obrazovce jako samolepky"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis billeder på forsiden som klistermærker"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Φωτογραφίες αρχικής ως αυτοκόλλητα"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä etusivun kuvat tarroina"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampilkan foto beranda sebagai stiker"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis bilder på forsiden som klistremerker"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto’s op het startscherm als sticker"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdjęcia na ekranie głównym jako naklejki"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa bilder på startsidan som klistermärken"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana ekrandaki fotoğrafları çıkartma olarak göster"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض صور الرئيسية كملصقات"
+          }
+        }
+      }
+    },
+    "홈에서 음식만 오려 흰 테두리를 두른 스티커로 보여요. 원본 사진은 그대로 남아요." : {
+      "comment" : "Settings caption: home photos shown as die-cut stickers, originals are kept",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈에서 음식만 오려 흰 테두리를 두른 스티커로 보여요. 원본 사진은 그대로 남아요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The home screen shows just the food, cut out as a sticker with a white border. Your original photos are kept."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The home screen shows just the food, cut out as a sticker with a white border. Your original photos are kept."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首页只抠出食物，显示为带白边的贴纸。原图会原样保留。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首頁只去背留下食物，顯示為有白邊的貼紙。原圖會原樣保留。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームでは料理だけを切り抜き、白いふちのステッカーで表示します。元の写真はそのまま残ります。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На главной остаётся только еда — стикером с белой кромкой. Оригиналы фото сохраняются."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En inicio se ve solo la comida, recortada como una pegatina con borde blanco. Las fotos originales se conservan."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dem Startbildschirm siehst du nur das Essen, ausgeschnitten als Sticker mit weißem Rand. Die Originalfotos bleiben erhalten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accueil n’affiche que le plat, détouré en autocollant à bord blanc. Vos photos d’origine sont conservées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nella home vedi solo il cibo, ritagliato come un adesivo con bordo bianco. Le foto originali restano intatte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A tela inicial mostra só a comida, recortada como um adesivo de borda branca. As fotos originais continuam guardadas."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หน้าหลักจะแสดงเฉพาะอาหารที่ตัดออกมาเป็นสติกเกอร์ขอบขาว รูปต้นฉบับยังอยู่เหมือนเดิม"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trang chính chỉ hiện món ăn, cắt thành nhãn dán viền trắng. Ảnh gốc vẫn được giữ nguyên."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na hlavní obrazovce uvidíš jen jídlo vystřižené jako samolepku s bílým okrajem. Původní fotky zůstávají."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forsiden viser kun maden, klippet ud som et klistermærke med hvid kant. De originale billeder bliver gemt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η αρχική δείχνει μόνο το φαγητό, κομμένο σαν αυτοκόλλητο με λευκό περίγραμμα. Οι αρχικές φωτογραφίες διατηρούνται."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etusivulla näkyy vain ruoka, leikattuna valkoreunaiseksi tarraksi. Alkuperäiset kuvat säilyvät."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beranda hanya menampilkan makanannya, dipotong jadi stiker bertepi putih. Foto asli tetap tersimpan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forsiden viser bare maten, klippet ut som et klistremerke med hvit kant. Originalbildene beholdes."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Op het startscherm zie je alleen het eten, uitgeknipt als sticker met witte rand. Je originele foto’s blijven bewaard."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na ekranie głównym widać samo jedzenie, wycięte jako naklejka z białym brzegiem. Oryginalne zdjęcia zostają."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startsidan visar bara maten, utklippt som ett klistermärke med vit kant. Originalbilderna finns kvar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana ekranda sadece yemek, beyaz kenarlı bir çıkartma olarak görünür. Orijinal fotoğrafların olduğu gibi kalır."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعرض الرئيسية الطعام وحده مقصوصًا كملصق بحافة بيضاء. صورك الأصلية تبقى كما هي."
+          }
+        }
+      }
+    },
+    "홈에서도 음식 사진을 스티커로 봐요" : {
+      "comment" : "Roadmap item: show meal photos as stickers on the home screen",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈에서도 음식 사진을 스티커로 봐요"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See food stickers on the home screen too"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See food stickers on the home screen too"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首页也能看贴纸样式"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首頁也能看貼紙樣式"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームでも料理写真をステッカーで"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стикеры еды и на главной"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus platos como pegatinas también en inicio"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essens-Sticker auch auf dem Startbildschirm"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos plats en autocollants dès l’accueil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il cibo come adesivo anche nella home"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refeições como adesivos também na tela inicial"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดูรูปอาหารเป็นสติกเกอร์ที่หน้าหลักได้ด้วย"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem ảnh món ăn dạng nhãn dán ngay ở trang chính"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jídlo jako samolepky i na hlavní obrazovce"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Madbilleder som klistermærker også på forsiden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το φαγητό σαν αυτοκόλλητο και στην αρχική"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruokakuvat tarroina myös etusivulla"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto makanan jadi stiker di beranda juga"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matbilder som klistremerker også på forsiden"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etensfoto’s ook op het startscherm als sticker"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedzenie jak naklejki także na ekranie głównym"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matbilder som klistermärken även på startsidan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yemek fotoğrafları ana ekranda da çıkartma gibi"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صور الطعام كملصقات في الرئيسية أيضًا"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

@@ -112,7 +112,7 @@ struct MealPhotoGrid<Header: View>: View {
         // 3열 칸 크기에 맞춰 작게 푼다 (큰 사진을 원본으로 여러 장 풀면 메모리가 치솟는다)
         let maxPixel = UIScreen.appWidth / 3 * 3
         if let data = record.thumbnailImageData {
-            MealThumbnail(id: record.id, data: data, maxPixel: maxPixel) { tint.opacity(0.15) }
+            MealThumbnail(id: record.id, data: data, maxPixel: maxPixel, sticker: settingsManager.showsHomeSticker) { tint.opacity(0.15) }
         } else {
             // 사진 없이 남긴 기록
             ZStack {

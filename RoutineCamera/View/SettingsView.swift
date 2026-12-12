@@ -241,6 +241,7 @@ struct SettingsView: View {
                             ? Text("끼니 사이에 남긴 기록에 \"간식\"이라고 표시해요.")
                             : Text("끼니 사이에 남긴 기록은 이름 없이 시각만 보여요."))
                 }
+                homeStickerToggle
                 Toggle("열량 적어 두기", isOn: $settingsManager.recordCalories)
                 caption("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 하루 합계나 목표는 세지 않아요.")
                 if settingsManager.useAfterPhoto {
@@ -249,6 +250,22 @@ struct SettingsView: View {
             }
             Toggle("사진에 메모와 응원 보기", isOn: $settingsManager.showMemoIcon)
         }
+    }
+
+    /// 홈 사진을 스티커로 — 플러스가 아니면 켜려 할 때 페이월
+    @ViewBuilder private var homeStickerToggle: some View {
+        Toggle("홈 사진을 스티커로 보기", isOn: Binding(
+            get: { settingsManager.homeShowsSticker && subscription.allows(.cutout) },
+            set: { on in
+                if on && !subscription.allows(.cutout) {
+                    paywallLead = .cutout
+                    showingPaywall = true
+                } else {
+                    settingsManager.homeShowsSticker = on
+                }
+            }
+        ))
+        caption("홈에서 음식만 오려 흰 테두리를 두른 스티커로 보여요. 원본 사진은 그대로 남아요.")
     }
 
     // MARK: - 챙길 식사

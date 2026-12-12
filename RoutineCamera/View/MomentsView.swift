@@ -423,7 +423,7 @@ struct MomentsView: View {
                     .aspectRatio(4 / 3, contentMode: .fit)
                     .overlay {
                         if let data = record.thumbnailImageData {
-                            MealThumbnail(id: record.id, data: data, maxPixel: 640) { Color(.tertiarySystemBackground) }
+                            MealThumbnail(id: record.id, data: data, maxPixel: 640, sticker: settingsManager.showsHomeSticker) { Color(.tertiarySystemBackground) }
                         } else {
                             Image(systemName: record.ateAll ? "checkmark.circle.fill" : record.mealType.symbolName)
                                 .scaledFont(size: 26)
@@ -607,7 +607,7 @@ struct MomentsView: View {
         let size: CGFloat = 72
         // 원본 크기로 풀지 않고 칸 크기에 맞춰 작게, 메인 밖에서 푼다
         if let data = record.thumbnailImageData {
-            MealThumbnail(id: record.id, data: data, maxPixel: size * 3) { Color(.tertiarySystemBackground) }
+            MealThumbnail(id: record.id, data: data, maxPixel: size * 3, sticker: SettingsManager.shared.showsHomeSticker) { Color(.tertiarySystemBackground) }
                 .frame(width: size, height: size)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
         } else {
