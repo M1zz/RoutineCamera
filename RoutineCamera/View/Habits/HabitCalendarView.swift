@@ -394,6 +394,12 @@ struct HabitDayView: View {
         mealStore.dietMeals(for: date).values.filter(\.isComplete).sorted { $0.feedDate < $1.feedDate }
     }
 
+    /// 홈과 같게, 사진이 덜 찍힌 끼니에 적은 열량도 더한다
+    private var calorieTotal: Int? {
+        guard SettingsManager.shared.recordCalories else { return nil }
+        return HabitStats.calorieTotal(of: Array(mealStore.dietMeals(for: date).values))
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -401,8 +407,17 @@ struct HabitDayView: View {
 
                 if !meals.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("이날 먹은 끼니", comment: "Section: meals on this day")
-                            .font(.subheadline.weight(.semibold))
+                        HStack {
+                            Text("이날 먹은 끼니", comment: "Section: meals on this day")
+                                .font(.subheadline.weight(.semibold))
+                            Spacer()
+                            // 직접 적은 열량의 하루 합계 — 홈 날짜 줄과 같은 숫자 (켠 사람만, 적은 날만)
+                            if let calorieTotal {
+                                Label(MealRecord.caloriesLabel(calorieTotal), systemImage: "flame.fill")
+                                    .font(.caption.weight(.medium))
+                                    .foregroundStyle(.orange)
+                            }
+                        }
                         ForEach(meals) { meal in
                             HStack(spacing: 10) {
                                 // 사진과 이름을 누르면 그 끼니를 크게 본다
