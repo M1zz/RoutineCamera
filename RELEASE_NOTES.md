@@ -1,5 +1,157 @@
 # 릴리스 노트
 
+## 2026.50.3
+
+### 앱스토어 (한국어)
+
+적어 둔 열량을 하루 합계로 볼 수 있어요
+사진을 두 손가락으로 벌려 크게 봐요
+플러스에서 홈 사진을 스티커로 봐요
+
+### App Store (English)
+
+See a daily total of calories you note
+Pinch a photo to view it full screen
+Plus: see Home photos as stickers
+
+### App Store (en-GB)
+
+See a daily total of calories you note
+Pinch a photo to view it full screen
+Plus: see Home photos as stickers
+
+### App Store (Chinese Simplified, zh-Hans)
+
+记下的热量可以按天查看合计
+双指放大，全屏查看照片
+Plus 可以把首页照片显示成贴纸
+
+### App Store (Chinese Traditional, zh-Hant)
+
+記下的熱量可以按天查看合計
+雙指放大，全螢幕查看照片
+Plus 可以把首頁照片顯示成貼紙
+
+### App Store (Japanese, ja)
+
+メモしたカロリーを1日の合計で見られます
+写真をピンチで全画面に拡大できます
+Plusでホームの写真をステッカー表示
+
+### App Store (Russian, ru)
+
+Записанные калории суммируются за день
+Разведите пальцы, чтобы увеличить фото
+В Plus фото на главной как стикеры
+
+### App Store (Spanish, es)
+
+Total diario de las calorías que anotas
+Pellizca una foto para verla en grande
+Con Plus, fotos de Inicio como stickers
+
+### App Store (German, de)
+
+Notierte Kalorien als Tagessumme sehen
+Fotos per Zoomgeste im Vollbild ansehen
+Mit Plus: Fotos im Start als Sticker
+
+### App Store (French, fr)
+
+Vos calories notées en total par jour
+Pincez une photo pour l’agrandir
+Avec Plus, photos d’accueil en stickers
+
+### App Store (Italian, it)
+
+Calorie annotate come totale del giorno
+Allarga le dita per ingrandire la foto
+Con Plus le foto in Home sono sticker
+
+### App Store (Portuguese Brazil, pt-BR)
+
+Total diário das calorias que você anota
+Amplie a foto com o gesto de pinça
+No Plus, fotos do início viram adesivos
+
+### App Store (Thai, th)
+
+ดูยอดรวมแคลอรีที่จดไว้ในแต่ละวัน
+ถ่างสองนิ้วเพื่อดูรูปเต็มจอ
+Plus ดูรูปหน้าหลักแบบสติกเกอร์ได้
+
+### App Store (Vietnamese, vi)
+
+Xem tổng calo đã ghi theo từng ngày
+Mở hai ngón tay để phóng to ảnh
+Bản Plus xem ảnh trang chủ dạng sticker
+
+### App Store (Czech, cs)
+
+Zapsané kalorie jako denní součet
+Roztažením prstů fotku zvětšíte
+S Plus fotky na úvodu jako nálepky
+
+### App Store (Danish, da)
+
+Se dine noterede kalorier som dagstotal
+Knib ud på et foto for at se det stort
+Med Plus bliver fotos til klistermærker
+
+### App Store (Greek, el)
+
+Ημερήσιο σύνολο στις θερμίδες σας
+Ανοίξτε δύο δάχτυλα για μεγάλη φωτό
+Με το Plus, φωτό αρχικής ως αυτοκόλλητα
+
+### App Store (Finnish, fi)
+
+Näe merkityt kalorit päivän summana
+Suurenna kuva nipistämällä auki
+Plusilla kotinäkymän kuvat tarroina
+
+### App Store (Indonesian, id)
+
+Lihat total harian kalori yang dicatat
+Cubit foto untuk melihat layar penuh
+Dengan Plus, foto Beranda jadi stiker
+
+### App Store (Norwegian, nb)
+
+Se noterte kalorier som dagssum
+Knip utover på et bilde for å forstørre
+Med Plus blir bilder til klistremerker
+
+### App Store (Dutch, nl)
+
+Genoteerde calorieën als dagtotaal
+Knijp een foto open voor volledig scherm
+Met Plus zie je foto’s als stickers
+
+### App Store (Polish, pl)
+
+Zapisane kalorie jako suma dnia
+Rozsuń palce, by powiększyć zdjęcie
+W Plus zdjęcia na głównym jako naklejki
+
+### App Store (Swedish, sv)
+
+Se antecknade kalorier som dagssumma
+Nyp utåt på en bild för att förstora
+Med Plus blir bilder klistermärken
+
+### App Store (Turkish, tr)
+
+Not edilen kalorilerin günlük toplamı
+Fotoğrafı iki parmakla açıp büyütün
+Plus ile ana sayfa fotoğrafları çıkartma
+
+### App Store (Arabic, ar)
+
+شاهد مجموع السعرات المدوّنة لكل يوم
+باعد بين إصبعين لتكبير الصورة
+مع Plus صور الرئيسية تظهر كملصقات
+
 ## 2026.50.2
 
 ### 앱스토어 (한국어)
