@@ -1,5 +1,107 @@
 # 릴리스 노트
 
+## 2026.50.5
+
+### 앱스토어 (한국어)
+
+먹은 양을 고르는 버튼을 더 보기 좋게 다듬었어요
+
+### App Store (English)
+
+Portion buttons now fit on one line
+
+### App Store (en-GB)
+
+Portion buttons now fit on one line
+
+### App Store (Chinese Simplified, zh-Hans)
+
+“吃了多少”按钮显示得更整齐了
+
+### App Store (Chinese Traditional, zh-Hant)
+
+「吃了多少」按鈕顯示得更整齊了
+
+### App Store (Japanese, ja)
+
+食べた量のボタンが見やすくなりました
+
+### App Store (Russian, ru)
+
+Кнопки порции больше не рвутся
+
+### App Store (Spanish, es)
+
+Los botones de ración se ven enteros
+
+### App Store (German, de)
+
+Portionsknöpfe ohne Trennstrich
+
+### App Store (French, fr)
+
+Boutons de portion sans coupure
+
+### App Store (Italian, it)
+
+Pulsanti porzione ora leggibili
+
+### App Store (Portuguese Brazil, pt-BR)
+
+Botões de porção sem cortes
+
+### App Store (Thai, th)
+
+ปุ่มเลือกปริมาณที่กินแสดงผลเรียบร้อยขึ้น
+
+### App Store (Vietnamese, vi)
+
+Nút chọn khẩu phần hiển thị gọn gàng hơn
+
+### App Store (Czech, cs)
+
+Tlačítka porce se už nedělí na dva řádky
+
+### App Store (Danish, da)
+
+Portionsknapperne deles ikke længere op
+
+### App Store (Greek, el)
+
+Τα κουμπιά μερίδας δεν κόβονται πια
+
+### App Store (Finnish, fi)
+
+Annoskoon painikkeet eivät enää katkea
+
+### App Store (Indonesian, id)
+
+Tombol porsi kini tampil rapi
+
+### App Store (Norwegian, nb)
+
+Porsjonsknappene deles ikke lenger opp
+
+### App Store (Dutch, nl)
+
+Portieknoppen niet meer afgebroken
+
+### App Store (Polish, pl)
+
+Przyciski porcji już się nie łamią
+
+### App Store (Swedish, sv)
+
+Portionsknapparna delas inte längre upp
+
+### App Store (Turkish, tr)
+
+Porsiyon düğmeleri artık bölünmüyor
+
+### App Store (Arabic, ar)
+
+أزرار الكمية تظهر الآن كاملة دون انقسام
+
 ## 2026.50.4
 
 ### 앱스토어 (한국어)
