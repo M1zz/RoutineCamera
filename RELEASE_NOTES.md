@@ -1,5 +1,157 @@
 # 릴리스 노트
 
+## 2026.50.4
+
+### 앱스토어 (한국어)
+
+달력에서 날짜를 누르면 열량 합계가 보여요
+홈에서도 날짜 옆에 하루 합계가 보여요
+사진을 두 손가락으로 벌려 크게 봐요
+
+### App Store (English)
+
+Tap a calendar day to see its calories
+Home shows the daily total by each date
+Pinch a photo to view it full screen
+
+### App Store (en-GB)
+
+Tap a calendar day to see its calories
+Home shows the daily total by each date
+Pinch a photo to view it full screen
+
+### App Store (Chinese Simplified, zh-Hans)
+
+在日历里点开某一天，就能看到热量合计
+首页的日期旁边也会显示当天合计
+双指放大，全屏查看照片
+
+### App Store (Chinese Traditional, zh-Hant)
+
+在行事曆點開某一天，就能看到熱量合計
+首頁的日期旁邊也會顯示當天合計
+雙指放大，全螢幕查看照片
+
+### App Store (Japanese, ja)
+
+カレンダーで日付を開くと合計カロリー表示
+ホームでも日付の横に1日の合計が出ます
+写真をピンチで全画面に拡大できます
+
+### App Store (Russian, ru)
+
+В календаре у дня видна сумма калорий
+На главной сумма за день рядом с датой
+Разведите пальцы, чтобы увеличить фото
+
+### App Store (Spanish, es)
+
+Toca un día del calendario y ve su total
+En Inicio, el total junto a cada fecha
+Pellizca una foto para verla en grande
+
+### App Store (German, de)
+
+Im Kalender zeigt jeder Tag seine Summe
+Im Start steht die Summe neben dem Datum
+Fotos per Zoomgeste im Vollbild ansehen
+
+### App Store (French, fr)
+
+Touchez un jour pour voir son total
+À l’accueil, le total près de la date
+Pincez une photo pour l’agrandir
+
+### App Store (Italian, it)
+
+Tocca un giorno per vederne il totale
+In Home il totale è accanto alla data
+Allarga le dita per ingrandire la foto
+
+### App Store (Portuguese Brazil, pt-BR)
+
+Toque em um dia para ver o total do dia
+No início, o total fica ao lado da data
+Amplie a foto com o gesto de pinça
+
+### App Store (Thai, th)
+
+แตะวันในปฏิทินเพื่อดูยอดรวมแคลอรี
+หน้าหลักก็แสดงยอดรวมข้างวันที่
+ถ่างสองนิ้วเพื่อดูรูปเต็มจอ
+
+### App Store (Vietnamese, vi)
+
+Chạm một ngày trên lịch để xem tổng calo
+Trang chủ cũng hiện tổng bên cạnh ngày
+Mở hai ngón tay để phóng to ảnh
+
+### App Store (Czech, cs)
+
+V kalendáři má každý den součet kalorií
+Na úvodu je denní součet vedle data
+Roztažením prstů fotku zvětšíte
+
+### App Store (Danish, da)
+
+Tryk på en dag i kalenderen og se total
+På Hjem står dagstotalen ved datoen
+Knib ud på et foto for at se det stort
+
+### App Store (Greek, el)
+
+Πατήστε μια μέρα στο ημερολόγιο: σύνολο
+Στην αρχική, το σύνολο δίπλα στη μέρα
+Ανοίξτε δύο δάχτυλα για μεγάλη φωτό
+
+### App Store (Finnish, fi)
+
+Napauta päivää kalenterissa: näet summan
+Kotinäkymässä summa on päivämäärän luona
+Suurenna kuva nipistämällä auki
+
+### App Store (Indonesian, id)
+
+Ketuk hari di kalender untuk lihat total
+Di Beranda, total ada di samping tanggal
+Cubit foto untuk melihat layar penuh
+
+### App Store (Norwegian, nb)
+
+Trykk på en dag i kalenderen: se summen
+På Hjem står dagssummen ved datoen
+Knip utover på et bilde for å forstørre
+
+### App Store (Dutch, nl)
+
+Tik op een kalenderdag voor het totaal
+In Home staat het dagtotaal bij de datum
+Knijp een foto open voor volledig scherm
+
+### App Store (Polish, pl)
+
+Dotknij dnia w kalendarzu i zobacz sumę
+Na głównym suma dnia jest obok daty
+Rozsuń palce, by powiększyć zdjęcie
+
+### App Store (Swedish, sv)
+
+Tryck på en dag i kalendern: se summan
+På Hem står dagssumman vid datumet
+Nyp utåt på en bild för att förstora
+
+### App Store (Turkish, tr)
+
+Takvimde bir güne dokunun, toplamı görün
+Ana sayfada toplam tarihin yanında
+Fotoğrafı iki parmakla açıp büyütün
+
+### App Store (Arabic, ar)
+
+اضغط يومًا في التقويم لترى مجموع سعراته
+في الرئيسية يظهر المجموع بجانب التاريخ
+باعد بين إصبعين لتكبير الصورة
+
 ## 2026.50.3
 
 ### 앱스토어 (한국어)
