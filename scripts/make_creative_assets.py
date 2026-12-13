@@ -172,7 +172,8 @@ def chrome(args, until, timeout=900):
 def shot(lang, name):
     # 한국어는 docs/screenshots/ 바로 아래, 다른 언어는 raw/<언어>/ 의 그 언어 화면
     base = ROOT / "docs" / "screenshots"
-    return (base / name if lang == "ko" else base / "raw" / lang / name).as_uri()
+    if lang == "en-GB": lang = "en"   # 영국 영어는 원본을 따로 찍지 않는다 — en 화면을 쓴다 (없는 폴더를 보면 빈 기기가 나온다)
+    return(base / name if lang == "ko" else base / "raw" / lang / name).as_uri()
 
 
 def phone(img, left, top, width, rotate=0):

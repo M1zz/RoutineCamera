@@ -9,6 +9,7 @@
 #   - 켤 때마다 docs/screenshots/seed/ 사진으로 최근 21일 식단을 그 언어로 새로 채운다(SEED_SCREENSHOT_DIR).
 #   - en-GB 는 아이폰 제출본을 따로 두지 않는다(스토어가 en 것을 빌려 쓴다) — 건너뛴다.
 #   - 다이내믹 아일랜드는 시뮬레이터가 그릴 때도 안 그릴 때도 있다(부팅 직후엔 안 그린다). 찍은 뒤 맨 위 가운데를 확인할 것.
+#   - 찍는 동안 이 시뮬레이터를 다른 작업(UI 테스트 · 다른 앱 배포)이 쓰면 남의 앱 · 남의 권한 창이 찍힌다. 비었을 때 돌린다.
 #   - 일부만 다시: ONLY="stats settings" zsh scripts/capture_iphone.sh <UDID> de
 set -u
 cd "$(dirname "$0")/.."

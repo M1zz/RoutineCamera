@@ -139,13 +139,22 @@ struct PhotoDetailView: View {
 
                         // 얼마나 먹었나요 — 열량 대신 양으로 스스로 조절한다 (식단만)
                         if SettingsManager.shared.albumType == .diet {
-                            HStack {
-                                Text("얼마나 먹었나요", comment: "Label: how much of this meal was eaten")
-                                    .scaledFont(size: 14, weight: .semibold)
-                                    .foregroundColor(.secondary)
-                                Spacer()
-                                PortionPicker(portion: record.portion) { portion in
-                                    mealStore.updatePortion(date: date, mealType: mealType, portion: portion)
+                            // 글이 긴 언어는 한 줄에 못 든다 — 그때는 버튼 글자를 꺾지 않고 물음 아래로 내린다
+                            let question = Text("얼마나 먹었나요", comment: "Label: how much of this meal was eaten")
+                                .scaledFont(size: 14, weight: .semibold)
+                                .foregroundColor(.secondary)
+                            let picker = PortionPicker(portion: record.portion) { portion in
+                                mealStore.updatePortion(date: date, mealType: mealType, portion: portion)
+                            }
+                            ViewThatFits(in: .horizontal) {
+                                HStack {
+                                    question.lineLimit(1)
+                                    Spacer()
+                                    picker
+                                }
+                                VStack(alignment: .leading, spacing: 8) {
+                                    question
+                                    picker
                                 }
                             }
                         }

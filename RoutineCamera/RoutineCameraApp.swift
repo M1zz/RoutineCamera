@@ -77,7 +77,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     UNUserNotificationCenter.current().delegate = self
 
     #if DEBUG
-    if let dir = ProcessInfo.processInfo.environment["SEED_SCREENSHOT_DIR"] {
+    if var dir = ProcessInfo.processInfo.environment["SEED_SCREENSHOT_DIR"] {
+        // 실기기에서는 앱 폴더 안의 상대 경로로 준다 (예: Documents/seed — devicectl copy to 로 넣은 자리)
+        if !dir.hasPrefix("/") { dir = (NSHomeDirectory() as NSString).appendingPathComponent(dir) }
         SettingsManager.shared.albumType = .exercise
         MealRecordStore.shared.clearAllData()
         SettingsManager.shared.albumType = .diet

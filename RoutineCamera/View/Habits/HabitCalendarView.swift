@@ -473,6 +473,8 @@ struct PortionPicker: View {
                 } label: {
                     Text(option.title)
                         .font(.subheadline.weight(selected ? .semibold : .regular))
+                        .lineLimit(1)
+                        .fixedSize()
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
                         .foregroundStyle(selected ? Color.white : Color.primary)
