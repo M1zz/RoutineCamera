@@ -39,6 +39,8 @@ t 30 xcrun simctl ui $DEV appearance light
 t 60 xcrun simctl status_bar $DEV override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
   --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 >/dev/null 2>&1
 t 300 xcrun simctl install $DEV $APP || { echo "설치 실패"; exit 1; }
+# 새 시뮬레이터면 첫 실행의 "챙길 식사" 묻기가 홈을 덮는다 — 이미 고른 것으로 해 둔다
+t 30 xcrun simctl spawn $DEV defaults write $BUNDLE hasConfiguredCaredMeals -bool YES
 
 export SIMCTL_CHILD_SEED_SCREENSHOT_DIR=$ROOT/docs/screenshots/seed
 export SIMCTL_CHILD_SKIP_NOTIFICATION_PROMPT_FOR_TEST=1
@@ -64,7 +66,7 @@ for lang in $LANGS; do
       t 180 xcrun simctl launch --terminate-running-process $DEV $BUNDLE \
         -AppleLanguages "($lang)" -AppleLocale "$(locale_of $lang)" \
         -leeo.celebration.done "(welcome)" -LeeoSaleOff YES >/dev/null 2>&1 || continue
-      sleep ${WAIT:-7}
+      sleep ${WAIT:-14}   # 21일 식단을 채운 뒤에야 장면이 열린다 (7초로는 홈이 찍혔다)
       tmp=${TMPDIR:-/tmp}/sekki-shot-$$.png
       t 90 xcrun simctl io $DEV screenshot $tmp >/dev/null 2>&1 && mv -f $tmp $file && { ok=1; break; }
     done
