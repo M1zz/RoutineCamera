@@ -42,8 +42,9 @@ struct CameraPickerView: View {
     private let target: Target
 
     init(date: Date, mealType: MealType, mealStore: MealRecordStore, selectedPhotoType: Binding<MealPhotoView.PhotoType>,
-         target: Target = .slot) {
+         target: Target = .slot, startsInAlbum: Bool = false) {
         self.target = target
+        self._selectedTab = State(initialValue: startsInAlbum ? 1 : 0)
         self._date = State(initialValue: date)
         self._mealType = State(initialValue: mealType)
         self._mealTime = State(initialValue: mealType.suggestedCapturedAt(on: date))
