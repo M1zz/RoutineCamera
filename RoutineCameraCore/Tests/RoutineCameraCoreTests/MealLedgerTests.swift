@@ -58,8 +58,39 @@ final class MealLedgerTests: XCTestCase {
         for snack in MealType.snacks.dropFirst(3) {
             ledger.recordWithoutPhoto(date: at(20, 12), mealType: snack, capturedAt: at(20, 12))
         }
-        // 간식 칸이 다 찼으면 끼니가 아니라 시간대 간식 칸을 덮는다
+        // 간식 칸이 다 찼으면 끼니가 아니라 시간대 간식 칸 (찍은 사진은 그 기록에 한 장 더 붙는다)
         XCTAssertEqual(ledger.recordableMealType(at: at(20, 14)), .snack2)
+    }
+
+    /// 간식 칸이 아홉뿐이라 열 번째 간식이 시간대 간식 사진을 덮어썼다 (2026-12-14)
+    func testRegression_tenthSnackGetsItsOwnSlot() {
+        var ledger = ledger()
+        for meal in [MealType.breakfast, .lunch, .dinner] {
+            ledger.recordWithoutPhoto(date: at(20, 8), mealType: meal, capturedAt: at(20, 8))
+        }
+        for i in 0..<20 {
+            let now = at(20, 13, i)
+            let slot = ledger.recordableMealType(at: now)
+            XCTAssertTrue(slot.isSnack)
+            ledger.addPhoto(date: now, mealType: slot, imageData: Data([UInt8(i)]), isBefore: true, capturedAt: now, now: now)
+            ledger.recordAteAll(date: now, mealType: slot, finishedAt: now, now: now)
+        }
+        let snacks = ledger.records.filter(\.mealType.isSnack)
+        XCTAssertEqual(snacks.count, 20)
+        XCTAssertEqual(Set(snacks.compactMap(\.beforeImageData)).count, 20)
+    }
+
+    /// 식전 · 식후가 다 찬 기록에 새 사진을 넣으면 덮지 않고 한 장 더
+    func testTakesNewPhotoAsExtra_onlyWhenPhotoSlotsAreFull() {
+        var record = MealRecord(date: at(20, 0), mealType: .snack2)
+        XCTAssertFalse(record.takesNewPhotoAsExtra(usesAfterPhoto: true))
+        record.beforeImageData = Data([1])
+        XCTAssertFalse(record.takesNewPhotoAsExtra(usesAfterPhoto: true))   // 식후 칸이 비어 있다
+        XCTAssertTrue(record.takesNewPhotoAsExtra(usesAfterPhoto: false))   // 식후를 안 쓰면 식전 한 장으로 찼다
+        record.afterImageData = Data([2])
+        XCTAssertTrue(record.takesNewPhotoAsExtra(usesAfterPhoto: true))
+        record.extraImageData = Array(repeating: Data([3]), count: MealRecord.maxExtraPhotos)
+        XCTAssertFalse(record.takesNewPhotoAsExtra(usesAfterPhoto: true))   // 더 붙일 자리가 없다
     }
 
     /// 리뷰 "간식을 여러 번 먹으면 새로 올려도 기존 간식이 바뀐다": 간식 칸이 셋뿐이라 네 번째부터 앞 간식을 덮어썼다

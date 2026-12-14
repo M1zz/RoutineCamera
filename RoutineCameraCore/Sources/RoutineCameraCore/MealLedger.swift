@@ -48,7 +48,7 @@ public struct MealLedger: Sendable {
             preferred = hour < 11 ? .snack1 : (hour < 16 ? .snack2 : .snack3)
         }
         let candidates = [preferred] + MealType.snacks.filter { $0 != preferred }
-        // 전부 차 있으면 끼니 사진 대신 간식 칸을 덮어쓴다
+        // 전부 차 있으면 시간대 간식 칸 — 이때 찍은 사진은 그 기록에 한 장 더 붙는다 (덮어쓰지 않는다, needsExtraPhoto)
         return candidates.first { !taken.contains($0) } ?? preferred
     }
 

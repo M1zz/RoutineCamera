@@ -22,11 +22,23 @@ public enum MealType: String, CaseIterable, Codable, Identifiable, Sendable {
     case snack7 = "간식7"
     case snack8 = "간식8"
     case snack9 = "간식9"
+    // 아홉 칸이 다 차면 열 번째 간식이 시간대 간식 사진을 덮어썼다 (2026-12-14). 같은 방식으로 스무 칸까지.
+    case snack10 = "간식10"
+    case snack11 = "간식11"
+    case snack12 = "간식12"
+    case snack13 = "간식13"
+    case snack14 = "간식14"
+    case snack15 = "간식15"
+    case snack16 = "간식16"
+    case snack17 = "간식17"
+    case snack18 = "간식18"
+    case snack19 = "간식19"
+    case snack20 = "간식20"
 
     public var id: String { rawValue }
 
     /// 간식 칸 전부, 채우는 순서대로
-    public static let snacks: [MealType] = [.snack1, .snack2, .snack3, .snack4, .snack5, .snack6, .snack7, .snack8, .snack9]
+    public static let snacks: [MealType] = allCases.filter(\.isSnack)
 
     /// 예전부터 있던 여섯 칸 (아침 · 점심 · 저녁 · 간식 셋). 끼니별 통계처럼 칸마다 줄을 그리는 화면에 쓴다
     public static let standardCases: [MealType] = [.breakfast, .lunch, .dinner, .snack1, .snack2, .snack3]

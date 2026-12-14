@@ -117,7 +117,11 @@ struct LogMealIntent: AppIntent {
 
         let note = memo?.trimmingCharacters(in: .whitespacesAndNewlines)
         store.inDietAlbum {
-            if let imageData {
+            // 이미 사진이 다 찬 끼니(간식 칸이 다 찬 날 · 이미 남긴 점심을 또 남길 때)는 덮지 않고 한 장 더 붙인다
+            if let imageData,
+               store.dietMeals(for: now)[slot]?.takesNewPhotoAsExtra(usesAfterPhoto: SettingsManager.shared.useAfterPhoto) == true {
+                _ = store.addExtraPhoto(date: now, mealType: slot, imageData: imageData)
+            } else if let imageData {
                 store.addOrUpdateMeal(date: now, mealType: slot, imageData: imageData, isBefore: true, capturedAt: now)
                 // 넘겨받은 사진 한 장이 곧 한 끼다 — '먹는 중' 으로 남겨 두지 않는다(식사 시간은 재지 않는다).
                 store.recordAteAll(date: now, mealType: slot, finishedAt: nil)

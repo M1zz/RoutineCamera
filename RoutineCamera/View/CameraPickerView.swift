@@ -45,7 +45,15 @@ struct CameraPickerView: View {
 
     init(date: Date, mealType: MealType, mealStore: MealRecordStore, selectedPhotoType: Binding<MealPhotoView.PhotoType>,
          target: Target = .slot, startsInAlbum: Bool = false) {
-        self.target = target
+        // 기록하는 흐름(.slot)인데 그 기록의 식전 · 식후 칸이 이미 다 찼으면 덮어쓰지 않고 한 장 더 붙인다
+        // (간식 칸이 다 찬 날 또 간식을 찍으면 시간대 간식 사진이 바뀌었다)
+        let usesAfterPhoto = SettingsManager.shared.albumType == .diet && SettingsManager.shared.useAfterPhoto
+        if target == .slot,
+           mealStore.getMeals(for: date)[mealType]?.takesNewPhotoAsExtra(usesAfterPhoto: usesAfterPhoto) == true {
+            self.target = .extra
+        } else {
+            self.target = target
+        }
         self._selectedTab = State(initialValue: startsInAlbum ? 1 : 0)
         self._date = State(initialValue: date)
         self._mealType = State(initialValue: mealType)

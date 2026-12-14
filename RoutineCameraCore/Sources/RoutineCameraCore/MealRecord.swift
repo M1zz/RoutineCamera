@@ -131,6 +131,15 @@ public struct MealRecord: Identifiable, Codable, Sendable {
     /// 한 기록에 더 남길 수 있는 사진 수 (식전 · 식후 말고)
     public static let maxExtraPhotos = 4
 
+    /// 새로 남기는 사진(바꾸기가 아닌)을 식전 · 식후 칸 대신 "한 장 더" 로 붙여야 하는지.
+    /// 식전 · 식후 칸이 다 차 있으면 그 칸에 넣는 순간 있던 사진이 사라진다 — 간식 칸이 다 찬 날의 다음 간식,
+    /// 이미 남긴 끼니를 단축어로 또 남길 때. 식후 사진을 쓰지 않으면 식전 한 장으로 찬 것으로 본다.
+    public func takesNewPhotoAsExtra(usesAfterPhoto: Bool) -> Bool {
+        guard beforeImageData != nil else { return false }
+        if usesAfterPhoto && afterImageData == nil { return false }
+        return canAddExtraPhoto
+    }
+
     /// 사진을 한 장 더 붙일 수 있는지 — 먼저 남긴 사진이 있고, 자리가 남았을 때
     public var canAddExtraPhoto: Bool {
         (beforeImageData != nil || afterImageData != nil) && extraImageData.count < Self.maxExtraPhotos
