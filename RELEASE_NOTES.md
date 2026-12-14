@@ -1,155 +1,232 @@
 # 릴리스 노트
 
-## 2026.50.5
+## 2026.51.1
 
 ### 앱스토어 (한국어)
 
 달력에서 날짜를 눌러 놓친 끼니 사진을 남겨요
 간식을 많이 남겨도 사진이 섞이지 않아요
-먹은 양을 고르는 버튼을 더 보기 좋게 다듬었어요
 
 ### App Store (English)
 
 Tap a day to add a photo for a missed meal
 Snack photos no longer get mixed up
-Portion buttons now fit on one line
 
 ### App Store (en-GB)
 
 Tap a day to add a photo for a missed meal
 Snack photos no longer get mixed up
-Portion buttons now fit on one line
 
 ### App Store (Chinese Simplified, zh-Hans)
 
 在日历点日期，补上漏掉的餐食照片
 加餐再多，照片也不会混在一起
-“吃了多少”按钮显示得更整齐了
 
 ### App Store (Chinese Traditional, zh-Hant)
 
 在行事曆點日期，補上漏掉的餐點照片
 點心再多，照片也不會混在一起
-「吃了多少」按鈕顯示得更整齊了
 
 ### App Store (Japanese, ja)
 
 カレンダーの日付から撮り忘れた食事を追加
 間食が多くても写真が混ざりません
-食べた量のボタンが見やすくなりました
 
 ### App Store (Russian, ru)
 
 Нажмите день и добавьте фото пропущенной еды
 Фото перекусов больше не путаются
-Кнопки порции больше не рвутся
 
 ### App Store (Spanish, es)
 
 Toca un día y añade la foto que faltaba
 Las fotos de snacks ya no se mezclan
-Los botones de ración se ven enteros
 
 ### App Store (German, de)
 
 Tag antippen und verpasstes Essen nachtragen
 Snackfotos geraten nicht mehr durcheinander
-Portionsknöpfe ohne Trennstrich
 
 ### App Store (French, fr)
 
 Touchez un jour pour ajouter un repas oublié
 Les photos d'en-cas ne se mélangent plus
-Boutons de portion sans coupure
 
 ### App Store (Italian, it)
 
 Tocca un giorno e aggiungi il pasto mancato
 Le foto degli spuntini non si mescolano più
-Pulsanti porzione ora leggibili
 
 ### App Store (Portuguese Brazil, pt-BR)
 
 Toque um dia e adicione a refeição que faltou
 As fotos de lanches não se misturam mais
-Botões de porção sem cortes
 
 ### App Store (Thai, th)
 
 แตะวันที่เพื่อเพิ่มรูปมื้อที่ลืมถ่าย
 รูปของว่างไม่ปนกันแล้ว
-ปุ่มเลือกปริมาณที่กินแสดงผลเรียบร้อยขึ้น
 
 ### App Store (Vietnamese, vi)
 
 Chạm vào ngày để thêm ảnh bữa đã bỏ lỡ
 Ảnh bữa phụ không còn bị lẫn
-Nút chọn khẩu phần hiển thị gọn gàng hơn
 
 ### App Store (Czech, cs)
 
 Klepněte na den a doplňte zapomenuté jídlo
 Fotky svačin se už nepletou
-Tlačítka porce se už nedělí na dva řádky
 
 ### App Store (Danish, da)
 
 Tryk på en dag og tilføj et glemt måltid
 Snackbilleder blandes ikke længere
-Portionsknapperne deles ikke længere op
 
 ### App Store (Greek, el)
 
 Πατήστε μια μέρα και προσθέστε το γεύμα
 Οι φωτογραφίες σνακ δεν μπερδεύονται πια
-Τα κουμπιά μερίδας δεν κόβονται πια
 
 ### App Store (Finnish, fi)
 
 Napauta päivää ja lisää unohtunut ateria
 Välipalakuvat eivät enää sekoitu
-Annoskoon painikkeet eivät enää katkea
 
 ### App Store (Indonesian, id)
 
 Ketuk tanggal untuk menambah foto yang terlewat
 Foto camilan tidak lagi tertukar
-Tombol porsi kini tampil rapi
 
 ### App Store (Norwegian, nb)
 
 Trykk på en dag og legg til et glemt måltid
 Snackbilder blandes ikke lenger
-Porsjonsknappene deles ikke lenger opp
 
 ### App Store (Dutch, nl)
 
 Tik op een dag en voeg een gemiste maaltijd toe
 Snackfoto's raken niet meer door elkaar
-Portieknoppen niet meer afgebroken
 
 ### App Store (Polish, pl)
 
 Stuknij dzień i dodaj pominięty posiłek
 Zdjęcia przekąsek już się nie mieszają
-Przyciski porcji już się nie łamią
 
 ### App Store (Swedish, sv)
 
 Tryck på en dag och lägg till en missad måltid
 Snacksbilder blandas inte längre ihop
-Portionsknapparna delas inte längre upp
 
 ### App Store (Turkish, tr)
 
 Bir güne dokunup kaçan öğünün fotoğrafını ekleyin
 Atıştırmalık fotoğrafları artık karışmıyor
-Porsiyon düğmeleri artık bölünmüyor
 
 ### App Store (Arabic, ar)
 
 اضغط على يوم لإضافة صورة وجبة فاتتك
 صور الوجبات الخفيفة لم تعد تختلط
+
+## 2026.50.5
+
+### 앱스토어 (한국어)
+
+먹은 양을 고르는 버튼을 더 보기 좋게 다듬었어요
+
+### App Store (English)
+
+Portion buttons now fit on one line
+
+### App Store (en-GB)
+
+Portion buttons now fit on one line
+
+### App Store (Chinese Simplified, zh-Hans)
+
+“吃了多少”按钮显示得更整齐了
+
+### App Store (Chinese Traditional, zh-Hant)
+
+「吃了多少」按鈕顯示得更整齊了
+
+### App Store (Japanese, ja)
+
+食べた量のボタンが見やすくなりました
+
+### App Store (Russian, ru)
+
+Кнопки порции больше не рвутся
+
+### App Store (Spanish, es)
+
+Los botones de ración se ven enteros
+
+### App Store (German, de)
+
+Portionsknöpfe ohne Trennstrich
+
+### App Store (French, fr)
+
+Boutons de portion sans coupure
+
+### App Store (Italian, it)
+
+Pulsanti porzione ora leggibili
+
+### App Store (Portuguese Brazil, pt-BR)
+
+Botões de porção sem cortes
+
+### App Store (Thai, th)
+
+ปุ่มเลือกปริมาณที่กินแสดงผลเรียบร้อยขึ้น
+
+### App Store (Vietnamese, vi)
+
+Nút chọn khẩu phần hiển thị gọn gàng hơn
+
+### App Store (Czech, cs)
+
+Tlačítka porce se už nedělí na dva řádky
+
+### App Store (Danish, da)
+
+Portionsknapperne deles ikke længere op
+
+### App Store (Greek, el)
+
+Τα κουμπιά μερίδας δεν κόβονται πια
+
+### App Store (Finnish, fi)
+
+Annoskoon painikkeet eivät enää katkea
+
+### App Store (Indonesian, id)
+
+Tombol porsi kini tampil rapi
+
+### App Store (Norwegian, nb)
+
+Porsjonsknappene deles ikke lenger opp
+
+### App Store (Dutch, nl)
+
+Portieknoppen niet meer afgebroken
+
+### App Store (Polish, pl)
+
+Przyciski porcji już się nie łamią
+
+### App Store (Swedish, sv)
+
+Portionsknapparna delas inte längre upp
+
+### App Store (Turkish, tr)
+
+Porsiyon düğmeleri artık bölünmüyor
+
+### App Store (Arabic, ar)
+
 أزرار الكمية تظهر الآن كاملة دون انقسام
 
 ## 2026.50.4
