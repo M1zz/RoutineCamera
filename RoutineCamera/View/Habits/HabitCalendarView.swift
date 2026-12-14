@@ -56,6 +56,11 @@ struct HabitCalendarView: View {
             if let offset = ProcessInfo.processInfo.environment["CALENDAR_MONTH_OFFSET_FOR_TEST"].flatMap(Int.init) {
                 shiftMonth(offset)
             }
+            // CALENDAR_OPEN_DAY_FOR_TEST=2 이면 이틀 전 날을 연다
+            if let back = ProcessInfo.processInfo.environment["CALENDAR_OPEN_DAY_FOR_TEST"].flatMap(Int.init),
+               let day = calendar.date(byAdding: .day, value: -back, to: calendar.startOfDay(for: Date())) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { selectedDay = SelectedDay(date: day) }
+            }
         }
         #endif
     }
@@ -225,8 +230,8 @@ struct HabitCalendarView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        // 스탬프가 잠긴 지난 달에서는 먹은 날만 열린다 (열어도 볼 것이 없는 날은 누르지 못하게)
-        .disabled(isFuture || (!showsHabits && !ateSomething))
+        // 스탬프가 잠긴 지난 달에서도 열린다 — 사진을 남기지 못한 끼니를 그날 화면에서 바로 채울 수 있게
+        .disabled(isFuture)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(day.formatted(.dateTime.month().day().weekday(.wide)))
         .accessibilityValue(accessibilityValue(log, ateSomething: ateSomething))
@@ -382,13 +387,22 @@ struct HabitCalendarView: View {
     }
 }
 
-/// 달력에서 고른 하루: 스탬프 · 잔 수를 고치고, 그날 끼니를 얼마나 먹었는지 본다.
+/// 달력에서 고른 하루: 스탬프 · 잔 수를 고치고, 그날 끼니를 얼마나 먹었는지 보고,
+/// 사진을 아직 남기지 않은 끼니는 여기서 바로 카메라 · 사진앨범으로 채운다.
 struct HabitDayView: View {
     let date: Date
     @ObservedObject var mealStore: MealRecordStore
     /// 스탬프 · 물 · 카페인 카드를 보일지 (플러스가 아니면 지난 달에서는 끼니만 보인다)
     var showsCheckIn = true
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var settings = SettingsManager.shared
+
+    private struct AddingMeal: Identifiable {
+        let mealType: MealType
+        var id: String { mealType.rawValue }
+    }
+    @State private var addingMeal: AddingMeal?
+    @State private var addingPhotoType: MealPhotoView.PhotoType = .before
 
     private var meals: [MealRecord] {
         mealStore.dietMeals(for: date).values.filter(\.isComplete).sorted { $0.feedDate < $1.feedDate }
@@ -400,10 +414,30 @@ struct HabitDayView: View {
         return HabitStats.calorieTotal(of: Array(mealStore.dietMeals(for: date).values))
     }
 
+    /// 사진을 남길 수 있는 빈 끼니: 아침 · 점심 · 저녁, 간식을 쓰면 빈 간식 칸 하나.
+    /// 오늘은 끼니 시각이 지난 것만 (아직 오지 않은 저녁을 미리 내밀지 않는다). 운동 모드에서는 식단 기록을 만들지 않으므로 없음.
+    private var emptyMeals: [MealType] {
+        guard settings.albumType == .diet else { return [] }
+        let calendar = Calendar.current
+        let day = calendar.startOfDay(for: date)
+        let today = calendar.startOfDay(for: Date())
+        guard day <= today else { return [] }
+        let recorded = mealStore.dietMeals(for: date)
+        var candidates: [MealType] = [.breakfast, .lunch, .dinner]
+        if settings.writeSnack, let snack = MealType.snacks.first(where: { recorded[$0]?.isComplete != true }) {
+            candidates.append(snack)
+        }
+        let hour = calendar.component(.hour, from: Date())
+        return candidates.filter { type in
+            recorded[type]?.isComplete != true && (day < today || type.isSnack || type.typicalHour <= hour)
+        }
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                if showsCheckIn { DayCheckInCard(date: date, wrapsStamps: true) }
+                // 끼니가 먼저 — 날짜를 눌러 들어온 사람은 대개 그날 사진을 보거나 채우러 온다
+                if !emptyMeals.isEmpty { addPhotoSection }
 
                 if !meals.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
@@ -446,9 +480,25 @@ struct HabitDayView: View {
                     .background(Color(.secondarySystemBackground))
                     .clipShape(RoundedRectangle(cornerRadius: 16))
                 }
+
+                if showsCheckIn { DayCheckInCard(date: date, wrapsStamps: true) }
             }
             .padding(16)
         }
+        .sheet(item: $addingMeal) { meal in
+            // 지난 날은 이미 찍어 둔 사진을 고르는 일이 많아 사진앨범부터 연다
+            CameraPickerView(date: date, mealType: meal.mealType, mealStore: mealStore,
+                             selectedPhotoType: $addingPhotoType,
+                             startsInAlbum: !Calendar.current.isDateInToday(date))
+        }
+        #if DEBUG
+        // 시뮬레이터 검증용: OPEN_DAY_ADD_PHOTO_FOR_TEST=1 이면 첫 빈 끼니의 카메라 · 앨범을 바로 연다
+        .onAppear {
+            if ProcessInfo.processInfo.environment["OPEN_DAY_ADD_PHOTO_FOR_TEST"] == "1", let first = emptyMeals.first {
+                addingMeal = AddingMeal(mealType: first)
+            }
+        }
+        #endif
         .navigationTitle(date.formatted(.dateTime.month().day().weekday(.wide)))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -456,6 +506,43 @@ struct HabitDayView: View {
                 Button(String(localized: "완료"), systemImage: "checkmark") { dismiss() }
             }
         }
+    }
+
+    /// 빈 끼니마다 한 줄 — 누르면 그 날짜 · 끼니로 카메라 · 사진앨범이 열린다
+    private var addPhotoSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("사진 남기기", comment: "Section in a calendar day: meals on that day that have no photo yet, each with a button to add one")
+                .font(.body.weight(.semibold))
+            ForEach(emptyMeals, id: \.self) { type in
+                Button {
+                    addingPhotoType = .before
+                    addingMeal = AddingMeal(mealType: type)
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "camera.fill")
+                            .font(.body)
+                            .foregroundStyle(type.symbolColor)
+                            .frame(width: 56, height: 56)
+                            .background(RoundedRectangle(cornerRadius: 10).fill(Color(.tertiarySystemBackground)))
+                        Text(type.displayName)
+                            .foregroundStyle(Color.primary)
+                        Spacer()
+                        Text("사진 추가")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(Color.accentColor)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("\(type.displayName) 사진 추가", comment: "VoiceOver: add a photo for this meal (e.g. 'Lunch photo'), in a calendar day"))
+                .accessibilityAddTraits(.isButton)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }
 
