@@ -115,6 +115,16 @@ final class SubscriptionManager: ObservableObject {
     /// ⚠️ `productIDs` 에 넣지 않는다. 넣으면 선물을 산 사람 자신이 프로가 된다.
     static let giftProductID = "com.ysoup.routinecamera.gift.pro"
 
+    /// 구독 선물 — 등급(플러스 · 프로) × 기간(1개월 · 1년)마다 소모성 상품 하나. 받는 사람은 그 구독의
+    /// 무료 기간 오퍼 코드를 받는다(LeeoKit `LeeoGiftConfig.term`). 값은 같은 구독보다 20% 싸다(2026-12-15 결정).
+    /// ⚠️ 이것도 `productIDs` 에 넣지 않는다.
+    static let subscriptionGifts: [(giftID: String, grantsID: String, tier: String, term: LeeoGiftTerm)] = [
+        ("com.ysoup.routinecamera.gift.plus.monthly", plusMonthlyID, "Plus", .month),
+        ("com.ysoup.routinecamera.gift.plus.yearly", plusYearlyID, "Plus", .year),
+        ("com.ysoup.routinecamera.gift.pro.monthly", monthlySubscriptionID, "Pro", .month),
+        ("com.ysoup.routinecamera.gift.pro.yearly", yearlySubscriptionID, "Pro", .year),
+    ]
+
     /// 팁(개발자 응원하기) — 소모성 상품 셋, 작은 것부터. 기능을 열지 않는다.
     /// ⚠️ `productIDs` 에 넣지 않는다. 넣으면 팁을 낸 사람이 프로가 된다.
     static let tipProductIDs = [
@@ -153,6 +163,9 @@ final class SubscriptionManager: ObservableObject {
 
     /// 프로 선물 엔진. 받은 선물은 LeeoStore 가 권한에 합치므로 `isPro` 가 그대로 따라온다.
     var gift: LeeoGiftStore? { store.gift }
+
+    /// 모든 선물 엔진(평생 프로 + 구독 선물), Spec 에 적은 순서.
+    var gifts: [LeeoGiftStore] { store.gifts }
 
     /// 팁 엔진. 상품 로드·결제 갱신은 LeeoStore 가 맡는다.
     var tipJar: LeeoTipJar? { store.tipJar }

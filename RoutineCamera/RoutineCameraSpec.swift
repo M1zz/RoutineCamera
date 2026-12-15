@@ -51,6 +51,12 @@ enum RoutineCameraSpec: LeeoAppSpec {
                 containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
                 sellsGifts: true
             ),
+            // 구독 선물(플러스 · 프로 × 1개월 · 1년). 오퍼 코드 묶음 열쇠는 저절로 "<번들>#<구독 상품 ID>" 다.
+            moreGifts: SubscriptionManager.subscriptionGifts.map {
+                LeeoGiftConfig(productID: $0.giftID, grantsProductID: $0.grantsID,
+                               containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                               sellsGifts: true, tierName: $0.tier, term: $0.term)
+            },
             // 개발자 응원하기(팁). 소모성이고 아무것도 열지 않는다 — productIDs 에 넣지 않는다.
             tipJar: LeeoTipJarConfig(productIDs: SubscriptionManager.tipProductIDs)
         )

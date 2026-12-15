@@ -523,7 +523,7 @@ struct SettingsView: View {
             }
             // 선물하기 — 누르면 선물 화면으로 들어간다
             if let gift = subscription.gift {
-                GiftRow(gift: gift)
+                GiftRow(gift: gift, last: subscription.gifts.last ?? gift, gifts: subscription.gifts)
             }
             restoreButton
         } header: {
@@ -667,13 +667,16 @@ struct SettingsView: View {
 
 /// 설정의 선물하기 한 줄. 누르면 선물 화면(`SettingsGiftView`)으로 들어간다.
 /// ⚠️ 선물 엔진은 따로 관찰한다 — 상품은 앱이 뜬 뒤에 오는데 그 변화가 `SubscriptionManager` 로 전해지지 않는다.
+///    첫 선물과 마지막 선물을 지켜본다. 상품은 적힌 순서대로 불러오므로 마지막이 오면 다 온 것이다.
 private struct GiftRow: View {
     @ObservedObject var gift: LeeoGiftStore
+    @ObservedObject var last: LeeoGiftStore
+    let gifts: [LeeoGiftStore]
 
     var body: some View {
-        if SettingsGiftView.hasContent(gift) {
+        if SettingsGiftView.hasContent(gifts) {
             NavigationLink {
-                SettingsGiftView(gift: gift)
+                SettingsGiftView(gift: gift, gifts: gifts)
             } label: {
                 Label(String(localized: "선물하기", comment: "Settings: gift entry opening the gift page"), systemImage: "gift.fill")
             }
@@ -681,40 +684,51 @@ private struct GiftRow: View {
     }
 }
 
-/// 설정 ▸ 선물하기. 누르면 바로 프로를 선물하는 화면이다 (클립키보드와 같은 한 번 들어가기).
-/// 받는 사람은 평생 프로를 산 것과 같아진다(`RoutineCameraSpec.monetization` 의 `gift`).
+/// 설정 ▸ 선물하기. 들어가면 등급 · 기간(평생 프로, 플러스 · 프로 1개월 · 1년)을 고르고 바로 선물하는 화면이다
+/// (LeeoKit `LeeoGiftPickerView`, 클립키보드와 같은 한 번 들어가기).
 ///
 /// ⚠️ 상품이 App Store 에서 와야 보내기가 선다(`isAvailable`). 단, 이미 결제했거나 주고받은 선물이 있는 사람에게는
 ///    늘 보인다(코드를 다시 보거나 문의까지 갈 길이 있어야 한다).
 /// ⚠️ 화면 문구는 LeeoKit 카탈로그(`LeeoGiftText`)에 24개 언어로 이미 있다.
 private struct SettingsGiftView: View {
     @ObservedObject var gift: LeeoGiftStore
+    let gifts: [LeeoGiftStore]
     @State private var showSupport = false
 
-    /// 보내기 — 선물 판매가 열렸거나 보낸 · 보내는 중인 선물이 있을 때
-    private static func showsSend(_ gift: LeeoGiftStore) -> Bool {
-        gift.isAvailable || gift.pendingCount > 0 || !gift.sentGifts.isEmpty
+    /// 보낼 수 있는 선물 — 선물 판매가 열렸거나 보낸 · 보내는 중인 선물이 있는 것.
+    /// 싼 것부터: 플러스 1개월 · 1년, 프로 1개월 · 1년 · 평생. 처음 골라 둔 줄은 맨 끝(프로 평생)이다.
+    private static func senders(_ gifts: [LeeoGiftStore]) -> [LeeoGiftStore] {
+        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        func rank(_ gift: LeeoGiftStore) -> Int {
+            (gift.config.tierName == "Plus" ? 0 : 10) + (terms.firstIndex(of: gift.config.term) ?? 0)
+        }
+        return gifts
+            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
+            .sorted { rank($0) < rank($1) }
     }
     /// 받은 선물 — 받는 사람은 보낸 링크를 누르면 끝이라 따로 받는 칸이 없다.
     /// 예전 방식(선물 코드)으로 이미 받은 사람에게만 그 기록을 보여 준다.
     private static func showsRedeem(_ gift: LeeoGiftStore) -> Bool { gift.redeemed != nil }
 
     /// 설정에 선물하기 줄을 세울지
-    static func hasContent(_ gift: LeeoGiftStore) -> Bool { showsSend(gift) || showsRedeem(gift) }
+    static func hasContent(_ gifts: [LeeoGiftStore]) -> Bool {
+        !senders(gifts).isEmpty || gifts.first.map(showsRedeem) == true
+    }
 
     var body: some View {
         Group {
             // 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
-            if Self.showsSend(gift) {
-                LeeoGiftView<RoutineCameraSpec>(gift: gift, showsRedeemLink: Self.showsRedeem(gift),
-                                                onContactSupport: { showSupport = true })
-            } else {
+            let senders = Self.senders(gifts)
+            if senders.isEmpty {
                 LeeoGiftRedeemView<RoutineCameraSpec>(gift: gift, onContactSupport: { showSupport = true })
+            } else {
+                LeeoGiftPickerView<RoutineCameraSpec>(gifts: senders, showsRedeemLink: Self.showsRedeem(gift),
+                                                      onContactSupport: { showSupport = true })
             }
         }
         .sheet(isPresented: $showSupport) {
             NavigationStack {
-                LeeoFeedbackView<RoutineCameraSpec>(initialType: .bug, extraInfo: gift.supportLines,
+                LeeoFeedbackView<RoutineCameraSpec>(initialType: .bug, extraInfo: gifts.flatMap(\.supportLines),
                                                     initialCategory: .purchase)
             }
         }
