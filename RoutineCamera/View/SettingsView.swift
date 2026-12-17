@@ -614,6 +614,7 @@ struct SettingsView: View {
     @ViewBuilder private var supportSection: some View {
         Section(header: Text("지원")) {
             LeeoSupportSection<RoutineCameraSpec>()
+            LeeoShareAppLink<RoutineCameraSpec>()
             NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
         }
     }

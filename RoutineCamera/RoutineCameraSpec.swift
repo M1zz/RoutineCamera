@@ -20,6 +20,11 @@ enum RoutineCameraSpec: LeeoAppSpec {
         createsAccounts: true
     )
 
+    /// 베타 테스터 모집 — 의견을 보냈거나 10번 넘게 연 사람에게만 제안 창(한 번)과 설정의 줄이 보인다.
+    /// 링크는 App Store Connect > TestFlight > 외부 그룹 "테스터" 의 공개 링크(최대 20명)다.
+    static let beta: LeeoBetaConfig? = LeeoBetaConfig(
+        testFlightURL: URL(string: "https://testflight.apple.com/join/tB1MGgpM")!)
+
     /// 수익모델 — 기록·위젯·친구 공유·그룹 참여는 무료.
     /// 세끼 플러스(나 혼자 쓰는 기능)와 세끼 프로(플러스 전부 + 기록 꺼내 보기), 등급마다 연간·월간 구독 또는 평생.
     /// 상품 ID 는 절대 변경하지 않는다. 기능 키는 SubscriptionManager.swift 의 ProFeature 와 같다.
