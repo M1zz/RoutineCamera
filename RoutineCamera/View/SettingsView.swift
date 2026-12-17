@@ -527,7 +527,7 @@ struct SettingsView: View {
             }
             restoreButton
         } header: {
-            Text("요금제와 응원", comment: "Settings section header: plan, tip and gifts")
+            Text(LeeoTipText.planSection)
         } footer: {
             if !subscription.isPro {
                 Text("기록, 위젯, 친구와 공유, 그룹 참여는 계속 무료예요.")
