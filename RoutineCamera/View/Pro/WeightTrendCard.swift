@@ -148,7 +148,7 @@ struct WeightTrendCard: View {
     private var legend: some View {
         HStack(spacing: 14) {
             Label(String(localized: "기록한 끼니", comment: "Chart legend: meals logged that day"), systemImage: "fork.knife")
-                .foregroundStyle(.orange)
+                .foregroundStyle(Color("OrangeText"))
             Label(String(localized: "운동한 날", comment: "Chart legend: days with a workout"), systemImage: "figure.run")
                 .foregroundStyle(.green)
         }

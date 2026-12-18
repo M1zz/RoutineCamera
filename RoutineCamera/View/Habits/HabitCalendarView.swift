@@ -449,7 +449,7 @@ struct HabitDayView: View {
                             if let calorieTotal {
                                 Label(MealRecord.caloriesLabel(calorieTotal), systemImage: "flame.fill")
                                     .font(.caption.weight(.medium))
-                                    .foregroundStyle(.orange)
+                                    .foregroundStyle(Color("OrangeText"))
                             }
                         }
                         ForEach(meals) { meal in
