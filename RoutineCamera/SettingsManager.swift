@@ -74,8 +74,6 @@ class SettingsManager: ObservableObject {
     @Stored("recordPlace") var recordPlace = false
     /// 열량 적어 두기 (기본 끔 — 켠 사람만 끼니에 대략의 열량을 적는다)
     @Stored("recordCalories") var recordCalories = false
-    /// 달력 칸마다 그날 몸무게 · 열량 보기 (기본 끔, 프로)
-    @Stored("calendarShowsMetrics") var calendarShowsMetrics = false
     @Stored("writeSnack") var writeSnack = true
 
     // 사진 왼쪽 아래에 새기는 날짜 도장 (MealPhotoStamp). 기본값은 예전과 같은 모양 — 켬 · 기본 글꼴 · 시간 포함

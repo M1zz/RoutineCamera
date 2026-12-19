@@ -4,6 +4,7 @@
 //
 //  달력으로 돌아보기: 먹은 날은 그날 사진으로 채워지고, 날마다 찍은 스탬프 · 물 · 카페인을 한 달 단위로 본다.
 //  스탬프 하나를 고르면 그 스탬프를 찍은 날만 크게 보이고, 몇 번 · 며칠째인지 알려 준다.
+//  열량 · 몸무게를 고르면 날마다 그 숫자가 보이고, 아래에 그 달의 흐름이 그래프로 온다 (누구나).
 //  달력을 넘겨 먹은 사진을 보는 것은 모두 무료. 지난 달의 스탬프 · 물 · 카페인과 이어 온 날 수는 플러스(habitHistory).
 //
 
@@ -17,9 +18,15 @@ struct HabitCalendarView: View {
     @ObservedObject private var settings = SettingsManager.shared
 
     @State private var month = Calendar.current.dateInterval(of: .month, for: Date())?.start ?? Date()
-    @State private var filter: String?
+    @State private var filter: Filter?
     @State private var selectedDay: SelectedDay?
     @State private var showingPaywall = false
+
+    /// 달력에서 하나만 골라 보기
+    private enum Filter: Hashable {
+        case calories, weight, stamp(String)
+        var stampID: String? { if case .stamp(let id) = self { id } else { nil } }
+    }
 
     private struct SelectedDay: Identifiable {
         let date: Date
@@ -31,9 +38,8 @@ struct HabitCalendarView: View {
     private var historyUnlocked: Bool { subscription.allows(.habitHistory) }
     /// 이 달의 스탬프 · 물 · 카페인을 보여 줄지 — 이번 달은 누구나, 지난 달은 플러스
     private var showsHabits: Bool { historyUnlocked || month == thisMonth }
-    /// 칸마다 그날 몸무게 · 열량을 적을지 — 설정에서 켠 프로 사용자만. 스탬프 하나만 볼 때는 그 스탬프만 보인다
-    private var showsMetrics: Bool { settings.calendarShowsMetrics && subscription.allows(.weightTrend) }
-    private var cellHeight: CGFloat { showsMetrics && filter == nil ? 90 : 64 }
+    private let cellHeight: CGFloat = 64
+    private let unit = WeightUnit.current
     private var monthEnd: Date { calendar.date(byAdding: DateComponents(month: 1, day: -1), to: month) ?? month }
 
     var body: some View {
@@ -59,6 +65,12 @@ struct HabitCalendarView: View {
         .onAppear {
             if let offset = ProcessInfo.processInfo.environment["CALENDAR_MONTH_OFFSET_FOR_TEST"].flatMap(Int.init) {
                 shiftMonth(offset)
+            }
+            // CALENDAR_FILTER_FOR_TEST=weight | calories 이면 그 칩을 고른 채로 연다
+            switch ProcessInfo.processInfo.environment["CALENDAR_FILTER_FOR_TEST"] {
+            case "weight": filter = .weight
+            case "calories": filter = .calories
+            default: break
             }
             // CALENDAR_OPEN_DAY_FOR_TEST=2 이면 이틀 전 날을 연다
             if let back = ProcessInfo.processInfo.environment["CALENDAR_OPEN_DAY_FOR_TEST"].flatMap(Int.init),
@@ -102,7 +114,7 @@ struct HabitCalendarView: View {
     private func shiftMonth(_ delta: Int) {
         guard let next = calendar.date(byAdding: .month, value: delta, to: month), next <= thisMonth else { return }
         // 지난 달 스탬프가 잠겨 있으면 스탬프 하나만 보기는 풀고 넘어간다
-        if !historyUnlocked && next != thisMonth { filter = nil }
+        if !historyUnlocked && next != thisMonth && filter?.stampID != nil { filter = nil }
         withAnimation(.easeInOut(duration: 0.2)) { month = next }
     }
 
@@ -112,18 +124,25 @@ struct HabitCalendarView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 filterChip(nil, label: String(localized: "전체", comment: "Calendar filter: all stamps"))
+                // 열량은 적어 두기를 켠 사람, 몸무게는 한 번이라도 적은 사람에게만 — 안 쓰는 사람의 달력은 그대로
+                if settings.recordCalories {
+                    filterChip(.calories, label: "🔥 " + String(localized: "열량", comment: "Label: rough calories of this meal"))
+                }
+                if !habits.weightSeries.isEmpty {
+                    filterChip(.weight, label: "⚖️ " + String(localized: "몸무게", comment: "Check-in row: body weight"))
+                }
                 ForEach(habits.stamps) { stamp in
-                    filterChip(stamp.id, label: "\(stamp.symbol) \(stamp.displayName)")
+                    filterChip(.stamp(stamp.id), label: "\(stamp.symbol) \(stamp.displayName)")
                 }
             }
         }
         .scrollClipDisabled()
     }
 
-    private func filterChip(_ id: String?, label: String) -> some View {
+    private func filterChip(_ id: Filter?, label: String) -> some View {
         let selected = filter == id
         return Button {
-            if id != nil && !showsHabits { showingPaywall = true; return }
+            if id?.stampID != nil && !showsHabits { showingPaywall = true; return }
             withAnimation(.snappy(duration: 0.2)) { filter = id }
         } label: {
             Text(label)
@@ -156,7 +175,7 @@ struct HabitCalendarView: View {
 
     private var grid: some View {
         let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 7)
-        let weights = showsMetrics ? weightByDay : [:]
+        let weights = weightByDay
         return VStack(spacing: 6) {
             LazyVGrid(columns: columns, spacing: 4) {
                 ForEach(Array(weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
@@ -184,7 +203,7 @@ struct HabitCalendarView: View {
 
     /// 그날 직접 적은 열량의 합 (열량 적어 두기를 켠 사람만)
     private func calories(on day: Date) -> Int? {
-        guard showsMetrics, settings.recordCalories else { return nil }
+        guard settings.recordCalories else { return nil }
         return HabitStats.calorieTotal(of: Array(mealStore.dietMeals(for: day).values))
     }
 
@@ -197,6 +216,13 @@ struct HabitCalendarView: View {
         let shown = log.stamps.compactMap(habits.stamp(id:)).sorted { order($0) < order($1) }
         // 먹은 날은 그날 사진이 칸을 채운다 (스탬프 하나를 골라 볼 때는 그 스탬프만 보이게 사진을 뺀다)
         let cover = filter == nil ? mealStore.coverMeal(on: day) : nil
+        let stampFilter = filter?.stampID
+        // 열량 · 몸무게를 골라 볼 때 이 칸에 적을 숫자 (단위는 아래 그래프 카드에)
+        let metric: String? = switch filter {
+        case .calories?: calories.map { $0.formatted() }
+        case .weight?: kg.map { unit.display($0).formatted(.number.precision(.fractionLength(0...1))) }
+        default: nil
+        }
 
         return Button {
             selectedDay = SelectedDay(date: day)
@@ -209,11 +235,18 @@ struct HabitCalendarView: View {
                     .background(Circle().fill(isToday ? Color.accentColor : Color.clear))
                     .shadow(color: .black.opacity(cover != nil && !isToday ? 0.6 : 0), radius: 2)
 
-                if let filter {
-                    let stamped = log.stamps.contains(filter)
-                    Text(habits.stamp(id: filter)?.symbol ?? "")
+                if let stampFilter {
+                    let stamped = log.stamps.contains(stampFilter)
+                    Text(habits.stamp(id: stampFilter)?.symbol ?? "")
                         .font(.title3)
                         .opacity(stamped ? 1 : 0)
+                } else if filter != nil {
+                    Text(metric ?? " ")
+                        .font(.system(size: 13, weight: .bold).monospacedDigit())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .padding(.horizontal, 2)
+                        .frame(height: 26)
                 } else {
                     Text(shown.prefix(3).map(\.symbol).joined())
                         .font(.caption2)
@@ -227,23 +260,6 @@ struct HabitCalendarView: View {
                     }
                     .font(.system(size: 7))
                     .frame(height: 8)
-                    if showsMetrics {
-                        // 그날 몸무게와 열량 — 없는 줄은 비워 두어 칸마다 같은 자리에 온다
-                        VStack(spacing: 0) {
-                            Text(kg.map(WeightUnit.current.text) ?? " ")
-                            // 숫자만 있으면 무엇인지 모른다 — 앱의 다른 곳처럼 불꽃을 붙인다
-                            HStack(spacing: 1) {
-                                if calories != nil { Image(systemName: "flame.fill").font(.system(size: 7)) }
-                                Text(calories.map { $0.formatted() } ?? " ")
-                            }
-                        }
-                        .font(.system(size: 10, weight: .bold).monospacedDigit())
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                        .foregroundStyle(cover != nil ? Color.white : Color.primary)
-                        .shadow(color: .black.opacity(cover != nil ? 0.7 : 0), radius: 2)
-                        .padding(.horizontal, 1)
-                    }
                 }
             }
             .frame(maxWidth: .infinity, minHeight: cellHeight, alignment: .top)
@@ -252,12 +268,14 @@ struct HabitCalendarView: View {
                 if let cover, let data = cover.thumbnailImageData {
                     // 위아래를 살짝 어둡게 해 날짜와 스탬프가 사진 위에서도 읽히게 한다
                     MealThumbnail(id: cover.id, data: data, maxPixel: 200) { Color(.tertiarySystemFill) }
-                        .overlay(LinearGradient(colors: [.black.opacity(0.35), .clear, .black.opacity(showsMetrics ? 0.6 : 0.3)],
+                        .overlay(LinearGradient(colors: [.black.opacity(0.35), .clear, .black.opacity(0.3)],
                                                 startPoint: .top, endPoint: .bottom))
                 } else {
-                    (filter.map { log.stamps.contains($0) } == true
-                     ? (habits.stamp(id: filter!)?.kind.color ?? .greens).opacity(0.15)
-                     : Color.clear)
+                    if let stampFilter, log.stamps.contains(stampFilter) {
+                        (habits.stamp(id: stampFilter)?.kind.color ?? .greens).opacity(0.15)
+                    } else if metric != nil {
+                        (filter == .calories ? Color.orange : Color.accentColor).opacity(0.15)
+                    }
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: 10))
@@ -289,8 +307,12 @@ struct HabitCalendarView: View {
 
     @ViewBuilder
     private var summary: some View {
-        if let filter, let stamp = habits.stamp(id: filter) {
+        if let id = filter?.stampID, let stamp = habits.stamp(id: id) {
             stampSummary(stamp)
+        } else if filter == .weight {
+            CalendarMetricCard(metric: .weight, points: monthWeights.map { .init(day: $0.day, value: $0.kg) }, domain: monthDomain)
+        } else if filter == .calories {
+            CalendarMetricCard(metric: .calories, points: monthCalories, domain: monthDomain)
         } else {
             monthSummary
         }
@@ -339,9 +361,8 @@ struct HabitCalendarView: View {
         let monthMeals = mealsInMonth
         let portions = HabitStats.portionCounts(of: monthMeals)
         let calorieNotes = settings.recordCalories ? HabitStats.calorieNoteCount(of: monthMeals) : 0
-        // 한 달의 변화 (달력에 몸무게 · 열량 보기를 켠 사람만)
-        let monthWeights = showsMetrics ? habits.weightSeries.filter { $0.day >= month && $0.day <= monthEnd.addingTimeInterval(86_399) } : []
-        let calorieAverage = showsMetrics && settings.recordCalories ? HabitStats.calorieDayAverage(of: monthMeals, calendar: calendar) : nil
+        let monthWeights = self.monthWeights
+        let calorieAverage = settings.recordCalories ? HabitStats.calorieDayAverage(of: monthMeals, calendar: calendar) : nil
         let recordedDays = Set(monthMeals.filter(\.isComplete).map { calendar.startOfDay(for: $0.date) }).count
 
         return VStack(alignment: .leading, spacing: 12) {
@@ -410,6 +431,23 @@ struct HabitCalendarView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+
+    // MARK: - 한 달의 열량 · 몸무게
+
+    private var monthDomain: ClosedRange<Date> {
+        month...(calendar.date(byAdding: .month, value: 1, to: month) ?? monthEnd)
+    }
+
+    private var monthWeights: [WeightSeries.Point] {
+        habits.weightSeries.filter { $0.day >= month && $0.day <= monthEnd.addingTimeInterval(86_399) }
+    }
+
+    /// 열량을 적은 날마다 그날 합계
+    private var monthCalories: [CalendarMetricCard.Point] {
+        days.compactMap { $0 }.compactMap { day in
+            calories(on: day).map { .init(day: day, value: Double($0)) }
+        }
     }
 
     private var mealsInMonth: [MealRecord] {
