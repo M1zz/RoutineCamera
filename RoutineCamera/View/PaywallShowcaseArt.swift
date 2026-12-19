@@ -24,7 +24,7 @@ extension ProFeature {
     @ViewBuilder
     fileprivate var art: some View {
         switch self {
-        case .groupCreate:  GroupsArt()
+        case .groupCreate, .groupPro: GroupsArt()
         case .insights:     InsightsArt()
         case .appLock:      AppLockArt()
         case .habitHistory: HabitHistoryArt()

@@ -88,6 +88,8 @@ struct FriendGroup: Identifiable, Equatable, Codable {
     /// 예전에 만든 그룹에는 이 값이 없다 — 기존 동작(전체 공개)을 유지한다
     var visibility: GroupVisibility = .full
     var memberCount: Int = 0
+    /// 방장이 프로라 그룹 사람들도 프로인 날 (`GroupPro`)
+    var proUntil: Date?
 }
 
 struct GroupMemberInfo: Identifiable, Equatable {
@@ -600,6 +602,7 @@ extension FriendManager {
             guard !groupIds.isEmpty else {
                 groups = []
                 groupsError = nil
+                receiveGroupPro()
                 return
             }
 
@@ -622,9 +625,38 @@ extension FriendManager {
             groups = loaded.sorted { $0.createdAt > $1.createdAt }
             groupsError = nil
             Log.friends.info("내 그룹 \(self.groups.count)개")
+            receiveGroupPro()
+            await shareGroupPro()
         } catch {
             groupsError = Self.readableMessage(for: error)
             Log.friends.error("그룹 조회 실패: \(error.localizedDescription)")
+        }
+    }
+
+    /// 방장이 프로인 그룹에 있으면 나도 프로
+    private func receiveGroupPro() {
+        SubscriptionManager.shared.receiveGroupPro(
+            until: GroupPro.received(from: groups.map { ($0.ownerId, $0.proUntil) }, me: myUserId, now: Date()))
+    }
+
+    /// 내가 산 프로를 내가 만든 그룹에 나눈다. 레코드는 만든 사람만 고칠 수 있어 남이 켤 수 없다.
+    private func shareGroupPro() async {
+        guard groups.contains(where: { $0.ownerId == myUserId }) else { return }
+        await SubscriptionManager.shared.refresh()
+        let ownsPro = SubscriptionManager.shared.isTopTier
+        for (index, group) in groups.enumerated() where group.ownerId == myUserId {
+            guard let until = GroupPro.renewal(ownsPro: ownsPro, current: group.proUntil, now: Date()) else { continue }
+            do {
+                let record = try await database.record(for: CKRecord.ID(recordName: group.id))
+                record["proUntilTS"] = until.timeIntervalSince1970
+                let (results, _) = try await database.modifyRecords(
+                    saving: [record], deleting: [], savePolicy: .changedKeys, atomically: false)
+                for (_, result) in results { _ = try result.get() }
+                if groups.indices.contains(index), groups[index].id == group.id { groups[index].proUntil = until }
+            } catch {
+                // 다음에 그룹을 읽을 때 다시 적는다
+                Log.friends.error("그룹에 프로 나누기 실패: \(error.localizedDescription)")
+            }
         }
     }
 
@@ -1015,7 +1047,8 @@ extension FriendManager {
             ownerId: ownerId,
             inviteCode: inviteCode,
             createdAt: Date(timeIntervalSince1970: record["createdAtTS"] as? TimeInterval ?? 0),
-            visibility: (record["visibility"] as? String).flatMap(GroupVisibility.init(rawValue:)) ?? .full
+            visibility: (record["visibility"] as? String).flatMap(GroupVisibility.init(rawValue:)) ?? .full,
+            proUntil: (record["proUntilTS"] as? TimeInterval).map(Date.init(timeIntervalSince1970:))
         )
     }
 

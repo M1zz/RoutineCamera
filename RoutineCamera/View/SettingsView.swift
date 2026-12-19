@@ -544,6 +544,10 @@ struct SettingsView: View {
                     caption(Text(subscription.isTopTier
                                  ? String(localized: "모든 기능을 쓸 수 있어요.")
                                  : String(localized: "프로로 올리면 식사 지도, 주간 리포트, 내보내기까지 써요.")))
+                } else if subscription.hasGroupPro {
+                    Text("그룹 덕분에 프로를 쓰고 있어요")
+                        .font(.headline)
+                    caption("그룹에 있는 동안 모든 기능을 쓸 수 있어요.")
                 } else {
                     // 이름은 바로 아래 단추가 말한다 — 여기는 무엇을 얻는지만
                     caption("그룹 여러 개, 자세한 통계, Face ID 잠금, 식사 지도, 내보내기")

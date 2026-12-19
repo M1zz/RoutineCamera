@@ -177,8 +177,8 @@ struct ProToolsCard: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 16)
                 .padding(.bottom, 4)
-            ForEach(ProFeature.proFeatures, id: \.self) { feature in
-                if feature != ProFeature.proFeatures.first { Divider().padding(.leading, 52) }
+            ForEach(ProFeature.recordTools, id: \.self) { feature in
+                if feature != ProFeature.recordTools.first { Divider().padding(.leading, 52) }
                 row(feature)
             }
         }

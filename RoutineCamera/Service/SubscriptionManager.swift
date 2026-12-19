@@ -12,6 +12,7 @@
 import SwiftUI
 import Combine
 import LeeoKit
+import RoutineCameraCore
 
 /// 유료로 여는 기능. rawValue 는 RoutineCameraSpec 의 gate 키와 같다.
 /// 어느 등급이 여는지는 `plusFeatures` · `proFeatures` 한 곳에 있다.
@@ -26,6 +27,7 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
     case customStamps  // 나만의 스탬프 만들기 (기본 스탬프는 무료)
     case cutout        // 사진을 탭하면 음식만 펀칭 스티커처럼 (사용자 결정으로 플러스, 2026-12-10)
     // 프로
+    case groupPro      // 내가 만든 그룹 사람들도 프로 (사용자 결정 2026-12-19) — 규칙은 GroupPro
     case mealMap       // 찍은 곳을 지도에 모아 보기
     case weeklyReport  // 지난 주를 한 장으로 + 월요일 알림
     case pdfExport     // 기간을 골라 PDF 로 내보내기
@@ -33,7 +35,10 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
     case weightTrend   // 몸무게 흐름을 식사 · 운동과 나란히 (몸무게 적기는 무료 — 사용자 결정 2026-12-09)
 
     static let plusFeatures: [ProFeature] = [.groupCreate, .insights, .appLock, .habitHistory, .customStamps, .cutout]
-    static let proFeatures: [ProFeature] = [.mealMap, .weeklyReport, .pdfExport, .bulkSave, .weightTrend]
+    static let proFeatures: [ProFeature] = [.groupPro, .mealMap, .weeklyReport, .pdfExport, .bulkSave, .weightTrend]
+
+    /// 통계 화면의 '기록 꺼내 보기' 줄 — 프로 기능 중 열어 볼 화면이 있는 것
+    static let recordTools = proFeatures.filter { $0 != .groupPro }
 
     /// 이 기능을 여는 등급 이름 (배지 · 안내용)
     var tierName: String {
@@ -50,6 +55,7 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
         case .habitHistory: return String(localized: "지난 달 스탬프 기록을 돌아봐요")
         case .customStamps: return String(localized: "나만의 스탬프를 만들어요")
         case .cutout:       return String(localized: "음식 사진을 스티커처럼 봐요")
+        case .groupPro:     return String(localized: "그룹 사람들도 프로를 함께 써요")
         case .mealMap:      return String(localized: "어디서 먹었는지 지도로 봐요")
         case .weeklyReport: return String(localized: "지난 주를 한 장으로 받아 봐요")
         case .pdfExport:    return String(localized: "기록을 PDF로 내보내요")
@@ -66,6 +72,7 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
         case .habitHistory: return String(localized: "지난 달에 찍은 스탬프를 달력으로 보고, 스탬프마다 몇 번 찍었는지와 며칠째 이어 가는지 봐요.")
         case .customStamps: return String(localized: "기본 스탬프에 없는 음식이나 습관을 이모지와 이름으로 만들어 찍어요.")
         case .cutout:       return String(localized: "사진을 탭하면 음식만 오려 흰 테두리를 두른 스티커로 바뀌어요. 다시 탭하면 원본이에요.")
+        case .groupPro:     return String(localized: "내가 만든 그룹에 들어온 사람은 그룹에 있는 동안 모든 기능을 무료로 써요.")
         case .mealMap:      return String(localized: "찍은 곳을 남긴 기록을 지도 위에 모아 봐요.")
         case .weeklyReport: return String(localized: "월요일 아침마다 지난 주에 언제 무엇을 먹었는지 정리해 알려 드려요.")
         case .pdfExport:    return String(localized: "기간을 골라 사진, 시각, 메모를 PDF로 만들어 영양사나 트레이너에게 보내요.")
@@ -82,6 +89,7 @@ enum ProFeature: String, LeeoProFeature, CaseIterable, Identifiable {
         case .habitHistory: return "calendar"
         case .customStamps: return "seal.fill"
         case .cutout:       return "wand.and.stars"
+        case .groupPro:     return "person.2.badge.plus"
         case .mealMap:      return "map.fill"
         case .weeklyReport: return "calendar.badge.clock"
         case .pdfExport:    return "doc.richtext"
@@ -161,6 +169,18 @@ final class SubscriptionManager: ObservableObject {
     /// 가장 높은 등급(프로)인지
     var isTopTier: Bool { store.gate.isUnlocked }
 
+    /// 그룹 방장에게서 받은 프로가 언제까지인지 (없거나 지났으면 닫힘). 내 그룹 목록을 읽을 때마다 새로 정해진다.
+    /// 기기에 적어 두어 인터넷이 없어도 그날까지 열린다. 산 것이 아니므로 `isPro` · `tier` 에는 섞지 않는다.
+    @Published private(set) var groupProUntil = UserDefaults.standard.object(forKey: "groupProUntil") as? Date
+
+    var hasGroupPro: Bool { (groupProUntil ?? .distantPast) > Date() }
+
+    func receiveGroupPro(until date: Date?) {
+        guard date != groupProUntil else { return }
+        groupProUntil = date
+        UserDefaults.standard.set(date, forKey: "groupProUntil")
+    }
+
     /// 프로 선물 엔진. 받은 선물은 LeeoStore 가 권한에 합치므로 `isPro` 가 그대로 따라온다.
     var gift: LeeoGiftStore? { store.gift }
 
@@ -172,11 +192,11 @@ final class SubscriptionManager: ObservableObject {
 
     /// 개수 제한이 있는 기능 — current 는 지금까지 쓴 개수
     func evaluate(_ feature: ProFeature, current: Int = 0) -> LeeoGateDecision {
-        store.gate.evaluate(feature.rawValue, current: current)
+        hasGroupPro ? .allowed : store.gate.evaluate(feature.rawValue, current: current)
     }
 
     func allows(_ feature: ProFeature) -> Bool {
-        store.gate.allows(feature.rawValue)
+        hasGroupPro || store.gate.allows(feature.rawValue)
     }
 
     /// 하나 더 써도 되는지 (개수 제한 기능) — current 는 지금까지 쓴 개수
