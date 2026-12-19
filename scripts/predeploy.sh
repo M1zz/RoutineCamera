@@ -19,6 +19,14 @@ PROJECT="RoutineCamera.xcodeproj"
 VERSION_XCCONFIG="Config/Version.xcconfig"
 CORE_PACKAGE="RoutineCameraCore"
 
+# ── 0. iCloud 항목을 먼저 배포했는지 ──────────────────────────────────
+# 결제 화면이 "그룹 사람들도 프로" 를 약속하므로 RCGroup.proUntilTS 가 Production 에 없으면 내지 않는다.
+# 배포한 뒤 CLOUDKIT_SETUP.md 의 "출시 전에 `proUntilTS`" 줄을 "배포했다" 로 바꾸면 풀린다.
+if grep -q '출시 전에 `proUntilTS`' CLOUDKIT_SETUP.md; then
+  echo "❌ CloudKit Console 에서 RCGroup.proUntilTS 를 Production 에 먼저 배포해야 합니다 (CLOUDKIT_SETUP.md)"
+  exit 1
+fi
+
 # ── 1. 버전 소스가 한 곳인지 ────────────────────────────────────────────
 # 타겟이 둘(앱·위젯)이라 project.pbxproj 에 MARKETING_VERSION 을 다시 적으면 그쪽이
 # xcconfig 를 이긴다. 그러면 DeployBar 가 올린 버전이 조용히 무시되고, 앱과 위젯의
