@@ -125,6 +125,19 @@ final class HabitsTests: XCTestCase {
         XCTAssertNil(HabitStats.calorieTotal(of: []))
     }
 
+    func testCalories_dayAverageCountsOnlyDaysWithANote() {
+        let records = [
+            MealRecord(date: day(0), mealType: .lunch, calories: 600),
+            MealRecord(date: day(0), mealType: .dinner, calories: 1000),
+            MealRecord(date: day(1), mealType: .lunch, calories: 1201),
+            MealRecord(date: day(2), mealType: .lunch),
+        ]
+        // 1600 과 1201 의 평균 — 안 적은 날은 0 으로 치지 않는다
+        XCTAssertEqual(HabitStats.calorieDayAverage(of: records), 1401)
+        XCTAssertNil(HabitStats.calorieDayAverage(of: [MealRecord(date: day(2), mealType: .lunch)]))
+        XCTAssertNil(HabitStats.calorieDayAverage(of: []))
+    }
+
     func testCalories_roundTripAndOldRecordsStayEmpty() throws {
         let record = MealRecord(date: day(0), mealType: .lunch, calories: 650)
         let decoded = try JSONDecoder().decode(MealRecord.self, from: JSONEncoder().encode(record))

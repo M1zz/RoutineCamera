@@ -14,6 +14,7 @@ struct HabitCalendarView: View {
     @ObservedObject var mealStore: MealRecordStore
     @ObservedObject private var habits = HabitStore.shared
     @ObservedObject private var subscription = SubscriptionManager.shared
+    @ObservedObject private var settings = SettingsManager.shared
 
     @State private var month = Calendar.current.dateInterval(of: .month, for: Date())?.start ?? Date()
     @State private var filter: String?
@@ -30,6 +31,9 @@ struct HabitCalendarView: View {
     private var historyUnlocked: Bool { subscription.allows(.habitHistory) }
     /// 이 달의 스탬프 · 물 · 카페인을 보여 줄지 — 이번 달은 누구나, 지난 달은 플러스
     private var showsHabits: Bool { historyUnlocked || month == thisMonth }
+    /// 칸마다 그날 몸무게 · 열량을 적을지 — 설정에서 켠 프로 사용자만. 스탬프 하나만 볼 때는 그 스탬프만 보인다
+    private var showsMetrics: Bool { settings.calendarShowsMetrics && subscription.allows(.weightTrend) }
+    private var cellHeight: CGFloat { showsMetrics && filter == nil ? 90 : 64 }
     private var monthEnd: Date { calendar.date(byAdding: DateComponents(month: 1, day: -1), to: month) ?? month }
 
     var body: some View {
@@ -152,6 +156,7 @@ struct HabitCalendarView: View {
 
     private var grid: some View {
         let columns = Array(repeating: GridItem(.flexible(), spacing: 4), count: 7)
+        let weights = showsMetrics ? weightByDay : [:]
         return VStack(spacing: 6) {
             LazyVGrid(columns: columns, spacing: 4) {
                 ForEach(Array(weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
@@ -163,7 +168,7 @@ struct HabitCalendarView: View {
             }
             LazyVGrid(columns: columns, spacing: 4) {
                 ForEach(Array(days.enumerated()), id: \.offset) { _, day in
-                    if let day { dayCell(day) } else { Color.clear.frame(height: 64) }
+                    if let day { dayCell(day, kg: weights[DayKey.string(from: day)]) } else { Color.clear.frame(height: cellHeight) }
                 }
             }
         }
@@ -172,7 +177,19 @@ struct HabitCalendarView: View {
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
-    private func dayCell(_ day: Date) -> some View {
+    /// 날짜 키 → 그날 몸무게 (세끼에 적은 값 + 건강 앱)
+    private var weightByDay: [String: Double] {
+        Dictionary(habits.weightSeries.map { (DayKey.string(from: $0.day), $0.kg) }) { _, last in last }
+    }
+
+    /// 그날 직접 적은 열량의 합 (열량 적어 두기를 켠 사람만)
+    private func calories(on day: Date) -> Int? {
+        guard showsMetrics, settings.recordCalories else { return nil }
+        return HabitStats.calorieTotal(of: Array(mealStore.dietMeals(for: day).values))
+    }
+
+    private func dayCell(_ day: Date, kg: Double?) -> some View {
+        let calories = calories(on: day)
         let log = showsHabits ? habits.log(on: day) : DayLog()
         let isToday = calendar.isDateInToday(day)
         let isFuture = day > Date()
@@ -210,15 +227,32 @@ struct HabitCalendarView: View {
                     }
                     .font(.system(size: 7))
                     .frame(height: 8)
+                    if showsMetrics {
+                        // 그날 몸무게와 열량 — 없는 줄은 비워 두어 칸마다 같은 자리에 온다
+                        VStack(spacing: 0) {
+                            Text(kg.map(WeightUnit.current.text) ?? " ")
+                            // 숫자만 있으면 무엇인지 모른다 — 앱의 다른 곳처럼 불꽃을 붙인다
+                            HStack(spacing: 1) {
+                                if calories != nil { Image(systemName: "flame.fill").font(.system(size: 7)) }
+                                Text(calories.map { $0.formatted() } ?? " ")
+                            }
+                        }
+                        .font(.system(size: 10, weight: .bold).monospacedDigit())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .foregroundStyle(cover != nil ? Color.white : Color.primary)
+                        .shadow(color: .black.opacity(cover != nil ? 0.7 : 0), radius: 2)
+                        .padding(.horizontal, 1)
+                    }
                 }
             }
-            .frame(maxWidth: .infinity, minHeight: 64, alignment: .top)
+            .frame(maxWidth: .infinity, minHeight: cellHeight, alignment: .top)
             .padding(.top, 4)
             .background {
                 if let cover, let data = cover.thumbnailImageData {
                     // 위아래를 살짝 어둡게 해 날짜와 스탬프가 사진 위에서도 읽히게 한다
                     MealThumbnail(id: cover.id, data: data, maxPixel: 200) { Color(.tertiarySystemFill) }
-                        .overlay(LinearGradient(colors: [.black.opacity(0.35), .clear, .black.opacity(0.3)],
+                        .overlay(LinearGradient(colors: [.black.opacity(0.35), .clear, .black.opacity(showsMetrics ? 0.6 : 0.3)],
                                                 startPoint: .top, endPoint: .bottom))
                 } else {
                     (filter.map { log.stamps.contains($0) } == true
@@ -234,18 +268,20 @@ struct HabitCalendarView: View {
         .disabled(isFuture)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(day.formatted(.dateTime.month().day().weekday(.wide)))
-        .accessibilityValue(accessibilityValue(log, ateSomething: ateSomething))
+        .accessibilityValue(accessibilityValue(log, ateSomething: ateSomething, kg: kg, calories: calories))
     }
 
     private func order(_ stamp: Stamp) -> Int {
         habits.stamps.firstIndex { $0.id == stamp.id } ?? Int.max
     }
 
-    private func accessibilityValue(_ log: DayLog, ateSomething: Bool) -> String {
+    private func accessibilityValue(_ log: DayLog, ateSomething: Bool, kg: Double?, calories: Int?) -> String {
         var parts = log.stamps.compactMap(habits.stamp(id:)).map(\.displayName)
         if log.water > 0 { parts.append(String(localized: "물 \(log.water)잔", comment: "VoiceOver: glasses of water")) }
         if log.caffeine > 0 { parts.append(String(localized: "카페인 \(log.caffeine)잔", comment: "VoiceOver: caffeinated drinks")) }
         if ateSomething { parts.append(String(localized: "식사 기록 있음", comment: "VoiceOver: day has meal entries")) }
+        if let kg { parts.append(WeightUnit.current.text(kg)) }
+        if let calories { parts.append(MealRecord.caloriesLabel(calories)) }
         return parts.isEmpty ? String(localized: "기록 없음", comment: "VoiceOver: nothing recorded on this day") : parts.formatted()
     }
 
@@ -302,7 +338,10 @@ struct HabitCalendarView: View {
         let caffeineDays = monthLogs.filter { $0.caffeine > 0 }
         let monthMeals = mealsInMonth
         let portions = HabitStats.portionCounts(of: monthMeals)
-        let calorieNotes = SettingsManager.shared.recordCalories ? HabitStats.calorieNoteCount(of: monthMeals) : 0
+        let calorieNotes = settings.recordCalories ? HabitStats.calorieNoteCount(of: monthMeals) : 0
+        // 한 달의 변화 (달력에 몸무게 · 열량 보기를 켠 사람만)
+        let monthWeights = showsMetrics ? habits.weightSeries.filter { $0.day >= month && $0.day <= monthEnd.addingTimeInterval(86_399) } : []
+        let calorieAverage = showsMetrics && settings.recordCalories ? HabitStats.calorieDayAverage(of: monthMeals, calendar: calendar) : nil
         let recordedDays = Set(monthMeals.filter(\.isComplete).map { calendar.startOfDay(for: $0.date) }).count
 
         return VStack(alignment: .leading, spacing: 12) {
@@ -324,7 +363,7 @@ struct HabitCalendarView: View {
                     .font(.subheadline)
                 }
                 .buttonStyle(.plain)
-            } else if recordedDays == 0 && stampCounts.isEmpty && waterDays.isEmpty && caffeineDays.isEmpty && portions.isEmpty && calorieNotes == 0 {
+            } else if recordedDays == 0 && stampCounts.isEmpty && waterDays.isEmpty && caffeineDays.isEmpty && portions.isEmpty && calorieNotes == 0 && monthWeights.isEmpty {
                 Text("스탬프를 찍거나 물을 마실 때마다 여기에 모여요.", comment: "Calendar summary empty state")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -340,6 +379,17 @@ struct HabitCalendarView: View {
             if !caffeineDays.isEmpty {
                 statRow(String(localized: "카페인 (기록한 날 평균)", comment: "Stat: average caffeinated drinks on logged days"),
                         value: String(localized: "\(average(caffeineDays.map(\.caffeine)))잔", comment: "Number of cups/glasses"))
+            }
+            if let first = monthWeights.first, let last = monthWeights.last {
+                // 달의 첫 기록 → 마지막 기록. 한 번만 쟀으면 그 값만
+                statRow(String(localized: "몸무게", comment: "Check-in row: body weight"),
+                        value: monthWeights.count > 1
+                            ? "\(WeightUnit.current.text(first.kg)) → \(WeightUnit.current.text(last.kg))"
+                            : WeightUnit.current.text(last.kg))
+            }
+            if let calorieAverage {
+                statRow(String(localized: "열량 (적은 날 평균)", comment: "Stat: average of the daily calorie totals on days the user noted calories"),
+                        value: MealRecord.caloriesLabel(calorieAverage))
             }
             if calorieNotes > 0 {
                 statRow(String(localized: "열량을 적은 끼니", comment: "Stat: number of meals with a calorie note this month"),

@@ -77,6 +77,10 @@ extension RoutineCameraSpec {
         .init(id: "weight", status: .shipped("2026.50.2"),
               title: NSLocalizedString("몸무게를 적고 흐름을 봐요", comment: "Roadmap item: log body weight and see the trend"),
               detail: NSLocalizedString("하루 기록에 몸무게를 적고, 식사와 운동 기록과 나란히 흐름을 봐요. Apple 건강 앱과도 이어져요.", comment: "Roadmap item detail: log body weight and see the trend")),
+        // 피드백 "달력에서 섭취와 체중을 보일지 설정에서 고르고 싶다 — 전체 변화를 보기 편하게" (2026-12-19)
+        .init(id: "calendar.metrics", status: .building,
+              title: NSLocalizedString("달력에서 몸무게와 열량을 봐요", comment: "Roadmap item: show weight and calories on each calendar day"),
+              detail: NSLocalizedString("달력 칸마다 그날 적은 몸무게와 열량을 보여 줘서 한 달의 변화를 한눈에 봐요.", comment: "Settings caption / roadmap detail: show each day's noted weight and calories on the calendar")),
         // 피드백 "응원글이나 메모가 메뉴 사진과 같이 보였으면" (2026-12-09)
         .init(id: "feed.caption", status: .shipped("2026.50.2"),
               title: NSLocalizedString("사진 위에 메모와 응원을 한 줄로", comment: "Roadmap item: show a note or cheer on each meal photo"),

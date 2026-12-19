@@ -271,6 +271,14 @@ public enum HabitStats {
         return noted.isEmpty ? nil : noted.reduce(0, +)
     }
 
+    /// 열량을 적은 날들의 하루 합계 평균. 적은 날이 없으면 nil — 안 적은 날을 0 으로 치지 않는다.
+    public static func calorieDayAverage(of records: [MealRecord], calendar: Calendar = .current) -> Int? {
+        let totals = Dictionary(grouping: records.filter { $0.calories != nil }) { calendar.startOfDay(for: $0.date) }
+            .values.compactMap(calorieTotal(of:))
+        guard !totals.isEmpty else { return nil }
+        return Int((Double(totals.reduce(0, +)) / Double(totals.count)).rounded())
+    }
+
     /// 기간 안 끼니들의 먹은 양 비율 — 양을 남긴 끼니만 센다.
     public static func portionCounts(of records: [MealRecord]) -> [MealPortion: Int] {
         records.reduce(into: [:]) { counts, record in

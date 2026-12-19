@@ -244,6 +244,7 @@ struct SettingsView: View {
                 homeStickerToggle
                 Toggle("열량 적어 두기", isOn: $settingsManager.recordCalories)
                 caption("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 적은 열량은 하루씩 더해 보여 주고, 목표는 세지 않아요.")
+                calendarMetricsToggle
                 if settingsManager.useAfterPhoto {
                     Toggle("식후 사진 알림 표시", isOn: $settingsManager.showRemainingPhotoCount)
                 }
@@ -266,6 +267,22 @@ struct SettingsView: View {
             }
         ))
         caption("홈에서 음식만 오려 흰 테두리를 두른 스티커로 보여요. 원본 사진은 그대로 남아요.")
+    }
+
+    /// 달력 칸에 몸무게 · 열량 — 프로가 아니면 켜려 할 때 페이월
+    @ViewBuilder private var calendarMetricsToggle: some View {
+        Toggle("달력에 몸무게 · 열량 보기", isOn: Binding(
+            get: { settingsManager.calendarShowsMetrics && subscription.allows(.weightTrend) },
+            set: { on in
+                if on && !subscription.allows(.weightTrend) {
+                    paywallLead = .weightTrend
+                    showingPaywall = true
+                } else {
+                    settingsManager.calendarShowsMetrics = on
+                }
+            }
+        ))
+        caption("달력 칸마다 그날 적은 몸무게와 열량을 보여 줘서 한 달의 변화를 한눈에 봐요.")
     }
 
     // MARK: - 챙길 식사
