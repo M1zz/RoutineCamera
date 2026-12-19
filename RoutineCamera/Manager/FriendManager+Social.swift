@@ -89,7 +89,7 @@ struct FriendGroup: Identifiable, Equatable, Codable {
     var visibility: GroupVisibility = .full
     var memberCount: Int = 0
     /// 방장이 프로라 그룹 사람들도 프로인 날 (`GroupPro`)
-    var proUntil: Date?
+    var ownerProUntil: Date?
 }
 
 struct GroupMemberInfo: Identifiable, Equatable {
@@ -607,12 +607,20 @@ extension FriendManager {
             }
 
             let results = try await database.records(for: groupIds.map { CKRecord.ID(recordName: $0) })
+            let found = results.values.compactMap { (try? $0.get()).flatMap(Self.parseGroup) }
+            let owners = found.isEmpty ? [:] : try await database.records(for: found.map {
+                CKRecord.ID(recordName: Self.groupMemberName(groupId: $0.id, userId: $0.ownerId))
+            })
 
             var loaded: [FriendGroup] = []
             for groupId in groupIds {
                 switch results[CKRecord.ID(recordName: groupId)] {
                 case .success(let record):
-                    if let group = Self.parseGroup(record) { loaded.append(group) }
+                    if var group = Self.parseGroup(record) {
+                        let owner = owners[CKRecord.ID(recordName: Self.groupMemberName(groupId: groupId, userId: group.ownerId))]
+                        group.ownerProUntil = (try? owner?.get()).flatMap(Self.proUntil)
+                        loaded.append(group)
+                    }
                 default:
                     // 방장이 없앤 그룹 — 남아 있는 내 멤버 레코드를 정리
                     _ = try? await database.deleteRecord(
@@ -626,7 +634,7 @@ extension FriendManager {
             groupsError = nil
             Log.friends.info("내 그룹 \(self.groups.count)개")
             receiveGroupPro()
-            await shareGroupPro()
+            await shareMyPro(memberRecords)
         } catch {
             groupsError = Self.readableMessage(for: error)
             Log.friends.error("그룹 조회 실패: \(error.localizedDescription)")
@@ -636,28 +644,46 @@ extension FriendManager {
     /// 방장이 프로인 그룹에 있으면 나도 프로
     private func receiveGroupPro() {
         SubscriptionManager.shared.receiveGroupPro(
-            until: GroupPro.received(from: groups.map { ($0.ownerId, $0.proUntil) }, me: myUserId, now: Date()))
+            until: GroupPro.received(from: groups.map { ($0.ownerId, $0.ownerProUntil) }, me: myUserId, now: Date()))
     }
 
-    /// 내가 산 프로를 내가 만든 그룹에 나눈다. 레코드는 만든 사람만 고칠 수 있어 남이 켤 수 없다.
-    private func shareGroupPro() async {
-        guard groups.contains(where: { $0.ownerId == myUserId }) else { return }
+    /// 내가 직접 가진 프로를 내 멤버 기록에 적는다. 방장 것은 그룹 사람들에게 프로를 열고(`GroupPro.received`),
+    /// 누구 것이든 그룹 인원 한도를 셀 때 쓴다(`GroupPro.capacity`). 기록은 본인만 고칠 수 있어 남이 켤 수 없다.
+    private func shareMyPro(_ memberships: [CKRecord]) async {
         await SubscriptionManager.shared.refresh()
         let ownsPro = SubscriptionManager.shared.isTopTier
-        for (index, group) in groups.enumerated() where group.ownerId == myUserId {
-            guard let until = GroupPro.renewal(ownsPro: ownsPro, current: group.proUntil, now: Date()) else { continue }
-            do {
-                let record = try await database.record(for: CKRecord.ID(recordName: group.id))
-                record["proUntilTS"] = until.timeIntervalSince1970
-                let (results, _) = try await database.modifyRecords(
-                    saving: [record], deleting: [], savePolicy: .changedKeys, atomically: false)
-                for (_, result) in results { _ = try result.get() }
-                if groups.indices.contains(index), groups[index].id == group.id { groups[index].proUntil = until }
-            } catch {
-                // 다음에 그룹을 읽을 때 다시 적는다
-                Log.friends.error("그룹에 프로 나누기 실패: \(error.localizedDescription)")
-            }
+        let renewed = memberships.filter { record in
+            guard let until = GroupPro.renewal(ownsPro: ownsPro, current: Self.proUntil(record), now: Date()) else { return false }
+            record["proUntilTS"] = until.timeIntervalSince1970
+            return true
         }
+        guard !renewed.isEmpty else { return }
+        do {
+            let (results, _) = try await database.modifyRecords(
+                saving: renewed, deleting: [], savePolicy: .changedKeys, atomically: false)
+            for (_, result) in results { _ = try result.get() }
+        } catch {
+            // 다음에 그룹을 읽을 때 다시 적는다
+            Log.friends.error("멤버 기록에 프로 적기 실패: \(error.localizedDescription)")
+        }
+    }
+
+    private static func proUntil(_ record: CKRecord) -> Date? {
+        (record["proUntilTS"] as? TimeInterval).map(Date.init(timeIntervalSince1970:))
+    }
+
+    /// 자리가 없으면 왜 없는지 말하며 막는다. 이미 들어와 있는 사람은 건드리지 않는다.
+    private func checkRoom(in group: FriendGroup) async throws {
+        let others = try await fetchAll(query: CKQuery(recordType: Self.groupMemberRecordType,
+                                                       predicate: NSPredicate(format: "groupId == %@", group.id)))
+            .filter { $0["userId"] as? String != myUserId }
+        let pros = others.filter { GroupPro.isLive(Self.proUntil($0), now: Date()) }.count
+            + (SubscriptionManager.shared.isTopTier ? 1 : 0)
+        guard others.count >= GroupPro.capacity(proCount: pros) else { return }
+        let message = others.count >= GroupPro.largeCapacity
+            ? String(localized: "그룹이 가득 찼어요. 한 그룹에는 10명까지 들어올 수 있어요.")
+            : String(localized: "그룹이 가득 찼어요. 6명까지 들어올 수 있고, 프로를 쓰는 사람이 2명이면 10명까지 늘어나요.")
+        throw NSError(domain: "FriendManager", code: -10, userInfo: [NSLocalizedDescriptionKey: message])
     }
 
     /// 그룹 만들기 (만든 사람이 방장, 초대 코드 자동 발급)
@@ -754,6 +780,7 @@ extension FriendManager {
                               userInfo: [NSLocalizedDescriptionKey: String(localized: "이미 참여 중인 그룹입니다.", comment: "Error: already in group")])
             }
 
+            try await checkRoom(in: group)
             try await saveMyMembership(groupId: group.id)
             await loadMyGroups()
 
@@ -1047,8 +1074,7 @@ extension FriendManager {
             ownerId: ownerId,
             inviteCode: inviteCode,
             createdAt: Date(timeIntervalSince1970: record["createdAtTS"] as? TimeInterval ?? 0),
-            visibility: (record["visibility"] as? String).flatMap(GroupVisibility.init(rawValue:)) ?? .full,
-            proUntil: (record["proUntilTS"] as? TimeInterval).map(Date.init(timeIntervalSince1970:))
+            visibility: (record["visibility"] as? String).flatMap(GroupVisibility.init(rawValue:)) ?? .full
         )
     }
 

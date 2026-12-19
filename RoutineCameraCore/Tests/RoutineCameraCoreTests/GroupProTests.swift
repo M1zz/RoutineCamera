@@ -28,6 +28,19 @@ final class GroupProTests: XCTestCase {
         XCTAssertNil(GroupPro.received(from: [("me", days(20))], me: "me", now: now))
     }
 
+    func testGroupGrowsToTenOnlyWithTwoPros() {
+        XCTAssertEqual(GroupPro.capacity(proCount: 0), 6)
+        XCTAssertEqual(GroupPro.capacity(proCount: 1), 6)
+        XCTAssertEqual(GroupPro.capacity(proCount: 2), 10)
+        XCTAssertEqual(GroupPro.capacity(proCount: 5), 10)
+    }
+
+    func testExpiredProDoesNotCount() {
+        XCTAssertTrue(GroupPro.isLive(days(1), now: now))
+        XCTAssertFalse(GroupPro.isLive(days(-1), now: now))
+        XCTAssertFalse(GroupPro.isLive(nil, now: now))
+    }
+
     func testFarFutureDateIsTrustedOnlyForOneSpan() {
         XCTAssertEqual(GroupPro.received(from: [("a", days(9999))], me: "me", now: now), days(30))
     }

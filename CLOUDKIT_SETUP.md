@@ -17,8 +17,8 @@
 | `Meal` | `meal_<userId>_<yyyy-MM-dd>_<끼니키>` (운동은 `_ex` 접미사) | `ownerId`(쿼리 대상), `dateString`, `mealType`, `memo`, `beforeImage`/`afterImage`(**CKAsset**), `timestamp` | 공유 식단 (ID로 직접 조회 — 인덱스 불필요) |
 | `Feedback` | 자동 UUID | `recipientId`·`authorId`·`dateString`·`mealType`(쿼리 대상), `authorNickname`, `content`, `createdAtTS` | 피드백/콕 찌르기 |
 | `FriendLink` | `link_<내ID>_<상대ID>` | `ownerId`·`otherId`(쿼리 대상), `ownerCode`, `otherCode`, `ownerNickname`, `otherNickname`, `state`, `isLegacy`, `createdAtTS` | 친구 요청/수락 (양쪽 링크가 있으면 친구) |
-| `RCGroup` | `group_<uuid>` | `inviteCode`·`ownerId`(쿼리 대상), `name`, `visibility`, `proUntilTS`, `createdAtTS` | 그룹 |
-| `GroupMember` | `member_<그룹ID>_<내ID>` | `groupId`·`userId`(쿼리 대상), `nickname`, `joinedAtTS` | 그룹 가입 (셀프 등록) |
+| `RCGroup` | `group_<uuid>` | `inviteCode`·`ownerId`(쿼리 대상), `name`, `visibility`, `createdAtTS` | 그룹 |
+| `GroupMember` | `member_<그룹ID>_<내ID>` | `groupId`·`userId`(쿼리 대상), `nickname`, `proUntilTS`, `joinedAtTS` | 그룹 가입 (셀프 등록) |
 
 ### 친구 관계 (요청 → 수락)
 
@@ -58,11 +58,13 @@
 >
 > ✅ 2026-12-09: `RCGroup.visibility`(String, 인덱스 없음)를 Production 에 배포했다. 위 대비 코드는 그대로 둔다.
 
-**방장이 프로면 그룹 사람들도 프로 (`RCGroup.proUntilTS`, Double, 인덱스 없음)** — 2026-12-19
+**그룹과 프로 (`GroupMember.proUntilTS`, Double, 인덱스 없음)** — 2026-12-19
 
-- 방장 앱이 그룹을 읽을 때 30일 뒤 날짜를 적고, 23일 아래로 남으면 다시 늘린다. 멤버 앱은 날짜만 읽는다.
-- 방장이 프로를 그만두면 더 늘리지 않아 늦어도 30일 안에 닫힌다. 그룹을 나가면 바로 닫힌다.
-- 받은 프로는 다른 그룹으로 다시 나눠지지 않는다. 규칙과 시험은 `RoutineCameraCore.GroupPro`.
+- 프로를 직접 가진 사람의 앱이 자기 멤버 기록에 30일 뒤 날짜를 적고, 23일 아래로 남으면 다시 늘린다.
+- **방장**의 날짜가 살아 있으면 그룹 사람들도 프로다. 그만두면 늦어도 30일 안에, 그룹을 나가면 바로 닫힌다.
+- 그룹은 방장 포함 **6명까지**. 프로를 직접 가진 사람이 둘 이상이면 **10명까지**, 거기가 끝이다. 들어올 때만 막고,
+  이미 들어온 사람은 내보내지 않는다(한도가 생기기 전의 큰 그룹, 프로가 줄어든 그룹).
+- 받은 프로는 인원 셈에도, 다른 그룹에도 쓰이지 않는다. 규칙과 시험은 `RoutineCameraCore.GroupPro`.
 
 > ⚠️ 출시 전에 `proUntilTS` 를 **Production 스키마에 배포해야** 한다. 배포 전에는 적기가 실패하고 멤버에게 열리지 않을 뿐, 다른 것은 그대로다.
 

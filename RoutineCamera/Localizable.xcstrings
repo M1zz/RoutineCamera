@@ -177242,6 +177242,314 @@
           }
         }
       }
+    },
+    "그룹이 가득 찼어요. 6명까지 들어올 수 있고, 프로를 쓰는 사람이 2명이면 10명까지 늘어나요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المجموعة ممتلئة. تتسع لما يصل إلى 6 أشخاص، أو 10 إذا كان لدى اثنين منهم Pro."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skupina je plná. Vejde se do ní 6 lidí, a když mají dva z nich Pro, až 10."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppen er fuld. Der er plads til 6 personer, eller 10 når 2 af dem har Pro."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Gruppe ist voll. Bis zu 6 Personen passen hinein, mit 2 Pro-Mitgliedern bis zu 10."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η ομάδα είναι πλήρης. Χωράει έως 6 άτομα ή έως 10 όταν 2 από αυτά έχουν Pro."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This group is full. A group holds up to 6 people, or up to 10 when 2 of them have Pro."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This group is full. A group holds up to 6 people, or up to 10 when 2 of them have Pro."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El grupo está lleno. Caben hasta 6 personas, o hasta 10 si 2 de ellas tienen Pro."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ryhmä on täynnä. Ryhmään mahtuu 6 henkilöä tai 10, kun kahdella heistä on Pro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce groupe est complet. Il accueille jusqu’à 6 personnes, ou 10 si 2 d’entre elles ont Pro."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grup sudah penuh. Grup memuat hingga 6 orang, atau 10 orang jika 2 di antaranya memakai Pro."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il gruppo è al completo. Può avere fino a 6 persone, o 10 se 2 di loro hanno Pro."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グループが満員です。参加できるのは6人まで、Proの人が2人いれば10人までです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그룹이 가득 찼어요. 6명까지 들어올 수 있고, 프로를 쓰는 사람이 2명이면 10명까지 늘어나요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppen er full. Det er plass til 6 personer, eller 10 når 2 av dem har Pro."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De groep is vol. Er passen 6 mensen in, of 10 als 2 van hen Pro hebben."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupa jest pełna. Mieści do 6 osób, a gdy 2 z nich mają Pro, do 10."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O grupo está cheio. Cabem até 6 pessoas, ou até 10 quando 2 delas têm o Pro."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В группе нет мест. Можно собрать до 6 человек, а если Pro есть у двоих — до 10."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppen är full. Den rymmer 6 personer, eller 10 när 2 av dem har Pro."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กลุ่มเต็มแล้ว เข้าได้สูงสุด 6 คน และเพิ่มเป็น 10 คนเมื่อมีคนใช้โปร 2 คน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grup dolu. Bir grupta en fazla 6 kişi olabilir; 2 kişi Pro kullanıyorsa bu sayı 10'a çıkar."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhóm đã đầy. Mỗi nhóm có tối đa 6 người, hoặc 10 người khi có 2 người dùng Pro."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "群组已满。每个群组最多 6 人；有 2 人使用 Pro 时，最多可达 10 人。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "群組已滿。每個群組最多 6 人；有 2 人使用 Pro 時，最多可達 10 人。"
+          }
+        }
+      }
+    },
+    "그룹이 가득 찼어요. 한 그룹에는 10명까지 들어올 수 있어요." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المجموعة ممتلئة. تتسع لما يصل إلى 10 أشخاص."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skupina je plná. Vejde se do ní nejvýš 10 lidí."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppen er fuld. Der er plads til 10 personer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Gruppe ist voll. Bis zu 10 Personen passen hinein."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η ομάδα είναι πλήρης. Χωράει έως 10 άτομα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This group is full. A group holds up to 10 people."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This group is full. A group holds up to 10 people."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El grupo está lleno. Caben hasta 10 personas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ryhmä on täynnä. Ryhmään mahtuu enintään 10 henkilöä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce groupe est complet. Il accueille jusqu’à 10 personnes."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grup sudah penuh. Satu grup memuat hingga 10 orang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il gruppo è al completo. Può avere fino a 10 persone."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グループが満員です。1つのグループに参加できるのは10人までです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그룹이 가득 찼어요. 한 그룹에는 10명까지 들어올 수 있어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppen er full. Det er plass til 10 personer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De groep is vol. Er passen maximaal 10 mensen in."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupa jest pełna. Mieści do 10 osób."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O grupo está cheio. Cabem até 10 pessoas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В группе нет мест. Можно собрать до 10 человек."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppen är full. Den rymmer högst 10 personer."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กลุ่มเต็มแล้ว หนึ่งกลุ่มเข้าได้สูงสุด 10 คน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grup dolu. Bir grupta en fazla 10 kişi olabilir."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhóm đã đầy. Mỗi nhóm có tối đa 10 người."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "群组已满。每个群组最多 10 人。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "群組已滿。每個群組最多 10 人。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"
