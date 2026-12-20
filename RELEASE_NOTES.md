@@ -1,5 +1,182 @@
 # 릴리스 노트
 
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+초대 링크를 누르면 앱 없이도 누가 불렀는지 보여요
+달력에서 열량과 몸무게를 골라 볼 수 있어요
+방장이 Pro면 그룹 모두 Pro 기능을 써요
+그룹은 6명까지, Pro가 둘이면 10명까지 모여요
+
+### App Store (en)
+
+Open an invite link to see who invited you, no app needed
+See calories and weight right on the calendar
+If the group owner has Pro, everyone gets Pro
+Groups hold 6 people, or 10 with two Pro members
+
+### App Store (en-GB)
+
+Open an invite link to see who invited you, no app needed
+See calories and weight right on the calendar
+If the group owner has Pro, everyone gets Pro
+Groups hold 6 people, or 10 with two Pro members
+
+### App Store (zh-Hans)
+
+点开邀请链接，没有应用也能看到是谁邀请你
+可以在日历里查看热量和体重
+群主有 Pro，全组都能用 Pro 功能
+小组最多 6 人，有两位 Pro 时最多 10 人
+
+### App Store (zh-Hant)
+
+點開邀請連結，沒有 App 也能看到是誰邀請你
+可以在月曆裡查看熱量和體重
+群主有 Pro，全組都能用 Pro 功能
+群組最多 6 人，有兩位 Pro 時最多 10 人
+
+### App Store (ja)
+
+招待リンクからアプリなしで誰の招待か見られます
+カレンダーでカロリーと体重を選んで見られます
+グループの作成者がProなら全員Proを使えます
+グループは6人まで、Proが2人いれば10人まで
+
+### App Store (ru)
+
+По ссылке видно, кто вас пригласил, даже без приложения
+Калории и вес теперь видны в календаре
+Если у создателя группы есть Pro, он есть у всех
+В группе до 6 человек, с двумя Pro до 10
+
+### App Store (es)
+
+El enlace muestra quién te invita, incluso sin la app
+Mira calorías y peso en el calendario
+Si quien creó el grupo tiene Pro, todos lo tienen
+Grupos de 6 personas, o 10 con dos Pro
+
+### App Store (de)
+
+Einladungslinks zeigen auch ohne App, wer einlädt
+Kalorien und Gewicht direkt im Kalender sehen
+Hat die Gruppenleitung Pro, haben es alle
+Gruppen bis 6 Personen, mit zwei Pro bis 10
+
+### App Store (fr)
+
+Le lien montre qui vous invite, même sans l'app
+Voyez calories et poids dans le calendrier
+Si le créateur du groupe a Pro, tous l'ont
+Groupes de 6 personnes, ou 10 avec deux Pro
+
+### App Store (it)
+
+Il link mostra chi ti invita, anche senza app
+Vedi calorie e peso nel calendario
+Se chi guida il gruppo ha Pro, lo hanno tutti
+Gruppi fino a 6 persone, 10 con due Pro
+
+### App Store (pt-BR)
+
+O link mostra quem convidou você, mesmo sem o app
+Veja calorias e peso no calendário
+Se o dono do grupo tem Pro, todos têm
+Grupos de até 6 pessoas, ou 10 com dois Pro
+
+### App Store (th)
+
+แตะลิงก์เชิญแล้วเห็นว่าใครชวน โดยไม่ต้องมีแอป
+ดูแคลอรีและน้ำหนักได้ในปฏิทิน
+ถ้าเจ้าของกลุ่มมี Pro ทุกคนใช้ Pro ได้
+กลุ่มละ 6 คน หรือ 10 คนเมื่อมี Pro สองคน
+
+### App Store (vi)
+
+Mở liên kết mời là biết ai mời, không cần ứng dụng
+Xem calo và cân nặng ngay trên lịch
+Chủ nhóm có Pro thì cả nhóm dùng Pro
+Nhóm tối đa 6 người, có hai Pro thì 10 người
+
+### App Store (cs)
+
+Odkaz ukáže, kdo vás zve, i bez aplikace
+Kalorie a váha přímo v kalendáři
+Má-li zakladatel skupiny Pro, mají ho všichni
+Skupiny až 6 lidí, se dvěma Pro až 10
+
+### App Store (da)
+
+Invitationslinket viser hvem der inviterer, også uden appen
+Se kalorier og vægt i kalenderen
+Har gruppens ejer Pro, får alle Pro
+Grupper på 6 personer, eller 10 med to Pro
+
+### App Store (el)
+
+Ο σύνδεσμος δείχνει ποιος σας καλεί, και χωρίς εφαρμογή
+Δείτε θερμίδες και βάρος στο ημερολόγιο
+Αν ο δημιουργός της ομάδας έχει Pro, έχουν όλοι
+Ομάδες έως 6 άτομα, ή 10 με δύο Pro
+
+### App Store (fi)
+
+Kutsulinkki näyttää kutsujan myös ilman sovellusta
+Näe kalorit ja paino kalenterissa
+Jos ryhmän perustajalla on Pro, se on kaikilla
+Ryhmässä 6 henkeä, tai 10 kahden Pron kanssa
+
+### App Store (id)
+
+Tautan undangan menampilkan pengundang, tanpa aplikasi
+Lihat kalori dan berat badan di kalender
+Jika ketua grup punya Pro, semua ikut Pro
+Grup hingga 6 orang, atau 10 dengan dua Pro
+
+### App Store (nb)
+
+Invitasjonslenken viser hvem som inviterer, også uten appen
+Se kalorier og vekt i kalenderen
+Har gruppeeieren Pro, får alle Pro
+Grupper på 6 personer, eller 10 med to Pro
+
+### App Store (nl)
+
+De uitnodigingslink toont wie je uitnodigt, ook zonder app
+Bekijk calorieën en gewicht in de kalender
+Heeft de groepsmaker Pro, dan heeft iedereen het
+Groepen tot 6 personen, of 10 met twee Pro
+
+### App Store (pl)
+
+Link pokazuje, kto zaprasza, nawet bez aplikacji
+Kalorie i waga widoczne w kalendarzu
+Gdy założyciel grupy ma Pro, mają je wszyscy
+Grupy do 6 osób, a z dwoma Pro do 10
+
+### App Store (sv)
+
+Inbjudningslänken visar vem som bjudit in, även utan appen
+Se kalorier och vikt i kalendern
+Har gruppens ägare Pro får alla Pro
+Grupper på 6 personer, eller 10 med två Pro
+
+### App Store (tr)
+
+Davet bağlantısı, uygulama olmadan da davet edeni gösterir
+Kalori ve kiloyu takvimde görün
+Grup sahibinde Pro varsa herkes Pro kullanır
+Gruplar 6 kişilik, iki Pro ile 10 kişilik
+
+### App Store (ar)
+
+رابط الدعوة يعرض من دعاك حتى دون التطبيق
+شاهد السعرات والوزن في التقويم
+إذا كان لدى منشئ المجموعة Pro حصل عليه الجميع
+المجموعة حتى 6 أشخاص أو 10 مع عضوين Pro
+
 ## 2026.51.2
 
 ### 앱스토어 (한국어)
