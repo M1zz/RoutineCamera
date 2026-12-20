@@ -44,35 +44,35 @@ Groups hold 6 people, or 10 with two Pro members
 グループの作成者がProなら全員Proを使えます
 グループは6人まで、Proが2人いれば10人まで
 
-### App Store (ru)
+### App Store (Russian)
 
 По ссылке видно, кто вас пригласил, даже без приложения
 Калории и вес теперь видны в календаре
 Если у создателя группы есть Pro, он есть у всех
 В группе до 6 человек, с двумя Pro до 10
 
-### App Store (es)
+### App Store (Spanish)
 
 El enlace muestra quién te invita, incluso sin la app
 Mira calorías y peso en el calendario
 Si quien creó el grupo tiene Pro, todos lo tienen
 Grupos de 6 personas, o 10 con dos Pro
 
-### App Store (de)
+### App Store (German)
 
 Einladungslinks zeigen auch ohne App, wer einlädt
 Kalorien und Gewicht direkt im Kalender sehen
 Hat die Gruppenleitung Pro, haben es alle
 Gruppen bis 6 Personen, mit zwei Pro bis 10
 
-### App Store (fr)
+### App Store (French)
 
 Le lien montre qui vous invite, même sans l'app
 Voyez calories et poids dans le calendrier
 Si le créateur du groupe a Pro, tous l'ont
 Groupes de 6 personnes, ou 10 avec deux Pro
 
-### App Store (it)
+### App Store (Italian)
 
 Il link mostra chi ti invita, anche senza app
 Vedi calorie e peso nel calendario
@@ -86,91 +86,91 @@ Veja calorias e peso no calendário
 Se o dono do grupo tem Pro, todos têm
 Grupos de até 6 pessoas, ou 10 com dois Pro
 
-### App Store (th)
+### App Store (Thai)
 
 แตะลิงก์เชิญแล้วเห็นว่าใครชวน โดยไม่ต้องมีแอป
 ดูแคลอรีและน้ำหนักได้ในปฏิทิน
 ถ้าเจ้าของกลุ่มมี Pro ทุกคนใช้ Pro ได้
 กลุ่มละ 6 คน หรือ 10 คนเมื่อมี Pro สองคน
 
-### App Store (vi)
+### App Store (Vietnamese)
 
 Mở liên kết mời là biết ai mời, không cần ứng dụng
 Xem calo và cân nặng ngay trên lịch
 Chủ nhóm có Pro thì cả nhóm dùng Pro
 Nhóm tối đa 6 người, có hai Pro thì 10 người
 
-### App Store (cs)
+### App Store (Czech)
 
 Odkaz ukáže, kdo vás zve, i bez aplikace
 Kalorie a váha přímo v kalendáři
 Má-li zakladatel skupiny Pro, mají ho všichni
 Skupiny až 6 lidí, se dvěma Pro až 10
 
-### App Store (da)
+### App Store (Danish)
 
 Invitationslinket viser hvem der inviterer, også uden appen
 Se kalorier og vægt i kalenderen
 Har gruppens ejer Pro, får alle Pro
 Grupper på 6 personer, eller 10 med to Pro
 
-### App Store (el)
+### App Store (Greek)
 
 Ο σύνδεσμος δείχνει ποιος σας καλεί, και χωρίς εφαρμογή
 Δείτε θερμίδες και βάρος στο ημερολόγιο
 Αν ο δημιουργός της ομάδας έχει Pro, έχουν όλοι
 Ομάδες έως 6 άτομα, ή 10 με δύο Pro
 
-### App Store (fi)
+### App Store (Finnish)
 
 Kutsulinkki näyttää kutsujan myös ilman sovellusta
 Näe kalorit ja paino kalenterissa
 Jos ryhmän perustajalla on Pro, se on kaikilla
 Ryhmässä 6 henkeä, tai 10 kahden Pron kanssa
 
-### App Store (id)
+### App Store (Indonesian)
 
 Tautan undangan menampilkan pengundang, tanpa aplikasi
 Lihat kalori dan berat badan di kalender
 Jika ketua grup punya Pro, semua ikut Pro
 Grup hingga 6 orang, atau 10 dengan dua Pro
 
-### App Store (nb)
+### App Store (Norwegian Bokmål)
 
 Invitasjonslenken viser hvem som inviterer, også uten appen
 Se kalorier og vekt i kalenderen
 Har gruppeeieren Pro, får alle Pro
 Grupper på 6 personer, eller 10 med to Pro
 
-### App Store (nl)
+### App Store (Dutch)
 
 De uitnodigingslink toont wie je uitnodigt, ook zonder app
 Bekijk calorieën en gewicht in de kalender
 Heeft de groepsmaker Pro, dan heeft iedereen het
 Groepen tot 6 personen, of 10 met twee Pro
 
-### App Store (pl)
+### App Store (Polish)
 
 Link pokazuje, kto zaprasza, nawet bez aplikacji
 Kalorie i waga widoczne w kalendarzu
 Gdy założyciel grupy ma Pro, mają je wszyscy
 Grupy do 6 osób, a z dwoma Pro do 10
 
-### App Store (sv)
+### App Store (Swedish)
 
 Inbjudningslänken visar vem som bjudit in, även utan appen
 Se kalorier och vikt i kalendern
 Har gruppens ägare Pro får alla Pro
 Grupper på 6 personer, eller 10 med två Pro
 
-### App Store (tr)
+### App Store (Turkish)
 
 Davet bağlantısı, uygulama olmadan da davet edeni gösterir
 Kalori ve kiloyu takvimde görün
 Grup sahibinde Pro varsa herkes Pro kullanır
 Gruplar 6 kişilik, iki Pro ile 10 kişilik
 
-### App Store (ar)
+### App Store (Arabic)
 
 رابط الدعوة يعرض من دعاك حتى دون التطبيق
 شاهد السعرات والوزن في التقويم
