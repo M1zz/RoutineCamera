@@ -127,7 +127,7 @@ struct FriendsView: View {
 
                     // 앱이 없는 친구도 받아서 바로 연결할 수 있게 — 코드와 앱 받기 링크를 함께 보낸다
                     if !friendManager.myUserCode.isEmpty {
-                        ShareLink(item: FriendInvite.message(code: friendManager.myUserCode)) {
+                        ShareLink(item: FriendInvite.message(.init(kind: .friend, code: friendManager.myUserCode))) {
                             Label("친구 초대하기", systemImage: "square.and.arrow.up")
                                 .scaledFont(size: 15, weight: .semibold)
                                 .frame(maxWidth: Platform.isMac ? nil : .infinity)
@@ -823,7 +823,7 @@ func parseFriendCodes(_ text: String) -> [String] {
 struct AddFriendSheet: View {
     // 입력값은 시트 안에 둔다. 부모(친구 화면)에 바인딩하면 한 글자 칠 때마다
     // 친구 화면 전체와 친구 카드 사진까지 다시 그려져 타이핑이 버벅였다.
-    @State private var friendCode = ""
+    @State var friendCode = ""
     let onSend: (String) async throws -> Void
 
     @State private var phase: Phase = .input
@@ -1906,9 +1906,8 @@ struct QuickFeedbackView: View {
 // MARK: - 친구 초대
 
 enum FriendInvite {
-    /// 메시지·카톡으로 보낼 초대 문구 — 코드와 앱 받기 링크
-    static func message(code: String) -> String {
-        let link = RoutineCameraSpec.appStoreID.map { "https://apps.apple.com/app/id\($0)" } ?? ""
-        return String(localized: "세끼에서 같이 식사 기록해요! 앱에서 친구 추가 ▸ 코드 \(code) 를 입력하면 서로의 식사를 볼 수 있어요.") + (link.isEmpty ? "" : "\n" + link)
+    /// 메시지·카톡으로 보낼 초대 문구 — 누르면 앱 없이도 열리는 링크 (→ ClipInvite.swift)
+    static func message(_ invite: ClipInvite) -> String {
+        String(localized: "세끼에서 같이 식사 기록해요! 링크를 누르면 앱 없이 첫 끼를 찍어 볼 수 있어요. 초대 코드 \(invite.code)") + "\n" + invite.url.absoluteString
     }
 }

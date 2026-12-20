@@ -493,6 +493,11 @@ struct CreateGroupSheet: View {
             .background(Color(.systemGray6))
             .cornerRadius(12)
 
+            ShareLink(item: FriendInvite.message(.init(kind: .group, code: group.inviteCode))) {
+                Label("그룹에 초대하기", systemImage: "square.and.arrow.up")
+                    .scaledFont(size: 15, weight: .semibold)
+            }
+
             VStack(spacing: 4) {
                 Label(group.visibility.title, systemImage: group.visibility.symbolName)
                     .scaledFont(size: 13, weight: .semibold)
@@ -539,10 +544,10 @@ struct CreateGroupSheet: View {
 // MARK: - 그룹 참여
 
 struct JoinGroupSheet: View {
+    @State var code = ""
     /// 성공하면 참여한 그룹을 돌려준다. 실패는 던진다.
     let onJoin: (String) async throws -> FriendGroup
 
-    @State private var code = ""
     @State private var phase: Phase = .input
     @FocusState private var isCodeFocused: Bool
     @Environment(\.dismiss) var dismiss
@@ -892,6 +897,12 @@ struct GroupFeedView: View {
                         .scaledFont(size: 13)
                 }
                 .accessibilityLabel("그룹 초대 코드 복사")
+
+                ShareLink(item: FriendInvite.message(.init(kind: .group, code: current.inviteCode))) {
+                    Image(systemName: "square.and.arrow.up")
+                        .scaledFont(size: 13)
+                }
+                .accessibilityLabel("그룹에 초대하기")
 
                 if !isToday {
                     Spacer()

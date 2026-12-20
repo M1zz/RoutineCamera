@@ -7,13 +7,25 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0444A8533B61E53B1894450F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5B366C4BBFF582AEE5E4C135 /* Localizable.xcstrings */; };
+		1AAA4BC03A7FBF3076376019 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 77A5D07CD77884ABF0D6D783 /* PrivacyInfo.xcprivacy */; };
+		9BE3D7AA29F6D93C58D3EF42 /* SekkiClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = CBA34B5B86EBB5A2B494EAB3 /* SekkiClip.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A0AA65C26FCEBE9DE1373CA2 /* SekkiClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A066E873D92CF4625E322483 /* SekkiClipApp.swift */; };
 		AA0100000000000000000A08 /* SekkiWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000A02 /* SekkiWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AA0200000000000000000B03 /* RoutineCameraCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA0200000000000000000B02 /* RoutineCameraCore */; };
 		AA0300000000000000000D02 /* RoutineCameraCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA0300000000000000000D01 /* RoutineCameraCore */; };
 		D079CDD771B1BD965EB64DA2 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = C4C8CC1A526115B7855DF619 /* LeeoKit */; };
+		E6E730AD194BCD2DB42FB7CE /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5850B7CD90CC08160E597B4E /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		8C6482D14D7652DB2460A4C3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5857FA062EC244BF00A539D8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B3E1E1910227F598CAF10D06;
+			remoteInfo = SekkiClip;
+		};
 		AA0100000000000000000A0A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 5857FA062EC244BF00A539D8 /* Project object */;
@@ -35,15 +47,43 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BE77739FBC1F4345ACB24FD4 /* Embed App Clips */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
+			dstSubfolderSpec = 16;
+			files = (
+				9BE3D7AA29F6D93C58D3EF42 /* SekkiClip.app in Embed App Clips */,
+			);
+			name = "Embed App Clips";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		5850B7CD90CC08160E597B4E /* InfoPlist.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		5857FA0E2EC244BF00A539D8 /* RoutineCamera.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RoutineCamera.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B366C4BBFF582AEE5E4C135 /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		77A5D07CD77884ABF0D6D783 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		9BE2509B58B2BFDA54683E87 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A066E873D92CF4625E322483 /* SekkiClipApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SekkiClipApp.swift; sourceTree = "<group>"; };
 		AA0100000000000000000A02 /* SekkiWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SekkiWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0300000000000000000C01 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
+		BF81BB040E0F422AA267F508 /* SekkiClip.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SekkiClip.entitlements; sourceTree = "<group>"; };
+		C7770ECCB58CB22F7B55C7C9 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		CBA34B5B86EBB5A2B494EAB3 /* SekkiClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SekkiClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		0445FBDA052800839546F2F5 /* Exceptions for "RoutineCamera" folder in "SekkiClip" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Model/ClipInvite.swift,
+				Assets.xcassets,
+				AppIcon.icon,
+			);
+			target = B3E1E1910227F598CAF10D06 /* SekkiClip */;
+		};
 		AA0100000000000000000A0E /* Exceptions for "SekkiWidget" folder in "SekkiWidget" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -56,6 +96,9 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		5857FA102EC244BF00A539D8 /* RoutineCamera */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				0445FBDA052800839546F2F5 /* Exceptions for "RoutineCamera" folder in "SekkiClip" target */,
+			);
 			path = RoutineCamera;
 			sourceTree = "<group>";
 		};
@@ -87,9 +130,32 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EB3844698715CDA25C52265C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		165F1C5D2504D09259A0642A /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				C7770ECCB58CB22F7B55C7C9 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		46FC5577085BA67270AB802D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				165F1C5D2504D09259A0642A /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		5857FA052EC244BF00A539D8 = {
 			isa = PBXGroup;
 			children = (
@@ -97,6 +163,8 @@
 				5857FA102EC244BF00A539D8 /* RoutineCamera */,
 				AA0100000000000000000A01 /* SekkiWidget */,
 				5857FA0F2EC244BF00A539D8 /* Products */,
+				46FC5577085BA67270AB802D /* Frameworks */,
+				87DDCB5F9E615E5EB1539670 /* SekkiClip */,
 			);
 			sourceTree = "<group>";
 		};
@@ -105,8 +173,23 @@
 			children = (
 				5857FA0E2EC244BF00A539D8 /* RoutineCamera.app */,
 				AA0100000000000000000A02 /* SekkiWidget.appex */,
+				CBA34B5B86EBB5A2B494EAB3 /* SekkiClip.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		87DDCB5F9E615E5EB1539670 /* SekkiClip */ = {
+			isa = PBXGroup;
+			children = (
+				9BE2509B58B2BFDA54683E87 /* Info.plist */,
+				5850B7CD90CC08160E597B4E /* InfoPlist.xcstrings */,
+				5B366C4BBFF582AEE5E4C135 /* Localizable.xcstrings */,
+				77A5D07CD77884ABF0D6D783 /* PrivacyInfo.xcprivacy */,
+				BF81BB040E0F422AA267F508 /* SekkiClip.entitlements */,
+				A066E873D92CF4625E322483 /* SekkiClipApp.swift */,
+			);
+			name = SekkiClip;
+			path = SekkiClip;
 			sourceTree = "<group>";
 		};
 		AA0300000000000000000C02 /* Config */ = {
@@ -128,11 +211,13 @@
 				5857FA0B2EC244BF00A539D8 /* Frameworks */,
 				5857FA0C2EC244BF00A539D8 /* Resources */,
 				AA0100000000000000000A07 /* Embed Foundation Extensions */,
+				BE77739FBC1F4345ACB24FD4 /* Embed App Clips */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				AA0100000000000000000A09 /* PBXTargetDependency */,
+				189C0857DDD6084FA7505249 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				5857FA102EC244BF00A539D8 /* RoutineCamera */,
@@ -169,6 +254,23 @@
 			productReference = AA0100000000000000000A02 /* SekkiWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		B3E1E1910227F598CAF10D06 /* SekkiClip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 55857D92B216D21A315E1200 /* Build configuration list for PBXNativeTarget "SekkiClip" */;
+			buildPhases = (
+				B5B96155DFAAF7118CADCE70 /* Sources */,
+				EB3844698715CDA25C52265C /* Frameworks */,
+				AEE86CFF145DEE930EAAF3ED /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SekkiClip;
+			productName = SekkiClip;
+			productReference = CBA34B5B86EBB5A2B494EAB3 /* SekkiClip.app */;
+			productType = "com.apple.product-type.application.on-demand-install-capable";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -183,6 +285,9 @@
 						CreatedOnToolsVersion = 26.0;
 					};
 					AA0100000000000000000A03 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					B3E1E1910227F598CAF10D06 = {
 						CreatedOnToolsVersion = 26.0;
 					};
 				};
@@ -231,6 +336,7 @@
 			targets = (
 				5857FA0D2EC244BF00A539D8 /* RoutineCamera */,
 				AA0100000000000000000A03 /* SekkiWidget */,
+				B3E1E1910227F598CAF10D06 /* SekkiClip */,
 			);
 		};
 /* End PBXProject section */
@@ -247,6 +353,16 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AEE86CFF145DEE930EAAF3ED /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E6E730AD194BCD2DB42FB7CE /* InfoPlist.xcstrings in Resources */,
+				0444A8533B61E53B1894450F /* Localizable.xcstrings in Resources */,
+				1AAA4BC03A7FBF3076376019 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -267,9 +383,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B5B96155DFAAF7118CADCE70 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0AA65C26FCEBE9DE1373CA2 /* SekkiClipApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		189C0857DDD6084FA7505249 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SekkiClip;
+			platformFilter = ios;
+			target = B3E1E1910227F598CAF10D06 /* SekkiClip */;
+			targetProxy = 8C6482D14D7652DB2460A4C3 /* PBXContainerItemProxy */;
+		};
 		AA0100000000000000000A09 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = AA0100000000000000000A03 /* SekkiWidget */;
@@ -408,6 +539,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = RoutineCamera/RoutineCamera.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = QGAQ3AY3R3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -435,7 +567,6 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -454,6 +585,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = RoutineCamera/RoutineCamera.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = QGAQ3AY3R3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -481,7 +613,6 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -493,11 +624,44 @@
 			};
 			name = Release;
 		};
+		8EDDF5DE39306A95FF9DAABC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SekkiClip/SekkiClip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SekkiClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "세끼";
+				INFOPLIST_KEY_NSCameraUsageDescription = "식단을 저장하기 위해서 카메라를 사용합니다.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ysoup.RoutineCamera.Clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 		AA0100000000000000000A0B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = SekkiWidget/SekkiWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = QGAQ3AY3R3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -513,7 +677,6 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -528,6 +691,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = SekkiWidget/SekkiWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = QGAQ3AY3R3;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SekkiWidget/Info.plist;
@@ -542,7 +706,6 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -552,9 +715,50 @@
 			};
 			name = Release;
 		};
+		C071ABA30479286EFDC0A74F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SekkiClip/SekkiClip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SekkiClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "세끼";
+				INFOPLIST_KEY_NSCameraUsageDescription = "식단을 저장하기 위해서 카메라를 사용합니다.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ysoup.RoutineCamera.Clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		55857D92B216D21A315E1200 /* Build configuration list for PBXNativeTarget "SekkiClip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8EDDF5DE39306A95FF9DAABC /* Release */,
+				C071ABA30479286EFDC0A74F /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		5857FA092EC244BF00A539D8 /* Build configuration list for PBXProject "RoutineCamera" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -597,7 +801,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.92.0;
+				minimumVersion = 3.92.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

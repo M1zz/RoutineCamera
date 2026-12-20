@@ -29,6 +29,7 @@ struct ContentView: View {
     @State private var showingDietGuide = false   // 내 식단 가이드
     /// 시트로 연 프로 기능 화면 (주간 리포트 알림 등)
     @State private var openedProTool: ProFeature?
+    @State private var openedInvite: ClipInvite? // 초대 링크나 앱 클립이 넘긴 초대
     @State private var showingCaredMealsPrompt = false // 첫 실행: 챙길 식사 물어보기
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false // 첫 실행 안내를 봤는가 (기존 사용자는 본 것으로)
     @State private var showingOnboarding = false
@@ -649,6 +650,16 @@ struct ContentView: View {
             .sheet(isPresented: $showingCaredMealsPrompt) {
                 CaredMealsPromptView()
             }
+            // 초대 링크 — 앱이 깔려 있으면 바로, 앱 클립에서 왔으면 처음 열 때 코드를 채워 보여 준다 (→ ClipInvite.swift)
+            .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                if let invite = ClipInvite(url: activity.webpageURL) { openedInvite = invite }
+            }
+            .sheet(item: $openedInvite, onDismiss: presentOnboardingOrFirstRunPrompts) { invite in
+                switch invite.kind {
+                case .group: JoinGroupSheet(code: invite.code) { try await FriendManager.shared.joinGroup(inviteCode: $0) }
+                case .friend: AddFriendSheet(friendCode: invite.code) { try await FriendManager.shared.sendFriendRequest(code: $0) }
+                }
+            }
             .sheet(item: $openedMealRecord) { record in
                 PhotoDetailView(date: record.date, mealType: record.mealType, mealRecord: record, mealStore: mealStore)
             }
@@ -694,7 +705,17 @@ struct ContentView: View {
     /// Mac 은 아이폰에서 찍은 기록을 이어 보는 쪽이라 띄우지 않는다.
     private func presentOnboardingOrFirstRunPrompts() {
         // 안내가 떠 있거나 안내에서 찍으러 간 사이에 화면이 다시 보여도 끼어들지 않는다
-        guard !showingOnboarding, !promptsAfterCamera else { return }
+        guard !showingOnboarding, !promptsAfterCamera, openedInvite == nil else { return }
+        // 앱 클립에서 찍어 둔 첫 끼를 기록으로 옮긴다. 기록이 생기므로 아래에서 안내를 건너뛴다.
+        let clip = ClipHandoff()
+        if let shot = clip.takePhoto() {
+            mealStore.addOrUpdateMeal(date: Calendar.current.startOfDay(for: shot.date), mealType: mealStore.recordableMealType(at: shot.date),
+                                      imageData: shot.data, isBefore: true, capturedAt: shot.date)
+        }
+        if let invite = clip.takeInvite() {
+            openedInvite = invite
+            return
+        }
         if Self.forcesOnboarding {
             if !hasSeenOnboarding { showingOnboarding = true }
             return

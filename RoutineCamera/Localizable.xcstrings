@@ -178170,6 +178170,622 @@
           }
         }
       }
+    },
+    "세끼에서 같이 식사 기록해요! 링크를 누르면 앱 없이 첫 끼를 찍어 볼 수 있어요. 초대 코드 %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세끼에서 같이 식사 기록해요! 링크를 누르면 앱 없이 첫 끼를 찍어 볼 수 있어요. 초대 코드 %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let’s log our meals together on Sekki! Tap the link to snap your first meal, no app needed. Invite code %@"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let’s log our meals together on Sekki! Tap the link to snap your first meal, no app needed. Invite code %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sekkiで一緒に食事を記録しよう!リンクを開くと、アプリなしで最初の食事を撮れます。招待コード %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一起用 Sekki 记录三餐吧！点开链接，无需下载就能拍下第一餐。邀请码 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一起用 Sekki 記錄三餐吧！點開連結，不用下載就能拍下第一餐。邀請碼 %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lass uns unsere Mahlzeiten zusammen in Sekki festhalten! Tippe auf den Link und fotografiere deine erste Mahlzeit, ganz ohne App. Einladungscode %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notons nos repas ensemble sur Sekki ! Touchez le lien pour photographier votre premier repas, sans installer l’app. Code d’invitation %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Registremos juntos nuestras comidas en Sekki! Toca el enlace y haz la foto de tu primera comida sin instalar la app. Código de invitación %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registriamo insieme i nostri pasti su Sekki! Tocca il link e fotografa il primo pasto, senza installare l’app. Codice d’invito %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vamos registrar nossas refeições juntos no Sekki! Toque no link e fotografe a primeira refeição, sem instalar o app. Código de convite %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Давай вместе вести дневник еды в Sekki! Открой ссылку и сними первый приём пищи без установки. Код приглашения %@"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "มาบันทึกมื้ออาหารด้วยกันใน Sekki! แตะลิงก์แล้วถ่ายมื้อแรกได้โดยไม่ต้องติดตั้งแอป รหัสเชิญ %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cùng ghi lại bữa ăn trên Sekki nhé! Chạm vào liên kết để chụp bữa đầu tiên mà không cần cài ứng dụng. Mã mời %@"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisujme si jídla společně v Sekki! Klepni na odkaz a vyfoť první jídlo i bez aplikace. Kód pozvánky %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lad os registrere vores måltider sammen i Sekki! Tryk på linket og tag et billede af dit første måltid uden at installere appen. Invitationskode %@"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ας καταγράφουμε μαζί τα γεύματά μας στο Sekki! Πάτα τον σύνδεσμο και φωτογράφισε το πρώτο γεύμα χωρίς εγκατάσταση. Κωδικός πρόσκλησης %@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjataan ateriat yhdessä Sekkissä! Avaa linkki ja kuvaa ensimmäinen ateria ilman appia. Kutsukoodi %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yuk catat makanan bareng di Sekki! Ketuk tautan untuk memotret makanan pertama tanpa memasang app. Kode undangan %@"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La oss loggføre måltidene sammen i Sekki! Trykk på lenken og ta bilde av ditt første måltid uten å installere appen. Invitasjonskode %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laten we samen onze maaltijden bijhouden in Sekki! Tik op de link en maak een foto van je eerste maaltijd, zonder app. Uitnodigingscode %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisujmy razem posiłki w Sekki! Kliknij link i zrób zdjęcie pierwszego posiłku bez instalowania aplikacji. Kod zaproszenia %@"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Låt oss logga måltiderna tillsammans i Sekki! Tryck på länken och fota din första måltid utan att installera appen. Inbjudningskod %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öğünlerimizi Sekki’de birlikte kaydedelim! Bağlantıya dokun, uygulamayı yüklemeden ilk öğününü çek. Davet kodu %@"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لنسجّل وجباتنا معًا في Sekki! اضغط الرابط وصوّر وجبتك الأولى دون تثبيت التطبيق. رمز الدعوة %@"
+          }
+        }
+      }
+    },
+    "그룹에 초대하기" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그룹에 초대하기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invite to Group"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invite to Group"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グループに招待"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "邀请加入群组"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "邀請加入群組"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In die Gruppe einladen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviter dans le groupe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invitar al grupo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invita nel gruppo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convidar para o grupo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пригласить в группу"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เชิญเข้ากลุ่ม"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mời vào nhóm"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozvat do skupiny"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviter til gruppen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πρόσκληση στην ομάδα"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kutsu ryhmään"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undang ke Grup"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviter til gruppen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitnodigen voor groep"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaproś do grupy"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bjud in till gruppen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruba Davet Et"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دعوة إلى المجموعة"
+          }
+        }
+      }
+    },
+    "친구가 앱 없이 첫 끼를 찍어요" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "친구가 앱 없이 첫 끼를 찍어요"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friends can snap a first meal without the app"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friends can snap a first meal without the app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "友だちはアプリなしで最初の食事を撮れます"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "朋友无需下载就能拍下第一餐"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "朋友不用下載就能拍下第一餐"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freunde fotografieren die erste Mahlzeit ohne App"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos amis photographient un premier repas sans l’app"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus amigos pueden hacer su primera foto sin la app"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli amici fotografano il primo pasto senza l’app"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amigos fotografam a primeira refeição sem o app"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Друзья снимут первую еду без приложения"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เพื่อนถ่ายมื้อแรกได้โดยไม่ต้องมีแอป"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn bè chụp bữa đầu tiên mà không cần ứng dụng"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přátelé vyfotí první jídlo i bez aplikace"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venner kan fotografere et første måltid uden appen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι φίλοι φωτογραφίζουν το πρώτο γεύμα χωρίς την εφαρμογή"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaverit voivat kuvata ensimmäisen aterian ilman appia"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teman bisa memotret makanan pertama tanpa app"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venner kan ta bilde av et første måltid uten appen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vrienden maken hun eerste foto zonder de app"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znajomi sfotografują pierwszy posiłek bez aplikacji"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vänner kan fota en första måltid utan appen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkadaşların ilk öğünü uygulama olmadan çeker"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يصوّر أصدقاؤك وجبتهم الأولى دون التطبيق"
+          }
+        }
+      }
+    },
+    "초대 링크를 누르면 바로 열려요. 앱을 받으면 찍은 사진과 초대 코드가 그대로 들어와요." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초대 링크를 누르면 바로 열려요. 앱을 받으면 찍은 사진과 초대 코드가 그대로 들어와요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It opens right from the invite link. When they get the app, the photo and invite code come along."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It opens right from the invite link. When they get the app, the photo and invite code come along."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "招待リンクからすぐ開きます。アプリを入れると、写真と招待コードもそのまま入ります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点邀请链接即可打开。下载 App 后，照片和邀请码会一起带过去。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點邀請連結即可開啟。下載 App 後，照片和邀請碼會一起帶過去。"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet sich direkt über den Einladungslink. Foto und Einladungscode kommen mit in die App."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’ouvre depuis le lien d’invitation. La photo et le code suivent dans l’app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se abre desde el enlace de invitación. La foto y el código pasan a la app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si apre dal link d’invito. Foto e codice passano poi nell’app."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre direto pelo link do convite. A foto e o código vão junto para o app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывается по ссылке-приглашению. Фото и код перейдут в приложение."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดได้ทันทีจากลิงก์เชิญ เมื่อดาวน์โหลดแอป รูปและรหัสเชิญจะตามไปด้วย"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở ngay từ liên kết mời. Khi tải ứng dụng, ảnh và mã mời được chuyển theo."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevře se přímo z odkazu. Fotka i kód se přenesou do aplikace."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbner direkte fra invitationslinket. Billedet og koden følger med over i appen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανοίγει απευθείας από τον σύνδεσμο. Η φωτογραφία και ο κωδικός περνούν στην εφαρμογή."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avautuu suoraan kutsulinkistä. Kuva ja kutsukoodi siirtyvät appiin."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langsung terbuka dari tautan undangan. Foto dan kode ikut terbawa ke app."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpnes rett fra invitasjonslenken. Bildet og koden blir med over i appen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opent direct via de uitnodigingslink. De foto en code gaan mee naar de app."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwiera się z linku zaproszenia. Zdjęcie i kod przejdą do aplikacji."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppnas direkt från inbjudningslänken. Bilden och koden följer med till appen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Davet bağlantısından hemen açılır. Fotoğraf ve davet kodu uygulamaya da gelir."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُفتح مباشرة من رابط الدعوة، وتنتقل الصورة ورمز الدعوة إلى التطبيق."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

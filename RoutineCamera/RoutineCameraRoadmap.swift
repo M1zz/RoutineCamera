@@ -18,6 +18,9 @@ import LeeoKit
 extension RoutineCameraSpec {
     static var roadmap: [LeeoRoadmapItem] {[
         // MARK: 다음에 만들어요
+        .init(id: "invite.clip", status: .building,
+              title: NSLocalizedString("친구가 앱 없이 첫 끼를 찍어요", comment: "Roadmap item: invite link opens an App Clip"),
+              detail: NSLocalizedString("초대 링크를 누르면 바로 열려요. 앱을 받으면 찍은 사진과 초대 코드가 그대로 들어와요.", comment: "Roadmap item detail: invite link opens an App Clip")),
         .init(id: "stamps", status: .shipped("1.2.3"),
               title: NSLocalizedString("챙겨 먹은 것을 스탬프로 남겨요", comment: "Roadmap item: habit stamps"),
               detail: NSLocalizedString("연어, 채소처럼 챙길 것은 먹은 날에, 설탕, 야식처럼 줄일 것은 참은 날에 찍어 달력으로 돌아봐요.", comment: "Roadmap item detail: habit stamps")),
