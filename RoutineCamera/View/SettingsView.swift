@@ -513,10 +513,12 @@ struct SettingsView: View {
 
     // MARK: - 요금제와 응원
 
-    /// 요금제 → 개발자 응원하기 → 선물하기 → 구매 복원. 돈 이야기는 이 한 칸에 모여 있다.
+    /// 요금제 → 내 회원 카드 → 개발자 응원하기 → 선물하기 → 구매 복원. 돈 이야기는 이 한 칸에 모여 있다.
     @ViewBuilder private var planSection: some View {
         Section {
             planRows
+            // 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다
+            LeeoMemberCardRow<RoutineCameraSpec>()
             // 개발자 응원하기 — 팁 상품이 App Store 에서 와야 줄이 선다. 응원한 사람에게는 지금 단계가 줄 안에 보인다.
             if let tipJar = subscription.tipJar {
                 LeeoTipJarLink<RoutineCameraSpec>(tipJar: tipJar)
