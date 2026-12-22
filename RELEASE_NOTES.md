@@ -1,5 +1,157 @@
 # 릴리스 노트
 
+## 2026.52.2
+
+### 앱스토어 (한국어)
+
+설정에서 내 회원 카드를 볼 수 있어요
+의견을 여쭐 때 질문이 더 알기 쉬워졌어요
+개발자 답장에 바로 답할 수 있어요
+
+### App Store (en)
+
+See your member card in Settings
+Our quick questions are clearer now
+Reply right from the developer's message
+
+### App Store (en-GB)
+
+See your member card in Settings
+Our quick questions are clearer now
+Reply straight from the developer's message
+
+### App Store (zh-Hans)
+
+在设置里查看我的会员卡
+征求意见时的提问更清楚了
+可以直接回复开发者的回信
+
+### App Store (zh-Hant)
+
+在設定裡查看我的會員卡
+徵求意見時的提問更清楚了
+可以直接回覆開發者的回信
+
+### App Store (ja)
+
+設定でメンバーカードを見られます
+ご意見をうかがう質問がわかりやすくなりました
+開発者からの返信にそのまま返事できます
+
+### App Store (Russian)
+
+Карта участника теперь в настройках
+Вопросы о приложении стали понятнее
+На ответ разработчика можно сразу ответить
+
+### App Store (Spanish)
+
+Consulta tu tarjeta de miembro en Ajustes
+Nuestras preguntas ahora son más claras
+Responde al instante al desarrollador
+
+### App Store (German)
+
+Deine Mitgliedskarte in den Einstellungen
+Unsere kurzen Fragen sind jetzt klarer
+Antworte direkt auf Entwickler-Nachrichten
+
+### App Store (French)
+
+Votre carte de membre dans les réglages
+Nos petites questions sont plus claires
+Répondez directement au développeur
+
+### App Store (Italian)
+
+La tua tessera nelle Impostazioni
+Le nostre domande ora sono più chiare
+Rispondi subito allo sviluppatore
+
+### App Store (pt-BR)
+
+Veja seu cartão de membro nos Ajustes
+Nossas perguntas ficaram mais claras
+Responda direto ao desenvolvedor
+
+### App Store (Thai)
+
+ดูบัตรสมาชิกของคุณได้ในการตั้งค่า
+คำถามขอความเห็นเข้าใจง่ายขึ้น
+ตอบกลับข้อความจากนักพัฒนาได้ทันที
+
+### App Store (Vietnamese)
+
+Xem thẻ thành viên trong Cài đặt
+Câu hỏi xin ý kiến dễ hiểu hơn
+Trả lời ngay tin nhắn của nhà phát triển
+
+### App Store (Czech)
+
+Členská karta je nově v Nastavení
+Naše krátké otázky jsou srozumitelnější
+Vývojáři teď odpovíte rovnou ze zprávy
+
+### App Store (Danish)
+
+Se dit medlemskort i Indstillinger
+Vores korte spørgsmål er blevet tydeligere
+Svar direkte på udviklerens besked
+
+### App Store (Greek)
+
+Δείτε την κάρτα μέλους στις Ρυθμίσεις
+Οι σύντομες ερωτήσεις μας είναι πιο σαφείς
+Απαντήστε απευθείας στον προγραμματιστή
+
+### App Store (Finnish)
+
+Jäsenkorttisi löytyy nyt asetuksista
+Lyhyet kysymyksemme ovat selkeämpiä
+Vastaa suoraan kehittäjän viestiin
+
+### App Store (Indonesian)
+
+Lihat kartu anggota Anda di Pengaturan
+Pertanyaan singkat kami kini lebih jelas
+Balas langsung pesan dari pengembang
+
+### App Store (Norwegian Bokmål)
+
+Se medlemskortet ditt i Innstillinger
+De korte spørsmålene våre er tydeligere
+Svar direkte på meldingen fra utvikleren
+
+### App Store (Dutch)
+
+Bekijk je ledenkaart in Instellingen
+Onze korte vragen zijn nu duidelijker
+Reageer direct op de ontwikkelaar
+
+### App Store (Polish)
+
+Karta członkowska jest teraz w Ustawieniach
+Nasze krótkie pytania są teraz jaśniejsze
+Odpowiedz od razu na wiadomość twórcy
+
+### App Store (Swedish)
+
+Se ditt medlemskort i Inställningar
+Våra korta frågor har blivit tydligare
+Svara direkt på utvecklarens meddelande
+
+### App Store (Turkish)
+
+Üyelik kartınız artık Ayarlar'da
+Kısa sorularımız artık daha anlaşılır
+Geliştiricinin mesajını hemen yanıtlayın
+
+### App Store (Arabic)
+
+بطاقة عضويتك الآن في الإعدادات
+أسئلتنا القصيرة أصبحت أوضح
+يمكنك الرد مباشرة على رسالة المطوّر
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어)

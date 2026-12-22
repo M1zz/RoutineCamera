@@ -18,7 +18,7 @@ import LeeoKit
 extension RoutineCameraSpec {
     static var roadmap: [LeeoRoadmapItem] {[
         // MARK: 다음에 만들어요
-        .init(id: "invite.clip", status: .building,
+        .init(id: "invite.clip", status: .shipped("2026.52.1"),
               title: NSLocalizedString("친구가 앱 없이 첫 끼를 찍어요", comment: "Roadmap item: invite link opens an App Clip"),
               detail: NSLocalizedString("초대 링크를 누르면 바로 열려요. 앱을 받으면 찍은 사진과 초대 코드가 그대로 들어와요.", comment: "Roadmap item detail: invite link opens an App Clip")),
         .init(id: "stamps", status: .shipped("1.2.3"),
@@ -81,7 +81,7 @@ extension RoutineCameraSpec {
               title: NSLocalizedString("몸무게를 적고 흐름을 봐요", comment: "Roadmap item: log body weight and see the trend"),
               detail: NSLocalizedString("하루 기록에 몸무게를 적고, 식사와 운동 기록과 나란히 흐름을 봐요. Apple 건강 앱과도 이어져요.", comment: "Roadmap item detail: log body weight and see the trend")),
         // 피드백 "달력에서 섭취와 체중을 보일지 설정에서 고르고 싶다 — 전체 변화를 보기 편하게" (2026-12-19) — 칩으로 골라 보고 그래프로, 누구나
-        .init(id: "calendar.metrics", status: .building,
+        .init(id: "calendar.metrics", status: .shipped("2026.52.1"),
               title: NSLocalizedString("달력에서 몸무게와 열량을 봐요", comment: "Roadmap item: show weight and calories on each calendar day"),
               detail: NSLocalizedString("달력에서 열량이나 몸무게를 고르면 날마다 적은 숫자와 한 달의 흐름을 그래프로 봐요.", comment: "Roadmap item detail: pick calories or weight on the calendar to see each day's number and a chart of the month")),
         // 피드백 "응원글이나 메모가 메뉴 사진과 같이 보였으면" (2026-12-09)
