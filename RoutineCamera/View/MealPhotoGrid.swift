@@ -14,10 +14,14 @@ struct MealPhotoGrid<Header: View>: View {
     @ObservedObject var mealStore: MealRecordStore
     @ObservedObject private var settingsManager = SettingsManager.shared
     private let header: Header
+    private let query: String
 
-    /// - Parameter header: 격자 위에 함께 스크롤되는 것 (홈의 7일 띠 등)
-    init(mealStore: MealRecordStore, @ViewBuilder header: () -> Header = { EmptyView() }) {
+    /// - Parameters:
+    ///   - query: 찾는 글. 비어 있으면 모든 기록 (→ MealSearchView)
+    ///   - header: 격자 위에 함께 스크롤되는 것 (홈의 7일 띠 등)
+    init(mealStore: MealRecordStore, query: String = "", @ViewBuilder header: () -> Header = { EmptyView() }) {
         self.mealStore = mealStore
+        self.query = query
         self.header = header()
     }
 
@@ -40,7 +44,7 @@ struct MealPhotoGrid<Header: View>: View {
         // 정렬 열쇠를 한 번만 계산한다 (비교할 때마다 startOfDay 를 두 번씩 하지 않게)
         // 타입을 적어 둔다 — 추론에 맡기면 이 식 하나가 타입 검사에 5초 가까이 걸렸다
         let keyed: [Keyed] = mealStore.records.compactMap { (r: MealRecord) -> Keyed? in
-            r.isComplete ? Keyed(record: r, day: cal.startOfDay(for: r.date), time: r.feedDate) : nil
+            r.isComplete && (query.isEmpty || r.matches(query, mealName: r.mealType.displayName)) ? Keyed(record: r, day: cal.startOfDay(for: r.date), time: r.feedDate) : nil
         }
         let records: [MealRecord] = keyed
             .sorted { (a: Keyed, b: Keyed) -> Bool in a.day != b.day ? a.day > b.day : a.time > b.time }

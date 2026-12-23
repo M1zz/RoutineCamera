@@ -27,6 +27,7 @@ struct ContentView: View {
     @State private var showingStatistics = false
     @State private var showingHabitCalendar = false
     @State private var showingDietGuide = false   // 내 식단 가이드
+    @State private var showingSearch = false      // 지난 기록 찾기
     /// 시트로 연 프로 기능 화면 (주간 리포트 알림 등)
     @State private var openedProTool: ProFeature?
     @State private var openedInvite: ClipInvite? // 초대 링크나 앱 클립이 넘긴 초대
@@ -213,6 +214,8 @@ struct ContentView: View {
             }
             // Mac 은 통계 · 설정이 사이드바와 메뉴 막대에 있어, 남는 것은 리듬 카드 하나다
             if Platform.isMac {
+                Button { showingSearch = true } label: { searchLabel }
+                    .keyboardShortcut("f")
                 if showsMomentsFeed {
                     Toggle(isOn: $showsRhythm.animation(.easeInOut(duration: 0.25))) {
                         Label("최근 7일 식사 리듬", systemImage: "circle.grid.3x3")
@@ -221,6 +224,7 @@ struct ContentView: View {
                 }
             } else {
             Menu {
+                Button { showingSearch = true } label: { searchLabel }
                 // 끼니 피드의 7일 리듬 카드 — 기본은 숨김, 고르면 꺼낸다
                 if showsMomentsFeed {
                     Toggle(isOn: $showsRhythm.animation(.easeInOut(duration: 0.25))) {
@@ -243,6 +247,10 @@ struct ContentView: View {
             .accessibilityLabel("더 보기")
             }
         }
+    }
+
+    private var searchLabel: some View {
+        Label { Text("기록 찾기", comment: "Title: search past meal records") } icon: { Image(systemName: "magnifyingglass") }
     }
 
     // 목표 진행률 바 (켠 경우에만, 네이티브 바 아래 얇게)
@@ -464,6 +472,7 @@ struct ContentView: View {
                     case "friends": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { show(.friends) }
                     case "grid": if Platform.isMac { mac.section = .photos } else { showsPhotoGrid = true }
                     case "calendar": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { show(.calendar) }
+                    case "search": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { showingSearch = true }
                     case "dietGuide": DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { showingDietGuide = true }
                     // 프로 기능 화면: OPEN_SCREEN_FOR_TEST=mealMap|weeklyReport|pdfExport|bulkSave
                     case let raw?: if let tool = ProFeature(rawValue: raw) {
@@ -614,6 +623,7 @@ struct ContentView: View {
                         }
                 }
             }
+            .sheet(isPresented: $showingSearch) { MealSearchView(mealStore: mealStore) }
             .sheet(isPresented: $showingDietGuide) {
                 NavigationStack {
                     DietGuideView()

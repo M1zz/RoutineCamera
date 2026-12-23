@@ -205,8 +205,7 @@ struct MealRecordEntity: AppEntity {
         id = record.id
         mealName = record.mealType.displayName
         day = record.date.formatted(date: .abbreviated, time: .omitted)
-        text = ([record.memo, record.place?.name] + (record.visionAnalysis?.foodItems ?? []))
-            .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n")
+        text = record.searchText
     }
 
     @MainActor private static var indexedRevision: Int?
