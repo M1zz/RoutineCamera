@@ -1,5 +1,157 @@
 # 릴리스 노트
 
+## 2026.52.3
+
+### 앱스토어 (한국어)
+
+메모나 음식 이름으로 기록을 찾을 수 있어요
+구매한 기능을 설정에서 한눈에 확인해요
+더 안정적이고 매끄럽게 다듬었어요
+
+### App Store (English)
+
+Find past meals by note, food or place
+See what your plan unlocks in Settings
+Smoother and more reliable overall
+
+### App Store (en-GB)
+
+Find past meals by note, food or place
+See what your plan unlocks in Settings
+Smoother and more reliable overall
+
+### App Store (zh-Hans)
+
+可按备注、食物或地点查找记录
+在设置中查看方案已解锁的功能
+整体更稳定、更流畅
+
+### App Store (zh-Hant)
+
+可依備註、食物或地點尋找紀錄
+在設定中查看方案已解鎖的功能
+整體更穩定、更流暢
+
+### App Store (Japanese)
+
+メモや食べ物、場所から記録を探せます
+プランで使える機能を設定で確認できます
+全体的に安定して、よりなめらかになりました
+
+### App Store (Russian)
+
+Ищите записи по заметке, блюду или месту
+Возможности вашего тарифа видны в настройках
+Приложение стало стабильнее и плавнее
+
+### App Store (Spanish)
+
+Busca registros por nota, comida o lugar
+Consulta en Ajustes lo que incluye tu plan
+Más estable y fluida en general
+
+### App Store (German)
+
+Einträge nach Notiz, Essen oder Ort finden
+Sieh in Einstellungen, was dein Plan kann
+Insgesamt stabiler und flüssiger
+
+### App Store (French)
+
+Retrouvez un repas par note, plat ou lieu
+Voyez dans Réglages ce qu'inclut votre offre
+Plus stable et plus fluide
+
+### App Store (Italian)
+
+Cerca i pasti per nota, cibo o luogo
+Scopri in Impostazioni cosa include il piano
+Più stabile e fluida in generale
+
+### App Store (pt-BR)
+
+Busque registros por nota, comida ou local
+Veja em Ajustes o que seu plano libera
+Mais estável e fluido no geral
+
+### App Store (Thai)
+
+ค้นหาบันทึกจากโน้ต อาหาร หรือสถานที่ได้
+ดูฟีเจอร์ที่แพ็กเกจปลดล็อกได้ในการตั้งค่า
+เสถียรและลื่นไหลยิ่งขึ้น
+
+### App Store (Vietnamese)
+
+Tìm bữa ăn theo ghi chú, món hoặc địa điểm
+Xem tính năng gói của bạn trong Cài đặt
+Ổn định và mượt mà hơn
+
+### App Store (Czech)
+
+Hledejte záznamy podle poznámky, jídla či místa
+V Nastavení uvidíte, co váš tarif odemyká
+Celkově stabilnější a plynulejší
+
+### App Store (Danish)
+
+Find måltider via note, mad eller sted
+Se i Indstillinger, hvad din plan låser op
+Mere stabil og flydende
+
+### App Store (Greek)
+
+Βρείτε γεύματα με σημείωση, φαγητό ή μέρος
+Δείτε στις Ρυθμίσεις τι ξεκλειδώνει το πλάνο
+Πιο σταθερή και ομαλή συνολικά
+
+### App Store (Finnish)
+
+Etsi aterioita muistiinpanon, ruoan tai paikan mukaan
+Näe Asetuksista, mitä pakettisi avaa
+Vakaampi ja sujuvampi kauttaaltaan
+
+### App Store (Indonesian)
+
+Cari catatan dari memo, makanan, atau tempat
+Lihat fitur paket Anda di Pengaturan
+Lebih stabil dan lancar
+
+### App Store (Norwegian Bokmål)
+
+Finn måltider via notat, mat eller sted
+Se i Innstillinger hva planen din låser opp
+Mer stabil og smidig
+
+### App Store (Dutch)
+
+Zoek maaltijden op notitie, eten of plek
+Bekijk in Instellingen wat je plan ontgrendelt
+Stabieler en soepeler
+
+### App Store (Polish)
+
+Szukaj wpisów po notatce, daniu lub miejscu
+Sprawdź w Ustawieniach, co daje Twój plan
+Stabilniej i płynniej
+
+### App Store (Swedish)
+
+Hitta måltider via anteckning, mat eller plats
+Se i Inställningar vad din plan låser upp
+Stabilare och smidigare
+
+### App Store (Turkish)
+
+Kayıtları not, yemek veya yere göre bulun
+Planınızın açtıklarını Ayarlar'da görün
+Daha kararlı ve akıcı
+
+### App Store (Arabic)
+
+ابحث في السجل بالملاحظة أو الطعام أو المكان
+شاهد في الإعدادات ما تفتحه خطتك
+أكثر ثباتًا وسلاسة
+
 ## 2026.52.2
 
 ### 앱스토어 (한국어)
