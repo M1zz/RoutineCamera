@@ -513,12 +513,10 @@ struct SettingsView: View {
 
     // MARK: - 요금제와 응원
 
-    /// 요금제 → 내 회원 카드 → 개발자 응원하기 → 선물하기 → 구매 복원. 돈 이야기는 이 한 칸에 모여 있다.
+    /// 요금제(산 사람은 회원 카드) → 개발자 응원하기 → 선물하기 → 구매 복원. 돈 이야기는 이 한 칸에 모여 있다.
     @ViewBuilder private var planSection: some View {
         Section {
             planRows
-            // 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다
-            LeeoMemberCardRow<RoutineCameraSpec>()
             // 개발자 응원하기 — 팁 상품이 App Store 에서 와야 줄이 선다. 응원한 사람에게는 지금 단계가 줄 안에 보인다.
             if let tipJar = subscription.tipJar {
                 LeeoTipJarLink<RoutineCameraSpec>(tipJar: tipJar)
@@ -538,25 +536,30 @@ struct SettingsView: View {
     }
 
     @ViewBuilder private var planRows: some View {
-        Label {
-            VStack(alignment: .leading, spacing: 2) {
-                if let tier = subscription.tier {
-                    Text("세끼 \(tier.name) 사용 중", comment: "Settings: current paid tier (tier name)")
-                        .font(.headline)
-                    caption(Text(subscription.isTopTier
-                                 ? String(localized: "모든 기능을 쓸 수 있어요.")
-                                 : String(localized: "프로로 올리면 식사 지도, 주간 리포트, 내보내기까지 써요.")))
-                } else if subscription.hasGroupPro {
-                    Text("그룹 덕분에 프로를 쓰고 있어요")
-                        .font(.headline)
-                    caption("그룹에 있는 동안 모든 기능을 쓸 수 있어요.")
-                } else {
-                    // 이름은 바로 아래 단추가 말한다 — 여기는 무엇을 얻는지만
-                    caption("그룹 여러 개, 자세한 통계, Face ID 잠금, 식사 지도, 내보내기")
+        // 산 사람은 눌러서 내 회원 카드로 들어간다
+        LeeoPlanLink<RoutineCameraSpec>(subscription.plan) {
+            Label {
+                VStack(alignment: .leading, spacing: 2) {
+                    if let tier = subscription.tier {
+                        Text("세끼 \(tier.name) 사용 중", comment: "Settings: current paid tier (tier name)")
+                            .font(.headline)
+                        caption(Text(subscription.isTopTier
+                                     ? String(localized: "모든 기능을 쓸 수 있어요.")
+                                     : String(localized: "프로로 올리면 식사 지도, 주간 리포트, 내보내기까지 써요.")))
+                    } else if subscription.hasGroupPro {
+                        Text("그룹 덕분에 프로를 쓰고 있어요")
+                            .font(.headline)
+                        caption("그룹에 있는 동안 모든 기능을 쓸 수 있어요.")
+                    } else {
+                        // 이름은 바로 아래 단추가 말한다 — 여기는 무엇을 얻는지만
+                        caption("그룹 여러 개, 자세한 통계, Face ID 잠금, 식사 지도, 내보내기")
+                    }
                 }
+            } icon: {
+                Image(systemName: "crown.fill").foregroundColor(.gochujang)
             }
-        } icon: {
-            Image(systemName: "crown.fill").foregroundColor(.gochujang)
+        } plans: {
+            LeeoPaywallView<RoutineCameraSpec>(showcases: ProFeature.showcases(leading: nil))
         }
 
         // 다음 칸이 있으면 꽉 찬 단추로 — 설정에서 가장 먼저 눈에 들어오는 길

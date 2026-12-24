@@ -226,3 +226,15 @@ extension View {
                          showcases: ProFeature.showcases(leading: lead))
     }
 }
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoPlanLink)
+
+extension SubscriptionManager {
+    /// 산 등급이 없으면 nil (그룹 덕분에 쓰는 프로는 산 것이 아니다). 새로 열린 것부터, 플러스에서 열린 것까지 적는다.
+    var plan: LeeoPlan? {
+        tier.map { tier in
+            LeeoPlan(id: tier.id, name: tier.name,
+                     features: ((tier.id == "pro" ? ProFeature.proFeatures : []) + ProFeature.plusFeatures).map { .init($0) })
+        }
+    }
+}
