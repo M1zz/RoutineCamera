@@ -392,7 +392,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sekki używa aparatu, abyś mógł zrobić zdjęcie każdego posiłku."
+            "value" : "Sekki używa aparatu, aby można było fotografować każdy posiłek."
           }
         },
         "sv" : {
@@ -530,7 +530,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als appvergrendeling aan staat, houdt Face ID je maaltijdoverzicht privé."
+            "value" : "Als appvergrendeling aan staat, houdt Face ID je eetdagboek privé."
           }
         },
         "zh-Hant" : {
@@ -542,7 +542,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Når appelåsen er på, holder Face ID måltidsloggen din privat."
+            "value" : "Når appelåsen er på, holder Face ID matdagboken din privat."
           }
         },
         "pl" : {
@@ -554,7 +554,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "När appspärren är på skyddar Face ID din måltidslogg."
+            "value" : "När applåset är på skyddar Face ID din matdagbok."
           }
         },
         "ru" : {
@@ -566,7 +566,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Når applåsen er slået til, holder Face ID dit måltidslog privat."
+            "value" : "Når applåsen er slået til, holder Face ID din maddagbog privat."
           }
         },
         "es" : {
@@ -584,7 +584,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ist die App-Sperre aktiv, schützt Face ID dein Mahlzeitenjournal."
+            "value" : "Ist die App-Sperre aktiv, schützt Face ID dein Ernährungstagebuch."
           }
         },
         "vi" : {
@@ -650,7 +650,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Když je zapnuto Ukládat místo jídla, aplikace zaznamená, kde jste fotku jídla pořídili."
+            "value" : "Když je zapnutá volba „Ukládat místo jídla“, aplikace zaznamená, kde byla fotka jídla pořízena."
           }
         },
         "da" : {
@@ -668,7 +668,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Όταν είναι ενεργή η Αποθήκευση τοποθεσίας γεύματος, η εφαρμογή καταγράφει πού τραβήξατε τη φωτογραφία."
+            "value" : "Όταν είναι ενεργή η Αποθήκευση τοποθεσίας γεύματος, η εφαρμογή καταγράφει πού τράβηξες τη φωτογραφία."
           }
         },
         "es" : {
@@ -686,19 +686,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quand Enregistrer le lieu du repas est activé, l'app enregistre où vous avez pris la photo du repas."
+            "value" : "Quand Enregistrer le lieu du repas est activé, l’app enregistre où vous avez pris la photo du repas."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saat Simpan lokasi makan aktif, app mencatat tempat Anda memotret makanan."
+            "value" : "Saat Simpan lokasi makan aktif, app mencatat tempat kamu memotret makanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con Salva dove hai mangiato attivo, l'app registra dove hai scattato la foto del pasto."
+            "value" : "Con Salva dove hai mangiato attivo, l’app registra dove hai scattato la foto del pasto."
           }
         },
         "ja" : {
@@ -716,13 +716,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als Opslaan waar je at aan staat, legt de app vast waar je de maaltijdfoto maakte."
+            "value" : "Als “Opslaan waar je at” aan staat, legt de app vast waar je de maaltijdfoto maakte."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gdy włączone jest Zapisuj miejsce posiłku, aplikacja zapisuje, gdzie zrobiono zdjęcie posiłku."
+            "value" : "Gdy opcja „Zapisuj miejsce posiłku” jest włączona, aplikacja zapisuje, gdzie zrobiono zdjęcie posiłku."
           }
         },
         "pt-BR" : {
@@ -752,7 +752,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yemek yediğin yeri kaydet açıkken uygulama yemek fotoğrafını nerede çektiğini kaydeder."
+            "value" : "“Yemek yediğin yeri kaydet” açıkken uygulama, yemek fotoğrafını nerede çektiğini kaydeder."
           }
         },
         "vi" : {
@@ -830,7 +830,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sekki 会把你拍的餐食照片存储到照片图库中的“Sekki”相册。"
+            "value" : "Sekki 会把你拍的餐食照片保存到照片图库中的“Sekki”相簿。"
           }
         },
         "it" : {
@@ -1016,7 +1016,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sekki otwiera Twoją bibliotekę zdjęć, abyś mógł dodać zdjęcia posiłków, które już zrobiłeś."
+            "value" : "Sekki otwiera Twoją bibliotekę zdjęć, aby można było dodać zrobione już zdjęcia posiłków."
           }
         },
         "sv" : {
@@ -1232,7 +1232,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kilonu Sağlık’tan okuyarak gidişatını öğünler ve egzersizle yan yana gösterir."
+            "value" : "Kilonu Sağlık'tan okuyarak gidişatını öğünler ve egzersizle yan yana gösterir."
           }
         },
         "ar" : {
@@ -1388,7 +1388,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uygulamada girdiğin kiloyu Sağlık’a da kaydeder."
+            "value" : "Uygulamada girdiğin kiloyu Sağlık'a da kaydeder."
           }
         },
         "ar" : {

@@ -90,7 +90,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Máte pozvánku do Sekki"
+            "value" : "Máš pozvánku do Sekki"
           }
         },
         "da" : {
@@ -144,7 +144,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sekki’ye davet edildin"
+            "value" : "Sekki'ye davet edildin"
           }
         },
         "ar" : {
@@ -190,7 +190,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "現在拍下第一餐，下載 App 後會直接存成紀錄。"
+            "value" : "現在拍下第一餐，下載 App 後會直接存成記錄。"
           }
         },
         "de" : {
@@ -244,7 +244,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyfoťte první jídlo a v aplikaci na vás bude čekat."
+            "value" : "Vyfoť první jídlo a v aplikaci na tebe bude čekat."
           }
         },
         "da" : {
@@ -398,7 +398,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uloženo. V aplikaci najdete tuto fotku i kód pozvánky."
+            "value" : "Uloženo. V aplikaci najdeš tuto fotku i pozvánkový kód."
           }
         },
         "da" : {
@@ -558,7 +558,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotografér måltidet"
+            "value" : "Fotografér første måltid"
           }
         },
         "el" : {
@@ -570,7 +570,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kuvaa ateria"
+            "value" : "Kuvaa ensimmäinen ateria"
           }
         },
         "id" : {
@@ -582,7 +582,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta bilde av måltidet"
+            "value" : "Ta bilde av første måltid"
           }
         },
         "nl" : {

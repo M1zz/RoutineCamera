@@ -980,7 +980,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Camilan %lld"
+                  "value" : "%lld camilan"
                 }
               }
             }
@@ -1004,7 +1004,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "ของว่าง %lld ชิ้น"
+                  "value" : "ของว่าง %lld ครั้ง"
                 }
               }
             }
@@ -1040,7 +1040,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld次加餐"
+                  "value" : "%lld次零食"
                 }
               }
             }
@@ -2014,7 +2014,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zapíše jídlo, které právě jíš, jako snězené."
+            "value" : "Zapíše právě dojedené jídlo jako snězené."
           }
         },
         "tr" : {
@@ -2882,7 +2882,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zobacz dzisiejsze posiłki i oznacz posiłek jako zjedzony jednym dotknięciem."
+            "value" : "Zobacz dzisiejsze posiłki i oznacz posiłek jako zjedzony jednym stuknięciem."
           }
         },
         "sv" : {
@@ -3274,13 +3274,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ضع علامة «انتهيت» على الوجبة التي أكلتها للتو من مركز التحكم أو شاشة القفل أو زر الإجراء."
+            "value" : "ضع علامة «انتهيت» على الوجبة التي أكلتها للتو من مركز التحكم أو شاشة القفل أو زر الإجراءات."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Označte právě snědené jídlo jako dojedené z Ovládacího centra, zamčené obrazovky nebo tlačítka Akce."
+            "value" : "Označ právě snědené jídlo jako snězené z Ovládacího centra, zamčené obrazovky nebo tlačítkem Akce."
           }
         },
         "da" : {
@@ -3298,7 +3298,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Σημείωσε το γεύμα που μόλις έφαγες ως ολοκληρωμένο από το Κέντρο ελέγχου, την οθόνη κλειδώματος ή το κουμπί Ενέργειας."
+            "value" : "Σημείωσε το γεύμα που μόλις έφαγες ως «Τελείωσα» από το Κέντρο ελέγχου, την οθόνη κλειδώματος ή το κουμπί Ενέργειας."
           }
         },
         "en" : {
@@ -3316,7 +3316,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Marca como terminada la comida que acabas de comer desde el centro de control, la pantalla bloqueada o el botón de acción."
+            "value" : "Marca como terminada la comida que acabas de comer desde el Centro de Control, la pantalla de bloqueo o el botón de acción."
           }
         },
         "fi" : {
@@ -3352,7 +3352,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Merk måltidet du nettopp spiste som ferdig fra Kontrollsenter, låst skjerm eller handlingsknappen."
+            "value" : "Marker måltidet du nettopp spiste som ferdig fra Kontrollsenter, låst skjerm eller handlingsknappen."
           }
         },
         "nl" : {
@@ -3364,7 +3364,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oznacz właśnie zjedzony posiłek jako skończony z centrum sterowania, ekranu blokady lub przycisku czynności."
+            "value" : "Oznacz właśnie zjedzony posiłek jako zjedzony z Centrum sterowania, ekranu blokady lub przycisku czynności."
           }
         },
         "pt-BR" : {
@@ -3376,7 +3376,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отмечайте только что съеденное как «Доел» из Пункта управления, с экрана блокировки или кнопкой действия."
+            "value" : "Отмечайте только что съеденное как «Съедено» из Пункта управления, с экрана блокировки или кнопкой действия."
           }
         },
         "sv" : {
@@ -3388,13 +3388,13 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บันทึกมื้อที่เพิ่งกินว่ากินเสร็จแล้วได้จากศูนย์ควบคุม หน้าจอล็อค หรือปุ่มการทำงาน"
+            "value" : "บันทึกมื้อที่เพิ่งกินว่ากินหมดแล้วได้จากศูนย์ควบคุม หน้าจอล็อค หรือปุ่มแอ็คชั่น"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az önce yediğin öğünü Denetim Merkezi’nden, Kilitli Ekran’dan veya Eylem düğmesinden bitti olarak işaretle."
+            "value" : "Az önce yediğin öğünü Denetim Merkezi'nden, Kilitli Ekran'dan veya Eylem düğmesinden bitti olarak işaretle."
           }
         },
         "vi" : {
@@ -3406,7 +3406,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在控制中心、锁定屏幕或操作按钮上，把刚吃完的一餐记为“完食”。"
+            "value" : "在控制中心、锁定屏幕或操作按钮上，把刚吃完的一餐记为“吃完”。"
           }
         },
         "zh-Hant" : {

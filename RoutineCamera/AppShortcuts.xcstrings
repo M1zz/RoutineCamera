@@ -327,7 +327,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registrér ${meal} i ${applicationName}"
+            "value" : "Registrer ${meal} i ${applicationName}"
           }
         },
         "de" : {
@@ -339,7 +339,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Κατέγραψε ${meal} στο ${applicationName}"
+            "value" : "Κατάγραψε ${meal} στο ${applicationName}"
           }
         },
         "en" : {
@@ -363,7 +363,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kirjaa ${meal} ${applicationName}an"
+            "value" : "Kirjaa ${meal} appiin ${applicationName}"
           }
         },
         "fr" : {
@@ -393,7 +393,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registrer ${meal} i ${applicationName}"
+            "value" : "Logg ${meal} i ${applicationName}"
           }
         },
         "nl" : {
@@ -511,7 +511,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Merkitse ${applicationName}an, että söin: ${meal}"
+            "value" : "Merkitse appiin ${applicationName}, että söin: ${meal}"
           }
         },
         "fr" : {
@@ -623,7 +623,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registrér et måltid i ${applicationName}"
+            "value" : "Registrer et måltid i ${applicationName}"
           }
         },
         "de" : {
@@ -635,7 +635,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Κατέγραψε ένα γεύμα στο ${applicationName}"
+            "value" : "Κατάγραψε ένα γεύμα στο ${applicationName}"
           }
         },
         "en" : {
@@ -659,7 +659,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kirjaa ateria ${applicationName}an"
+            "value" : "Kirjaa ateria appiin ${applicationName}"
           }
         },
         "fr" : {
@@ -689,7 +689,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Registrer et måltid i ${applicationName}"
+            "value" : "Logg et måltid i ${applicationName}"
           }
         },
         "nl" : {
@@ -807,7 +807,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mitä söin tänään ${applicationName}n mukaan"
+            "value" : "Mitä söin tänään apin ${applicationName} mukaan"
           }
         },
         "fr" : {
@@ -955,7 +955,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Näytä, mitä söin tänään, ${applicationName}ssa"
+            "value" : "Näytä apissa ${applicationName}, mitä söin tänään"
           }
         },
         "fr" : {
