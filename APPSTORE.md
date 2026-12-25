@@ -81,7 +81,7 @@ Snap meals, keep your streak
 
 ### 키워드
 
-mindful,intuitive,eating,accountability,journal,tracker,diet,healthy,breakfast,lunch,dinner,habit
+picture,log,journal,eating,reminder,plate,mindful,accountability,buddy,tracker,album,eat,group,habit
 
 ### 프로모션 텍스트
 
@@ -149,7 +149,7 @@ Snap meals, keep your streak
 
 ### 키워드
 
-journal,tracker,diet,eating,habit,weight,loss,healthy,breakfast,lunch,dinner,snack,workout,friends
+picture,log,journal,eating,reminder,plate,mindful,accountability,buddy,tracker,album,eat,group,habit
 
 ### 프로모션 텍스트
 
@@ -285,7 +285,7 @@ Sekki：照片飲食日記
 
 ### 키워드
 
-減肥,瘦身,健康,三餐,便當,打卡,習慣,體重,健身,運動,宵夜,點心,食物,營養,外食,自煮,紀錄,追蹤,美食,食記,早餐,午餐,相簿,提醒,小工具,好友,成就,減脂,體態,吃什麼,健康管理
+三餐打卡,午餐紀錄,飲食相簿,好友打卡,三餐紀錄,飲食打卡,減脂餐,餐點紀錄,吃飯打卡,美食日記,食物日記,飲食控制,曬飯,吃了什麼,運動打卡,晚餐紀錄,早餐紀錄,便當,一日三餐,食物照片
 
 ### 프로모션 텍스트
 
