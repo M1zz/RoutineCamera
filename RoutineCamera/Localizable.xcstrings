@@ -22210,7 +22210,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingresa el código de grupo de 6 caracteres."
+            "value" : "Introduce el código de grupo de 6 caracteres."
           }
         },
         "fi" : {
@@ -22365,7 +22365,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingresa el código de 6 caracteres."
+            "value" : "Introduce el código de 6 caracteres."
           }
         },
         "fi" : {
@@ -28416,7 +28416,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Papa"
+            "value" : "Patata"
           }
         },
         "fi" : {
@@ -28571,7 +28571,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Papas fritas"
+            "value" : "Patatas fritas"
           }
         },
         "fi" : {
@@ -31201,7 +31201,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingresa el código de 6 caracteres que te compartieron."
+            "value" : "Introduce el código de 6 caracteres que te compartieron."
           }
         },
         "fi" : {
@@ -34764,7 +34764,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingresar código de grupo"
+            "value" : "Introducir código de grupo"
           }
         },
         "fi" : {
@@ -56494,7 +56494,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agregar a la nota"
+            "value" : "Añadir a la nota"
           }
         },
         "fi" : {
@@ -63298,7 +63298,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tocino"
+            "value" : "Beicon"
           }
         },
         "fi" : {
@@ -68889,7 +68889,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tomar foto"
+            "value" : "Hacer foto"
           }
         },
         "fi" : {
@@ -69044,7 +69044,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agregar foto"
+            "value" : "Añadir foto"
           }
         },
         "fi" : {
@@ -72279,7 +72279,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¡Amigo de ejemplo creado!\nAgrégalo con el código 'ABCABC'."
+            "value" : "¡Amigo de ejemplo creado!\nAñádelo con el código 'ABCABC'."
           }
         },
         "fi" : {
@@ -72733,7 +72733,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dejarán de ser amigos y no verás sus comentarios ni sus reacciones. Vuelve a agregarlos con su código para desbloquearlos."
+            "value" : "Dejarán de ser amigos y no verás sus comentarios ni sus reacciones. Vuelve a añadirlos con su código para desbloquearlos."
           }
         },
         "fi" : {
@@ -73817,7 +73817,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inicia sesión en iCloud en la app Ajustes\npara agregar amigos y compartir tus comidas"
+            "value" : "Inicia sesión en iCloud en la app Ajustes\npara añadir amigos y compartir tus comidas"
           }
         },
         "fi" : {
@@ -74284,7 +74284,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activa el acceso a la cámara en Ajustes para tomar fotos al instante.\nTambién puedes elegir una de tu biblioteca o registrar sin foto."
+            "value" : "Activa el acceso a la cámara en Ajustes para hacer fotos al instante.\nTambién puedes elegir una de tu biblioteca o registrar sin foto."
           }
         },
         "fi" : {
@@ -76604,7 +76604,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¡Registremos juntos nuestras comidas en Sekki! En la app, ve a Agregar amigo e ingresa el código %@ para ver las comidas del otro."
+            "value" : "¡Registremos juntos nuestras comidas en Sekki! En la app, ve a Añadir amigo e introduce el código %@ para ver las comidas del otro."
           }
         },
         "fi" : {
@@ -83396,7 +83396,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tomar fotos de después"
+            "value" : "Hacer fotos de después"
           }
         },
         "fi" : {
@@ -103907,7 +103907,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu código aún no se encuentra en el servidor. Si un amigo intenta agregarte, quizá vea “el código no existe”."
+            "value" : "Tu código aún no se encuentra en el servidor. Si un amigo intenta añadirte, quizá vea “el código no existe”."
           }
         },
         "fi" : {
@@ -104982,7 +104982,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nombre (p. ej., Salmón, Sin papas fritas)"
+            "value" : "Nombre (p. ej., Salmón, Sin patatas fritas)"
           }
         },
         "fi" : {
@@ -111745,7 +111745,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No puedes agregar tu propio código."
+            "value" : "No puedes añadir tu propio código."
           }
         },
         "fi" : {
@@ -112511,7 +112511,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agregar tarea"
+            "value" : "Añadir tarea"
           }
         },
         "fi" : {
@@ -116818,7 +116818,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jugo"
+            "value" : "Zumo"
           }
         },
         "fi" : {
@@ -123356,7 +123356,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antes de cada comida que sigues, te recordaremos tomar una foto. No hay recordatorios para las comidas que ya registraste."
+            "value" : "Antes de cada comida que sigues, te recordaremos hacer una foto. No hay recordatorios para las comidas que ya registraste."
           }
         },
         "fi" : {
@@ -131458,7 +131458,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingresa el código de 6 caracteres que compartió tu amigo.\nCuando acepte, verán los registros del otro.\nPara agregar a varias personas a la vez, separa los códigos con comas o saltos de línea."
+            "value" : "Introduce el código de 6 caracteres que compartió tu amigo.\nCuando acepte, verán los registros del otro.\nPara añadir a varias personas a la vez, separa los códigos con comas o saltos de línea."
           }
         },
         "fi" : {
@@ -134388,7 +134388,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingresar otro código"
+            "value" : "Introducir otro código"
           }
         },
         "fi" : {
@@ -134700,7 +134700,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verificando el código y agregándote al grupo. Un momento."
+            "value" : "Verificando el código y añadiéndote al grupo. Un momento."
           }
         },
         "fi" : {
@@ -136082,7 +136082,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca para agregar una foto"
+            "value" : "Toca para añadir una foto"
           }
         },
         "fi" : {
@@ -136236,7 +136236,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca para agregar una foto de después"
+            "value" : "Toca para añadir una foto de después"
           }
         },
         "fi" : {
@@ -158850,7 +158850,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tomar foto de después"
+            "value" : "Hacer foto de después"
           }
         },
         "fi" : {
@@ -159005,7 +159005,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: toma la foto de después."
+            "value" : "%@: haz la foto de después."
           }
         },
         "fi" : {
