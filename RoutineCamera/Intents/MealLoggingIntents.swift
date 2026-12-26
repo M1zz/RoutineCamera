@@ -291,6 +291,7 @@ struct MealLoggingShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: LogAteAllIntent(),
             phrases: [
+                "\(.applicationName)에 다 먹었다고 기록해 줘",
                 "\(.applicationName)에 다 먹음 기록",
                 "\(.applicationName) 다 먹었어"
             ],
@@ -300,6 +301,7 @@ struct MealLoggingShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: LogMealIntent(),
             phrases: [
+                "\(.applicationName)에 식사 기록할래",
                 "\(.applicationName)에 \(\.$meal) 기록해줘",
                 "\(.applicationName)에 \(\.$meal) 먹었다고 남겨줘",
                 "\(.applicationName)에 식사 기록해줘"
@@ -310,6 +312,7 @@ struct MealLoggingShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: TodayMealsIntent(),
             phrases: [
+                "\(.applicationName)에서 오늘 식사 보여 줘",
                 "\(.applicationName) 오늘 뭐 먹었어",
                 "\(.applicationName)에서 오늘 먹은 거 알려줘"
             ],
