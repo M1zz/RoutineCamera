@@ -544,7 +544,7 @@ struct FriendsView: View {
                 group.addTask { @MainActor in
                     do {
                         let loaded = try await manager.loadFriendMealsBatch(friendId: friend.id, dates: [today], album: .diet)
-                        return (friend.id, loaded[today] ?? [:])
+                        return (friend.id, loaded[today])   // 못 받았으면 nil — 빈 날로 치지 않는다
                     } catch {
                         Log.friends.error("\(friend.name) 오늘 식단 조회 실패: \(error.localizedDescription)")
                         return (friend.id, nil)
@@ -1153,13 +1153,17 @@ struct FriendMealsView: View {
     }
 
     /// 당겨서 새로고침: 이미 불러온 날짜의 캐시를 버리고 다시 받아온다.
-    /// (지난 날짜 캐시는 만료되지 않으므로, 친구가 예전 기록을 고쳤을 때의 탈출구)
+    /// (충분히 지난 날짜 캐시는 만료되지 않으므로, 친구가 예전 기록을 고쳤을 때의 탈출구)
     private func refreshLoadedDates() async {
         let dates = dateList
         for date in dates {
             friendManager.invalidateCache(friendId: friend.id, date: date)
         }
         await load(dates: dates)
+    }
+
+    private static var loadFailedMessage: String {
+        String(localized: "기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.")
     }
 
     /// 날짜 묶음을 한 번에 조회. 기록 없는 날도 빈 값으로 남겨 같은 날을 다시 요청하지 않는다.
@@ -1171,13 +1175,14 @@ struct FriendMealsView: View {
                                                                       album: album)
             await MainActor.run {
                 for (date, meals) in loaded { allMeals[date] = meals }
-                loadError = nil
+                // 빠진 날이 있으면 일부를 못 받은 것이다
+                loadError = loaded.count < dates.count ? Self.loadFailedMessage : nil
             }
         } catch {
             // 실패한 날을 빈 날로 치면 "기록이 없어요" 로 보이고 과거로 계속 헛걸음한다 — 실패로 남긴다
             Log.friends.error("기록 로드 실패: \(error.localizedDescription)")
             await MainActor.run {
-                loadError = String(localized: "기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.")
+                loadError = Self.loadFailedMessage
             }
         }
     }
@@ -1199,10 +1204,10 @@ struct TimelineView: View {
     var loadError: String? = nil
     var onRetry: () -> Void = {}
 
-    /// 오늘 기록이 아직 하나도 없는지
+    /// 오늘 기록이 아직 하나도 없는지. 받아 오지 못했으면 모르는 것이지 없는 것이 아니다.
     private var todayIsEmpty: Bool {
         let today = Calendar.current.startOfDay(for: Date())
-        return (allMeals[today]?.isEmpty ?? true)
+        return allMeals[today]?.isEmpty == true
     }
 
     /// 기록이 남아 있는 날짜만

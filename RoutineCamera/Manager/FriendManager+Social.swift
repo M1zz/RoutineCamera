@@ -919,7 +919,7 @@ extension FriendManager {
             if let cached = memoryCache.object(forKey: cacheKey) {
                 out[userId] = cached.meals
             } else if let disk = loadFromDiskCache(friendId: userId, dateString: cacheDateKey, date: date) {
-                memoryCache.setObject(CachedMealData(meals: disk), forKey: cacheKey)
+                rememberMeals(disk, forKey: cacheKey)
                 out[userId] = disk
             } else {
                 missing.append(userId)
@@ -945,16 +945,19 @@ extension FriendManager {
         //    (운동만 하는 멤버의 하루가 통째로 비어 보이지 않게)
         for userId in missing {
             var meals: [MealType: MealRecord] = [:]
+            var isComplete = true
             for album in [AlbumType.diet, .exercise] {
                 for mealType in MealType.allCases where meals[mealType] == nil {
                     let id = CKRecord.ID(recordName: Self.mealRecordName(
                         userId: userId, dateString: dateString, mealType: mealType, album: album))
+                    if Self.failedToLoad(fetched[id]) { isComplete = false }
                     guard case .success(let record)? = fetched[id] else { continue }
                     meals[mealType] = Self.mealRecord(from: record, date: date, mealType: mealType)
                 }
             }
             out[userId] = meals
-            cacheMeals(meals, friendId: userId, dateString: cacheDateKey)
+            // 덜 받은 하루는 보여 주기만 하고 남기지 않는다
+            if isComplete { cacheMeals(meals, friendId: userId, dateString: cacheDateKey) }
         }
 
         Log.friends.debug("그룹 식단 조회: \(dateString) — 캐시 \(userIds.count - missing.count)명 / 신규 \(missing.count)명")
@@ -963,6 +966,7 @@ extension FriendManager {
 
     /// 한 친구의 여러 날짜 식단을 한 번에 조회.
     /// 기록이 없는 날도 빈 값으로 돌려주므로, 화면에서 "없는 날"을 숨기면서도 같은 날을 다시 요청하지 않는다.
+    /// 끼니 하나라도 받지 못한 날은 결과에서 빠진다 — 빈 값은 "없음", 빠진 날은 "모름" 이다.
     func loadFriendMealsBatch(friendId: String, dates: [Date],
                               album: AlbumType = .diet) async throws -> [Date: [MealType: MealRecord]] {
         var out: [Date: [MealType: MealRecord]] = [:]
@@ -975,7 +979,7 @@ extension FriendManager {
             if let cached = memoryCache.object(forKey: cacheKey) {
                 out[date] = cached.meals
             } else if let disk = loadFromDiskCache(friendId: friendId, dateString: cacheDateKey, date: date) {
-                memoryCache.setObject(CachedMealData(meals: disk), forKey: cacheKey)
+                rememberMeals(disk, forKey: cacheKey)
                 out[date] = disk
             } else {
                 missing.append(date)
@@ -997,18 +1001,27 @@ extension FriendManager {
         for date in missing {
             let dateString = DayKey.string(from: date)
             var meals: [MealType: MealRecord] = [:]
+            var isComplete = true
             for mealType in MealType.allCases {
                 let id = CKRecord.ID(recordName: Self.mealRecordName(
                     userId: friendId, dateString: dateString, mealType: mealType, album: album))
+                if Self.failedToLoad(fetched[id]) { isComplete = false }
                 guard case .success(let record)? = fetched[id] else { continue }
                 meals[mealType] = Self.mealRecord(from: record, date: date, mealType: mealType)
             }
+            guard isComplete else { continue }
             out[date] = meals
             cacheMeals(meals, friendId: friendId, dateString: dateString + album.recordSuffix)
         }
 
         Log.friends.debug("친구 식단 배치 조회: 캐시 \(dates.count - missing.count)일 / 신규 \(missing.count)일")
         return out
+    }
+
+    /// 받지 못한 기록인지. 서버에 원래 없는 것(unknownItem)은 "없음" 이라 실패가 아니다.
+    private static func failedToLoad(_ result: Result<CKRecord, Error>?) -> Bool {
+        guard case .failure(let error)? = result else { return false }
+        return (error as? CKError)?.code != .unknownItem
     }
 
     /// 레코드 ID를 100개씩 끊어서 조회 (CloudKit 요청 크기 제한 대응)

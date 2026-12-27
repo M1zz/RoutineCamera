@@ -5,10 +5,10 @@
 //  친구·그룹 식단의 로컬 영구 캐시
 //
 //  설계 의도
-//  - **지난 날짜의 기록은 바뀌지 않는다** → 한 번 받아오면 만료 없이 계속 쓴다.
-//    오늘/최근 3일만 짧게 만료시켜 새 기록을 반영한다.
+//  - 그날이 지나고 충분히 뒤에 받은 기록은 만료 없이 계속 쓴다. 사진은 늦게 도착할 수 있으므로
+//    그 전에 받은 것은 만료시켜 다시 물어본다 (기준은 코어 FriendDayFreshness).
 //  - **기록이 없는 날도 "없음"으로 캐시**한다. 그러지 않으면 빈 날을 화면에 들를 때마다
-//    CloudKit에 다시 물어보게 된다.
+//    CloudKit에 다시 물어보게 된다. 빈 날은 한 달 동안 하루에 한 번 다시 물어본다.
 //  - 사진은 JSON 옆에 파일로 저장하고, 캐시 디렉터리는 시스템이 임의로 지우는
 //    Caches가 아니라 Application Support에 둔다 (iCloud 백업에서는 제외).
 //  - 사진이 쌓이므로 총 용량 상한을 두고, 넘으면 오래 전에 받은 것부터 통째로 지운다.
@@ -45,7 +45,7 @@ final class FriendMealCache {
 
     /// 캐시된 기록. 없거나 만료됐으면 nil.
     /// 빈 딕셔너리는 "그 날은 기록이 없다"는 캐시된 사실이다.
-    /// allowStale 이면 만료된 것도 지우지 않고 돌려준다 (새로 받는 동안 먼저 보여 주는 용도).
+    /// allowStale 이면 만료된 것도 돌려준다 (새로 받는 동안 먼저 보여 주는 용도).
     func load(friendId: String, dateString: String, date: Date, allowStale: Bool = false) -> [MealType: MealRecord]? {
         let key = Self.cacheKey(friendId: friendId, dateString: dateString)
         let fileURL = root.appendingPathComponent("\(key).json")
@@ -55,10 +55,9 @@ final class FriendMealCache {
             return nil
         }
 
-        guard allowStale || isFresh(cachedAt: cached.cachedAt, recordDate: date) else {
-            remove(key: key)
-            return nil
-        }
+        // 만료된 것은 지우지 않는다 — 새로 받으면 같은 자리에 덮어쓴다 (빈 날마다 폴더를 뒤지면 화면이 멈춘다)
+        guard allowStale || FriendDayFreshness.isFresh(cachedAt: cached.cachedAt, recordDate: date,
+                                                       isEmpty: cached.meals.isEmpty) else { return nil }
 
         var meals: [MealType: MealRecord] = [:]
         for (rawMealType, info) in cached.meals {
@@ -134,21 +133,6 @@ final class FriendMealCache {
             try? fileManager.removeItem(at: file)
         }
         Log.friends.info("전체 삭제 완료")
-    }
-
-    // MARK: - 만료 정책
-
-    /// 지난 날짜의 기록은 더 이상 바뀌지 않으므로 만료시키지 않는다.
-    private func isFresh(cachedAt: Date, recordDate: Date) -> Bool {
-        let age = Date().timeIntervalSince(cachedAt)
-        let dayGap = Calendar.current.dateComponents([.day],
-                                                     from: Calendar.current.startOfDay(for: recordDate),
-                                                     to: Calendar.current.startOfDay(for: Date())).day ?? 0
-        switch dayGap {
-        case ..<1:   return age < 15 * 60        // 오늘 — 15분
-        case 1...3:  return age < 6 * 60 * 60    // 최근 3일 — 6시간
-        default:     return true                  // 그 이전 — 만료 없음
-        }
     }
 
     // MARK: - 용량 관리

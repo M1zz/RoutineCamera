@@ -153,8 +153,9 @@ class MealRecordStore: ObservableObject {
 
     // CloudKit 업로드 추적
     // 업로드 필요한 날짜들 — 기기에 남겨 둔다 (5초 안에 앱을 닫거나 업로드가 실패해도 다음에 다시 올린다)
-    private var dirtyDates: Set<String> = [] {
-        didSet { userDefaults.set(Array(dirtyDates), forKey: dirtyDatesKey) }
+    // 올리는 중인 날도 올라간 것이 확인될 때까지 남는다 (ShareUploadQueue)
+    private var shareQueue = ShareUploadQueue() {
+        didSet { userDefaults.set(Array(shareQueue.unsent), forKey: dirtyDatesKey) }
     }
     private let dirtyDatesKey = "pendingUploadDates_v1"
     /// 날짜별 기록 지문. 실제로 바뀐 날짜만 업로드하기 위한 기준값
@@ -180,7 +181,7 @@ class MealRecordStore: ObservableObject {
         movePhotosOutOfDefaultsIfNeeded()
         removeStaleStandardCopiesIfNeeded()
         establishFingerprintBaselineIfNeeded()
-        dirtyDates = Set(userDefaults.stringArray(forKey: dirtyDatesKey) ?? [])
+        shareQueue = ShareUploadQueue(unsent: Set(userDefaults.stringArray(forKey: dirtyDatesKey) ?? []))
         drainPendingAteAll()
 
         // SettingsManager의 albumType 변경 감지
@@ -207,7 +208,7 @@ class MealRecordStore: ObservableObject {
             Task { @MainActor [weak self] in
                 self?.drainPendingAteAll()
                 // 지난번에 못 올린 날짜가 있으면 다시 올린다
-                if self?.dirtyDates.isEmpty == false { self?.scheduleDelayedUpload() }
+                if self?.shareQueue.waiting.isEmpty == false { self?.scheduleDelayedUpload() }
             }
         }
 
@@ -664,18 +665,18 @@ class MealRecordStore: ObservableObject {
         // 저장 시점 기준 최근 며칠이 아니라, **실제로 내용이 바뀐 날짜**만 업로드 대상으로 표시한다.
         // (예전에는 최근 3일만 표시해서, 오래된 기록을 고쳐도 서버에 반영되지 않았다)
         let current = currentDateFingerprints()
-        dirtyDates.formUnion(MealShareFingerprint.changedDays(current: current, stored: storedFingerprints()))
+        shareQueue.add(MealShareFingerprint.changedDays(current: current, stored: storedFingerprints()))
         dateFingerprints = current
         persistFingerprints()
 
         // 운동도 같은 방식으로. 업로드는 날짜 단위라 어느 쪽이 바뀌든 그 날을 올리면 된다.
         let currentExercise = currentExerciseFingerprints()
-        dirtyDates.formUnion(MealShareFingerprint.changedDays(current: currentExercise, stored: storedExerciseFingerprints()))
+        shareQueue.add(MealShareFingerprint.changedDays(current: currentExercise, stored: storedExerciseFingerprints()))
         exerciseDateFingerprints = currentExercise
         persistExerciseFingerprints()
 
-        if !dirtyDates.isEmpty {
-            Log.share.debug("업로드 대기 날짜: \(self.dirtyDates.sorted())")
+        if !shareQueue.waiting.isEmpty {
+            Log.share.debug("업로드 대기 날짜: \(self.shareQueue.waiting.sorted())")
         }
     }
 
@@ -755,7 +756,7 @@ class MealRecordStore: ObservableObject {
 
     /// 대기 중인 업로드가 있으면 올린다 (iCloud 확인이 끝났을 때 FriendManager 가 부른다)
     func uploadPendingIfNeeded() {
-        guard !dirtyDates.isEmpty else { return }
+        guard !shareQueue.waiting.isEmpty else { return }
         scheduleDelayedUpload()
     }
 
@@ -774,7 +775,7 @@ class MealRecordStore: ObservableObject {
 
     /// dirty로 표시된 날짜만 업로드
     private func uploadDirtyDates() {
-        guard !dirtyDates.isEmpty else {
+        guard !shareQueue.waiting.isEmpty else {
             Log.share.debug("업로드할 날짜 없음")
             return
         }
@@ -782,21 +783,23 @@ class MealRecordStore: ObservableObject {
         // 로그인 확인 전이면 기다린다 — 지금 올리면 실패로 끝나고 날짜만 다시 쌓인다
         guard FriendManager.shared.isSignedIn, !FriendManager.shared.myUserId.isEmpty,
               SettingsManager.shared.shareMealsToCloud else {
-            Log.share.info("업로드 보류 (로그인 전 또는 공유 꺼짐) - \(self.dirtyDates.count)개 날짜 대기")
+            Log.share.info("업로드 보류 (로그인 전 또는 공유 꺼짐) - \(self.shareQueue.waiting.count)개 날짜 대기")
             return
         }
 
-        Log.share.info("스마트 업로드 시작 - \(self.dirtyDates.count)개 날짜")
-
-        let datesToUpload = dirtyDates
-        dirtyDates.removeAll()  // 먼저 클리어 (업로드 중 생긴 변경은 새로 쌓인다)
+        // 이미 올리는 중이면 비어 있다 — 그 업로드가 끝날 때 새로 쌓인 날을 이어서 올린다
+        let datesToUpload = shareQueue.begin()
+        guard !datesToUpload.isEmpty else { return }
+        Log.share.info("스마트 업로드 시작 - \(datesToUpload.count)개 날짜")
 
         _Concurrency.Task {
-            var failed: Set<String> = []
-
             for dateString in datesToUpload.sorted() {
                 // 날짜 문자열을 Date로 변환
-                guard let date = DayKey.date(from: dateString) else { continue }
+                guard let date = DayKey.date(from: dateString) else {
+                    shareQueue.markSent(dateString)  // 읽을 수 없는 날짜는 다시 시도해도 같다
+                    continue
+                }
+                var isSent = true
 
                 // 음식과 운동을 각각 올린다. 서버에서는 레코드 이름이 달라 서로 덮어쓰지 않는다.
                 for album in AlbumType.allCases {
@@ -814,20 +817,23 @@ class MealRecordStore: ObservableObject {
                         }
                     } catch {
                         Log.share.error("\(dateString) \(album.rawValue) 업로드 실패: \(error.localizedDescription)")
-                        failed.insert(dateString)
+                        isSent = false
                     }
                 }
+                if isSent { shareQueue.markSent(dateString) }
             }
 
             await MainActor.run {
                 self.lastUploadTime = Date()
                 // 실패한 날짜는 다시 대기열로 — 앱이 다시 앞으로 오거나 다음에 저장할 때 올린다
-                self.dirtyDates.formUnion(failed)
-                if failed.isEmpty {
+                let failedCount = self.shareQueue.uploading.count
+                let hasNewChanges = self.shareQueue.finish()
+                if failedCount == 0 {
                     Log.share.info("스마트 업로드 완료")
                 } else {
-                    Log.share.warning("업로드 실패 \(failed.count)개 날짜 — 다음에 다시 시도")
+                    Log.share.warning("업로드 실패 \(failedCount)개 날짜 — 다음에 다시 시도")
                 }
+                if hasNewChanges { self.uploadDirtyDates() }
             }
         }
     }

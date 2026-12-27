@@ -507,12 +507,20 @@ class FriendManager: ObservableObject {
         diskCache.save(friendId: friendId, dateString: dateString, meals: meals)
     }
 
-    /// 메모리 + 디스크에 함께 저장. 메모리 비용은 사진 바이트 기준으로 계산한다.
-    func cacheMeals(_ meals: [MealType: MealRecord], friendId: String, dateString: String) {
+    /// 받아 온 하루를 메모리에 올린다. 비용은 사진 바이트 기준으로 계산한다.
+    /// 빈 날은 올리지 않는다 — 메모리에는 만료가 없어, 늦게 도착한 사진이 앱을 끌 때까지 안 보인다.
+    func rememberMeals(_ meals: [MealType: MealRecord], forKey key: NSString) {
+        guard !meals.isEmpty else {
+            memoryCache.removeObject(forKey: key)
+            return
+        }
         let cost = meals.values.reduce(0) { $0 + ($1.beforeImageData?.count ?? 0) + ($1.afterImageData?.count ?? 0) }
-        memoryCache.setObject(CachedMealData(meals: meals),
-                              forKey: "\(friendId)_\(dateString)" as NSString,
-                              cost: cost)
+        memoryCache.setObject(CachedMealData(meals: meals), forKey: key, cost: cost)
+    }
+
+    /// 메모리 + 디스크에 함께 저장
+    func cacheMeals(_ meals: [MealType: MealRecord], friendId: String, dateString: String) {
+        rememberMeals(meals, forKey: "\(friendId)_\(dateString)" as NSString)
         saveToDiskCache(friendId: friendId, dateString: dateString, meals: meals)
     }
 
