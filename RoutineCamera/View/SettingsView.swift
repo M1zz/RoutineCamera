@@ -4,7 +4,8 @@
 //
 //  설정 화면 — 두 단계 위계.
 //  첫 화면: 요금제와 응원 → 기록(끼니 시간 · 알림 · 화면) → 사진(저장 · 날짜 도장 · 음식 분석)
-//          → 계정 · 공유(iCloud 백업 · 식단 공유 · 잠금) → 지원 → 개발용.
+//          → 계정 · 공유(iCloud 백업 · 식단 공유 · 잠금) → 지원 → 정보.
+//  요금제와 응원 · 지원 · 정보 칸은 LeeoKit(`LeeoSettingsList`)이 모든 앱에서 같은 순서로 그린다. 여기는 이 앱만의 설정이다.
 //  줄마다 지금 값(켜짐 · 꺼짐 · 챙길 식사)이 오른쪽에 보이고, 세부 항목은 줄을 눌러 한 단계 안에서 고친다.
 //  설명 글은 따로 줄을 차지하지 않고 바로 위 항목에 붙는다 (사이 구분선 없음).
 //
@@ -29,8 +30,6 @@ struct SettingsView: View {
     @State private var showingPaywall = false
     @State private var paywallLead: ProFeature?
     @State private var showingManageSubscription = false
-    @State private var isRestoring = false
-    @State private var restoreMessage: String?
 
     @State private var showingSampleDataAlert = false
     @State private var showingClearDataAlert = false
@@ -40,13 +39,12 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                // 요금제 · 응원 · 선물을 한 칸에. 돈 이야기는 맨 위 여기에만 있다.
+            LeeoSettingsList(RoutineCameraSpec.self) {
                 planSection
+            } content: {
                 recordGroup
                 photoGroup
                 accountGroup
-                supportSection
                 #if DEBUG
                 devSection
                 #endif
@@ -513,99 +511,23 @@ struct SettingsView: View {
 
     // MARK: - 요금제와 응원
 
-    /// 요금제(산 사람은 회원 카드) → 개발자 응원하기 → 선물하기 → 구매 복원. 돈 이야기는 이 한 칸에 모여 있다.
+    /// 설정 맨 위 '요금제와 응원'. 줄은 LeeoKit 이 그린다.
+    /// 구독 관리는 내 회원 카드 안에, 구매 복원은 요금제 화면에 있다.
     @ViewBuilder private var planSection: some View {
-        Section {
-            planRows
-            // 개발자 응원하기 — 팁 상품이 App Store 에서 와야 줄이 선다. 응원한 사람에게는 지금 단계가 줄 안에 보인다.
-            if let tipJar = subscription.tipJar {
-                LeeoTipJarLink<RoutineCameraSpec>(tipJar: tipJar)
-            }
-            // 선물하기 — 누르면 선물 화면으로 들어간다
-            if let gift = subscription.gift {
-                GiftRow(gift: gift, last: subscription.gifts.last ?? gift, gifts: subscription.gifts)
-            }
-            restoreButton
-        } header: {
-            Text(LeeoTipText.planSection)
-        } footer: {
-            if !subscription.isPro {
-                Text("기록, 위젯, 친구와 공유, 그룹 참여는 계속 무료예요.")
-            }
-        }
-    }
-
-    @ViewBuilder private var planRows: some View {
-        // 산 사람은 눌러서 내 회원 카드로 들어간다
-        LeeoPlanLink<RoutineCameraSpec>(subscription.plan) {
-            Label {
-                VStack(alignment: .leading, spacing: 2) {
-                    if let tier = subscription.tier {
-                        Text("세끼 \(tier.name) 사용 중", comment: "Settings: current paid tier (tier name)")
-                            .font(.headline)
-                        caption(Text(subscription.isTopTier
-                                     ? String(localized: "모든 기능을 쓸 수 있어요.")
-                                     : String(localized: "프로로 올리면 식사 지도, 주간 리포트, 내보내기까지 써요.")))
-                    } else if subscription.hasGroupPro {
-                        Text("그룹 덕분에 프로를 쓰고 있어요")
-                            .font(.headline)
-                        caption("그룹에 있는 동안 모든 기능을 쓸 수 있어요.")
-                    } else {
-                        // 이름은 바로 아래 단추가 말한다 — 여기는 무엇을 얻는지만
-                        caption("그룹 여러 개, 자세한 통계, Face ID 잠금, 식사 지도, 내보내기")
-                    }
-                }
-            } icon: {
-                Image(systemName: "crown.fill").foregroundColor(.gochujang)
-            }
-        } plans: {
+        LeeoPlanSection<RoutineCameraSpec>(tiers: SubscriptionManager.tierNames, plan: subscription.plan,
+                                           tipJar: subscription.tipJar, gifts: subscription.giftsForSale) {
             LeeoPaywallView<RoutineCameraSpec>(showcases: ProFeature.showcases(leading: nil))
-        }
-
-        // 다음 칸이 있으면 꽉 찬 단추로 — 설정에서 가장 먼저 눈에 들어오는 길
-        if !subscription.isTopTier {
-            Button {
-                paywallLead = nil
-                showingPaywall = true
-            } label: {
-                Text(subscription.tier == nil
-                     ? String(localized: "플러스 · 프로 보기", comment: "Settings: filled button opening the paywall (free user)")
-                     : String(localized: "프로로 올리기"))
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
-            }
-            .buttonStyle(.borderedProminent)
-            .listRowSeparator(.hidden)
-        }
-        if subscription.tier != nil {
-            Button("구독 관리") { showingManageSubscription = true }
-        }
-    }
-
-    /// 구매 복원 — 다른 기기에서 샀거나 다시 설치했을 때 (심사 필수). 칸 끝에 둔다.
-    @ViewBuilder private var restoreButton: some View {
-        Button {
-            Task {
-                isRestoring = true
-                let restored = await subscription.restore()
-                isRestoring = false
-                restoreMessage = restored
-                    ? String(localized: "구매를 되찾았어요.", comment: "Settings: restore purchases succeeded")
-                    : String(localized: "되찾을 구매가 없어요. 산 Apple 계정으로 로그인했는지 확인해 주세요.", comment: "Settings: restore purchases found nothing")
-            }
-        } label: {
-            HStack {
-                Label("구매 복원", systemImage: "arrow.clockwise")
-                if isRestoring {
-                    Spacer()
-                    ProgressView()
-                }
+        } manage: {
+            if subscription.tier != nil {
+                Button(LeeoLadderText.manageSubscription) { showingManageSubscription = true }
             }
         }
-        .disabled(isRestoring)
-        if let restoreMessage {
-            caption(Text(restoreMessage))
+        // 그룹에게서 받은 프로는 산 요금제가 아니라 위 칸에 보이지 않는다. 왜 다 열려 있는지 여기서 말한다.
+        if subscription.hasGroupPro && !subscription.isTopTier {
+            Section {
+                Label("그룹 덕분에 프로를 쓰고 있어요", systemImage: "person.3")
+                caption("그룹에 있는 동안 모든 기능을 쓸 수 있어요.")
+            }
         }
     }
 
@@ -615,16 +537,6 @@ struct SettingsView: View {
     @ViewBuilder private var foodAnalysisRows: some View {
         Toggle(isOn: $settingsManager.autoFoodAnalysis) {
             Label("찍으면 음식 자동 분석", systemImage: "sparkles")
-        }
-    }
-
-    // MARK: - 지원
-
-    @ViewBuilder private var supportSection: some View {
-        Section(header: Text("지원")) {
-            LeeoSupportSection<RoutineCameraSpec>()
-            LeeoShareAppLink<RoutineCameraSpec>()
-            NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
         }
     }
 
@@ -670,78 +582,6 @@ struct SettingsView: View {
             .foregroundColor(.secondary)
             .fixedSize(horizontal: false, vertical: true)   // 길어도 줄여 자르지 않고 다 보이게
             .listRowSeparator(.hidden, edges: .top)         // 바로 위 항목의 설명 — 사이에 선을 긋지 않는다
-    }
-}
-
-// MARK: - 선물하기
-
-/// 설정의 선물하기 한 줄. 누르면 선물 화면(`SettingsGiftView`)으로 들어간다.
-/// ⚠️ 선물 엔진은 따로 관찰한다 — 상품은 앱이 뜬 뒤에 오는데 그 변화가 `SubscriptionManager` 로 전해지지 않는다.
-///    첫 선물과 마지막 선물을 지켜본다. 상품은 적힌 순서대로 불러오므로 마지막이 오면 다 온 것이다.
-private struct GiftRow: View {
-    @ObservedObject var gift: LeeoGiftStore
-    @ObservedObject var last: LeeoGiftStore
-    let gifts: [LeeoGiftStore]
-
-    var body: some View {
-        if SettingsGiftView.hasContent(gifts) {
-            NavigationLink {
-                SettingsGiftView(gift: gift, gifts: gifts)
-            } label: {
-                Label(String(localized: "선물하기", comment: "Settings: gift entry opening the gift page"), systemImage: "gift.fill")
-            }
-        }
-    }
-}
-
-/// 설정 ▸ 선물하기. 들어가면 등급 · 기간(평생 프로, 플러스 · 프로 1개월 · 1년)을 고르고 바로 선물하는 화면이다
-/// (LeeoKit `LeeoGiftPickerView`, 클립키보드와 같은 한 번 들어가기).
-///
-/// ⚠️ 상품이 App Store 에서 와야 보내기가 선다(`isAvailable`). 단, 이미 결제했거나 주고받은 선물이 있는 사람에게는
-///    늘 보인다(코드를 다시 보거나 문의까지 갈 길이 있어야 한다).
-/// ⚠️ 화면 문구는 LeeoKit 카탈로그(`LeeoGiftText`)에 24개 언어로 이미 있다.
-private struct SettingsGiftView: View {
-    @ObservedObject var gift: LeeoGiftStore
-    let gifts: [LeeoGiftStore]
-    @State private var showSupport = false
-
-    /// 보낼 수 있는 선물 — 선물 판매가 열렸거나 보낸 · 보내는 중인 선물이 있는 것.
-    /// 싼 것부터: 플러스 1개월 · 1년, 프로 1개월 · 1년 · 평생. 처음 골라 둔 줄은 맨 끝(프로 평생)이다.
-    private static func senders(_ gifts: [LeeoGiftStore]) -> [LeeoGiftStore] {
-        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
-        func rank(_ gift: LeeoGiftStore) -> Int {
-            (gift.config.tierName == "Plus" ? 0 : 10) + (terms.firstIndex(of: gift.config.term) ?? 0)
-        }
-        return gifts
-            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
-            .sorted { rank($0) < rank($1) }
-    }
-    /// 받은 선물 — 받는 사람은 보낸 링크를 누르면 끝이라 따로 받는 칸이 없다.
-    /// 예전 방식(선물 코드)으로 이미 받은 사람에게만 그 기록을 보여 준다.
-    private static func showsRedeem(_ gift: LeeoGiftStore) -> Bool { gift.redeemed != nil }
-
-    /// 설정에 선물하기 줄을 세울지
-    static func hasContent(_ gifts: [LeeoGiftStore]) -> Bool {
-        !senders(gifts).isEmpty || gifts.first.map(showsRedeem) == true
-    }
-
-    var body: some View {
-        Group {
-            // 선물이 안 되면 결제 번호·코드를 붙여 문의하게 한다 — 막힌 사람을 놓치지 않게.
-            let senders = Self.senders(gifts)
-            if senders.isEmpty {
-                LeeoGiftRedeemView<RoutineCameraSpec>(gift: gift, onContactSupport: { showSupport = true })
-            } else {
-                LeeoGiftPickerView<RoutineCameraSpec>(gifts: senders, showsRedeemLink: Self.showsRedeem(gift),
-                                                      onContactSupport: { showSupport = true })
-            }
-        }
-        .sheet(isPresented: $showSupport) {
-            NavigationStack {
-                LeeoFeedbackView<RoutineCameraSpec>(initialType: .bug, extraInfo: gifts.flatMap(\.supportLines),
-                                                    initialCategory: .purchase)
-            }
-        }
     }
 }
 

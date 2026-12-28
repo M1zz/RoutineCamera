@@ -155,10 +155,14 @@ final class SubscriptionManager: ObservableObject {
         #else
         store = LeeoStore(config: RoutineCameraSpec.paywall!)
         #endif
-        cancellable = store.objectWillChange.sink { [weak self] _ in
+        // 선물 상품은 앱이 뜬 뒤에 하나씩 온다. 함께 지켜봐야 설정의 선물하기 줄이 다 온 것을 안다.
+        cancellable = Publishers.MergeMany([store.objectWillChange] + store.gifts.map(\.objectWillChange)).sink { [weak self] _ in
             self?.objectWillChange.send()
         }
     }
+
+    /// 파는 등급 이름, 낮은 것부터 (플러스, 프로)
+    static let tierNames = RoutineCameraSpec.paywall?.gate.tiers.map(\.name) ?? []
 
     /// 플러스든 프로든 유료 등급이 하나라도 있는지
     var isPro: Bool { store.hasPro }
@@ -181,11 +185,14 @@ final class SubscriptionManager: ObservableObject {
         UserDefaults.standard.set(date, forKey: "groupProUntil")
     }
 
-    /// 프로 선물 엔진. 받은 선물은 LeeoStore 가 권한에 합치므로 `isPro` 가 그대로 따라온다.
-    var gift: LeeoGiftStore? { store.gift }
-
-    /// 모든 선물 엔진(평생 프로 + 구독 선물), Spec 에 적은 순서.
-    var gifts: [LeeoGiftStore] { store.gifts }
+    /// 설정에서 권하는 선물, 싼 것부터: 플러스 1개월 · 1년, 프로 1개월 · 1년 · 평생. 처음 골라 둔 줄은 맨 끝(프로 평생)이다.
+    var giftsForSale: [LeeoGiftStore] {
+        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        func rank(_ gift: LeeoGiftStore) -> Int {
+            (gift.config.tierName == "Plus" ? 0 : 10) + (terms.firstIndex(of: gift.config.term) ?? 0)
+        }
+        return store.gifts.sorted { rank($0) < rank($1) }
+    }
 
     /// 팁 엔진. 상품 로드·결제 갱신은 LeeoStore 가 맡는다.
     var tipJar: LeeoTipJar? { store.tipJar }
