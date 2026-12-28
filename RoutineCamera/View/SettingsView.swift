@@ -516,7 +516,7 @@ struct SettingsView: View {
     @ViewBuilder private var planSection: some View {
         LeeoPlanSection<RoutineCameraSpec>(tiers: SubscriptionManager.tierNames, plan: subscription.plan,
                                            tipJar: subscription.tipJar, gifts: subscription.giftsForSale) {
-            LeeoPaywallView<RoutineCameraSpec>(showcases: ProFeature.showcases(leading: nil))
+            SekkiPaywall()
         } manage: {
             if subscription.tier != nil {
                 Button(LeeoLadderText.manageSubscription) { showingManageSubscription = true }
