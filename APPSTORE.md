@@ -51,6 +51,7 @@ VoiceOver로도 모든 기록을 남기고 볼 수 있습니다.
 
 구독 안내
 세끼 플러스와 세끼 프로 구독은 각각 연간과 월간이 있고, 결제는 구입을 확인할 때 Apple ID 계정으로 청구됩니다. 구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 자동으로 갱신되며, 설정의 Apple ID 구독 관리에서 언제든 해지할 수 있습니다.
+처음 구독하는 분은 연간 구독 첫 해를 할인된 가격으로 시작합니다.
 
 이용약관(EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 서비스 이용약관: https://m1zz.github.io/RoutineCamera/terms.html
@@ -120,6 +121,7 @@ Every entry can be logged and viewed with VoiceOver.
 
 About subscriptions
 Sekki Plus and Sekki Pro are each available as a yearly or monthly subscription. Payment is charged to your Apple ID account when you confirm the purchase. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. You can cancel anytime in your Apple ID subscription settings.
+New subscribers get their first year of the yearly plan at a reduced price.
 
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Terms of Service: https://m1zz.github.io/RoutineCamera/en/terms.html
@@ -188,6 +190,7 @@ Every entry can be logged and viewed with VoiceOver.
 
 About subscriptions
 Sekki Plus and Sekki Pro are each available as a yearly or monthly subscription. Payment is charged to your Apple ID account when you confirm the purchase. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. You can cancel anytime in your Apple ID subscription settings.
+New subscribers get their first year of the yearly plan at a reduced price.
 
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Terms of Service: https://m1zz.github.io/RoutineCamera/en/terms.html
@@ -256,6 +259,7 @@ Plus 可以创建多个群组、把几周前的饮食和今天并排对比、查
 
 订阅说明
 Sekki Plus 和 Sekki Pro 均提供年度和月度订阅。确认购买时，费用将从你的 Apple ID 账户中扣除。除非在当前订阅期结束前至少24小时取消，否则订阅会自动续期。你可以随时在 Apple ID 的订阅设置中取消。
+首次订阅的用户，年度订阅第一年享受优惠价。
 
 使用条款（EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 服务条款：https://m1zz.github.io/RoutineCamera/zh-Hans/terms.html
@@ -324,6 +328,7 @@ Plus 可以建立多個群組、把幾週前和今天的餐點並排比較、查
 
 訂閱說明
 Sekki Plus 與 Sekki Pro 皆提供年度與月度訂閱。確認購買時，款項會從你的 Apple ID 帳號扣款。除非在目前訂閱期間結束前至少 24 小時取消，否則訂閱會自動續訂。你可以隨時到 Apple ID 的訂閱設定中取消。
+首次訂閱的使用者，年度訂閱第一年享有優惠價。
 
 使用條款 (EULA)：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 服務條款：https://m1zz.github.io/RoutineCamera/zh-Hant/terms.html
@@ -392,6 +397,7 @@ Plusでは、複数のグループの作成、数週間前と今日の食事の�
 
 サブスクリプションについて
 Sekki PlusとSekki Proには、それぞれ年間と月間のサブスクリプションがあります。お支払いは、購入の確認時にApple IDアカウントに請求されます。サブスクリプションは、現在の期間が終了する24時間前までに解約しない限り、自動的に更新されます。解約は、Apple IDのサブスクリプション設定からいつでもできます。
+はじめて登録する方は、年間プランの最初の1年を割引価格で始められます。
 
 利用規約（EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 サービス利用規約：https://m1zz.github.io/RoutineCamera/ja/terms.html
@@ -460,6 +466,7 @@ Sekki Plus и Pro
 
 О подписке
 Sekki Plus и Sekki Pro доступны по годовой или месячной подписке. Оплата списывается с вашего Apple ID при подтверждении покупки. Подписка продлевается автоматически, если не отменить её минимум за 24 часа до конца текущего периода. Отменить подписку можно в любой момент в настройках подписок вашего Apple ID.
+Новые подписчики получают первый год годовой подписки по сниженной цене.
 
 Условия использования (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Условия обслуживания: https://m1zz.github.io/RoutineCamera/ru/terms.html
@@ -528,6 +535,7 @@ Puedes registrar y ver todas las comidas con VoiceOver.
 
 Información sobre la suscripción
 Sekki Plus y Sekki Pro están disponibles como suscripción anual o mensual. El pago se carga a tu cuenta de Apple ID al confirmar la compra. Las suscripciones se renuevan automáticamente, a menos que se cancelen al menos 24 horas antes de que termine el periodo en curso. Puedes cancelar cuando quieras en la configuración de suscripciones de tu Apple ID.
+Si te suscribes por primera vez, el primer año del plan anual tiene un precio reducido.
 
 Términos de uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Términos del servicio: https://m1zz.github.io/RoutineCamera/es/terms.html
@@ -596,6 +604,7 @@ Jeder Eintrag lässt sich mit VoiceOver erfassen und ansehen.
 
 Zu den Abos
 Sekki Plus und Sekki Pro gibt es jeweils als Jahres- oder Monatsabo. Die Zahlung wird deinem Apple-ID-Account belastet, sobald du den Kauf bestätigst. Abos verlängern sich automatisch, es sei denn, du kündigst mindestens 24 Stunden vor Ablauf des aktuellen Zeitraums. Du kannst jederzeit in den Abo-Einstellungen deiner Apple-ID kündigen.
+Wer zum ersten Mal abonniert, erhält das erste Jahr des Jahresabos zum reduzierten Preis.
 
 Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Nutzungsbedingungen: https://m1zz.github.io/RoutineCamera/de/terms.html
@@ -664,6 +673,7 @@ Chaque enregistrement peut être créé et consulté avec VoiceOver.
 
 À propos des abonnements
 Sekki Plus et Sekki Pro sont chacun proposés en abonnement annuel ou mensuel. Le paiement est débité de votre compte Apple lors de la confirmation de l’achat. Les abonnements se renouvellent automatiquement, sauf résiliation au moins 24 heures avant la fin de la période en cours. Vous pouvez résilier à tout moment dans les réglages d’abonnement de votre compte Apple.
+Les nouveaux abonnés bénéficient d'un prix réduit pour la première année de l'abonnement annuel.
 
 Conditions d’utilisation (EULA) : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Conditions de service : https://m1zz.github.io/RoutineCamera/fr/terms.html
@@ -733,6 +743,7 @@ Ogni voce può essere registrata e consultata con VoiceOver.
 
 Informazioni sugli abbonamenti
 Sekki Plus e Sekki Pro sono disponibili come abbonamento annuale o mensile. Il pagamento viene addebitato sul tuo account Apple alla conferma dell’acquisto. Gli abbonamenti si rinnovano automaticamente, a meno che non vengano annullati almeno 24 ore prima della fine del periodo in corso. Puoi annullare in qualsiasi momento nelle impostazioni degli abbonamenti del tuo ID Apple.
+Chi si abbona per la prima volta ha il primo anno del piano annuale a prezzo ridotto.
 
 Condizioni d’uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Termini di servizio: https://m1zz.github.io/RoutineCamera/it/terms.html
@@ -801,6 +812,7 @@ Todos os registros podem ser feitos e consultados com o VoiceOver.
 
 Sobre a assinatura
 O Sekki Plus e o Sekki Pro estão disponíveis em assinatura anual ou mensal. O pagamento é cobrado na sua conta do Apple ID quando você confirma a compra. As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do fim do período atual. Você pode cancelar a qualquer momento nos ajustes de assinaturas do seu Apple ID.
+Quem assina pela primeira vez tem o primeiro ano do plano anual com preço reduzido.
 
 Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Termos de Serviço: https://m1zz.github.io/RoutineCamera/pt-BR/terms.html
@@ -869,6 +881,7 @@ Sekki พลัส และ โปร
 
 ข้อมูลการสมัครสมาชิก
 Sekki พลัส และ Sekki โปร มีให้สมัครเป็นรายปีหรือรายเดือน ระบบจะเรียกเก็บเงินจากบัญชี Apple ID ของคุณเมื่อยืนยันการซื้อ การสมัครสมาชิกจะต่ออายุอัตโนมัติ เว้นแต่จะยกเลิกอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบปัจจุบัน คุณยกเลิกได้ทุกเมื่อในการตั้งค่าการสมัครสมาชิกของ Apple ID
+ผู้ที่สมัครครั้งแรกจะได้ราคาพิเศษสำหรับปีแรกของแพ็กเกจรายปี
 
 เงื่อนไขการใช้งาน (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 ข้อกำหนดการใช้บริการ: https://m1zz.github.io/RoutineCamera/th/terms.html
@@ -937,6 +950,7 @@ Mọi bản ghi đều có thể ghi và xem bằng VoiceOver.
 
 Thông tin về gói đăng ký
 Sekki Plus và Sekki Pro đều có gói đăng ký theo năm hoặc theo tháng. Khoản thanh toán được tính vào tài khoản Apple ID của bạn khi bạn xác nhận mua. Gói đăng ký tự động gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi kết thúc kỳ hiện tại. Bạn có thể hủy bất cứ lúc nào trong phần cài đặt đăng ký của Apple ID.
+Người đăng ký lần đầu được giá ưu đãi cho năm đầu tiên của gói năm.
 
 Điều khoản sử dụng (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Điều khoản dịch vụ: https://m1zz.github.io/RoutineCamera/vi/terms.html
@@ -1005,6 +1019,7 @@ Každý záznam lze zapsat i zobrazit pomocí VoiceOver.
 
 Informace o předplatném
 Sekki Plus i Sekki Pro jsou k dispozici jako roční nebo měsíční předplatné. Platba se strhne z tvého účtu Apple ID při potvrzení nákupu. Předplatné se automaticky obnovuje, pokud ho nezrušíš alespoň 24 hodin před koncem aktuálního období. Zrušit ho můžeš kdykoli v nastavení předplatného Apple ID.
+Noví předplatitelé mají první rok ročního předplatného za sníženou cenu.
 
 Podmínky použití (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Podmínky služby: https://m1zz.github.io/RoutineCamera/cs/terms.html
@@ -1073,6 +1088,7 @@ Alle registreringer kan oprettes og ses med VoiceOver.
 
 Om abonnementer
 Sekki Plus og Sekki Pro fås hver især som årligt eller månedligt abonnement. Betalingen trækkes på din Apple ID-konto, når du bekræfter købet. Abonnementer fornyes automatisk, medmindre de opsiges mindst 24 timer før udgangen af den aktuelle periode. Du kan til enhver tid opsige i indstillingerne for dit Apple ID under abonnementer.
+Nye abonnenter får det første år af årsabonnementet til nedsat pris.
 
 Brugsvilkår (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Servicevilkår: https://m1zz.github.io/RoutineCamera/da/terms.html
@@ -1141,6 +1157,7 @@ Sekki Plus και Pro
 
 Σχετικά με τις συνδρομές
 Το Sekki Plus και το Sekki Pro διατίθενται ως ετήσια ή μηνιαία συνδρομή. Η πληρωμή χρεώνεται στον λογαριασμό Apple ID σου όταν επιβεβαιώνεις την αγορά. Οι συνδρομές ανανεώνονται αυτόματα, εκτός αν ακυρωθούν τουλάχιστον 24 ώρες πριν από το τέλος της τρέχουσας περιόδου. Μπορείς να ακυρώσεις οποιαδήποτε στιγμή από τις ρυθμίσεις συνδρομών του Apple ID σου.
+Οι νέοι συνδρομητές έχουν τον πρώτο χρόνο της ετήσιας συνδρομής σε μειωμένη τιμή.
 
 Όροι χρήσης (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Όροι υπηρεσίας: https://m1zz.github.io/RoutineCamera/el/terms.html
@@ -1209,6 +1226,7 @@ Kaikki kirjaukset voi tehdä ja nähdä VoiceOverilla.
 
 Tilauksista
 Sekki Plus ja Sekki Pro ovat saatavilla vuosi- tai kuukausitilauksena. Maksu veloitetaan Apple ID -tililtäsi, kun vahvistat ostoksen. Tilaukset uusiutuvat automaattisesti, ellei niitä peruuteta vähintään 24 tuntia ennen kuluvan jakson päättymistä. Voit perua tilauksen milloin tahansa Apple ID:n tilausasetuksissa.
+Uudet tilaajat saavat vuositilauksen ensimmäisen vuoden alennettuun hintaan.
 
 Käyttöehdot (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Palveluehdot: https://m1zz.github.io/RoutineCamera/fi/terms.html
@@ -1277,6 +1295,7 @@ Semua catatan bisa dibuat dan dilihat dengan VoiceOver.
 
 Tentang langganan
 Sekki Plus dan Sekki Pro masing-masing tersedia sebagai langganan tahunan atau bulanan. Pembayaran ditagihkan ke akun Apple ID kamu saat kamu mengonfirmasi pembelian. Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berjalan berakhir. Kamu bisa membatalkan kapan saja di pengaturan langganan Apple ID.
+Pelanggan baru mendapat harga khusus untuk tahun pertama paket tahunan.
 
 Ketentuan Penggunaan (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Ketentuan Layanan: https://m1zz.github.io/RoutineCamera/id/terms.html
@@ -1345,6 +1364,7 @@ Alle oppføringer kan logges og vises med VoiceOver.
 
 Om abonnement
 Sekki Plus og Sekki Pro fås hver for seg som årlig eller månedlig abonnement. Betalingen belastes Apple-ID-kontoen din når du bekrefter kjøpet. Abonnement fornyes automatisk med mindre de sies opp senest 24 timer før inneværende periode utløper. Du kan si opp når som helst i abonnementsinnstillingene for Apple-ID-en din.
+Nye abonnenter får det første året av årsabonnementet til redusert pris.
 
 Brukervilkår (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Vilkår for tjenesten: https://m1zz.github.io/RoutineCamera/nb/terms.html
@@ -1413,6 +1433,7 @@ Alles is vast te leggen en te bekijken met VoiceOver.
 
 Over abonnementen
 Sekki Plus en Sekki Pro zijn allebei beschikbaar als jaar- of maandabonnement. De betaling wordt in rekening gebracht op je Apple ID-account wanneer je de aankoop bevestigt. Abonnementen worden automatisch verlengd, tenzij je minstens 24 uur voor het einde van de huidige periode opzegt. Je kunt op elk moment opzeggen in de abonnementsinstellingen van je Apple ID.
+Nieuwe abonnees krijgen het eerste jaar van het jaarabonnement tegen een gereduceerde prijs.
 
 Gebruiksvoorwaarden (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Servicevoorwaarden: https://m1zz.github.io/RoutineCamera/nl/terms.html
@@ -1481,6 +1502,7 @@ Każdy wpis można zapisać i obejrzeć z VoiceOver.
 
 Informacje o subskrypcjach
 Sekki Plus i Sekki Pro są dostępne jako subskrypcja roczna lub miesięczna. Płatność jest pobierana z konta Apple ID po potwierdzeniu zakupu. Subskrypcje odnawiają się automatycznie, chyba że zostaną anulowane co najmniej 24 godziny przed końcem bieżącego okresu. Możesz zrezygnować w dowolnej chwili w ustawieniach subskrypcji Apple ID.
+Nowi subskrybenci otrzymują pierwszy rok subskrypcji rocznej w obniżonej cenie.
 
 Warunki użytkowania (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Regulamin: https://m1zz.github.io/RoutineCamera/pl/terms.html
@@ -1549,6 +1571,7 @@ Alla inlägg kan loggas och visas med VoiceOver.
 
 Om prenumerationer
 Sekki Plus och Sekki Pro finns båda som årlig eller månatlig prenumeration. Betalningen debiteras ditt Apple-ID-konto när du bekräftar köpet. Prenumerationer förnyas automatiskt om de inte sägs upp minst 24 timmar innan den pågående perioden går ut. Du kan när som helst säga upp i inställningarna för Apple-ID-prenumerationer.
+Nya prenumeranter får det första året av årsprenumerationen till reducerat pris.
 
 Användarvillkor (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Tjänstevillkor: https://m1zz.github.io/RoutineCamera/sv/terms.html
@@ -1617,6 +1640,7 @@ Her kayıt VoiceOver ile oluşturulabilir ve görüntülenebilir.
 
 Abonelikler hakkında
 Sekki Plus ve Sekki Pro yıllık veya aylık abonelik olarak sunulur. Satın alma onaylandığında ödeme Apple Kimliği hesabından tahsil edilir. Abonelikler, mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse otomatik olarak yenilenir. İstediğin zaman Apple Kimliği abonelik ayarlarından iptal edebilirsin.
+İlk kez abone olanlar, yıllık planın ilk yılını indirimli fiyatla alır.
 
 Kullanım Koşulları (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Hizmet Şartları: https://m1zz.github.io/RoutineCamera/tr/terms.html
@@ -1685,6 +1709,7 @@ Sekki Plus وPro
 
 عن الاشتراكات
 يتوفر Sekki Plus وSekki Pro باشتراك سنوي أو شهري. يُخصم المبلغ من حساب Apple عند تأكيد الشراء. ويتجدد الاشتراك تلقائيًا ما لم تُلغه قبل 24 ساعة على الأقل من نهاية الفترة الحالية، ويمكنك إلغاؤه في أي وقت من إعدادات الاشتراكات في حساب Apple.
+يحصل المشتركون الجدد على السنة الأولى من الاشتراك السنوي بسعر مخفّض.
 
 شروط الاستخدام (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 شروط الخدمة: https://m1zz.github.io/RoutineCamera/ar/terms.html
