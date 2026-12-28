@@ -244,7 +244,12 @@
           "familyShareable": true,
           "groupNumber": 1,
           "internalID": "12419252",
-          "introductoryOffer": null,
+          "introductoryOffer": {
+            "displayPrice": "7.49",
+            "internalID": "SEKKI-PRO-YEARLY-INTRO",
+            "paymentMode": "payUpFront",
+            "subscriptionPeriod": "P1Y"
+          },
           "localizations": [
             {
               "description": "가장 알뜰해요 · 37% 할인",
@@ -298,7 +303,12 @@
           "familyShareable": true,
           "groupNumber": 2,
           "internalID": "12419253",
-          "introductoryOffer": null,
+          "introductoryOffer": {
+            "displayPrice": "3.99",
+            "internalID": "SEKKI-PLUS-YEARLY-INTRO",
+            "paymentMode": "payUpFront",
+            "subscriptionPeriod": "P1Y"
+          },
           "localizations": [
             {
               "description": "가장 알뜰해요 · 33% 할인",

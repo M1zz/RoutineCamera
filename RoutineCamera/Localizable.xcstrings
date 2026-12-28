@@ -179096,6 +179096,161 @@
           }
         }
       }
+    },
+    "다른 사람이 만든 그룹에 참여하는 건 계속 무료예요. 내가 만든 그룹에서 나가면 새 그룹을 만들 수 있어요." : {
+      "comment" : "Paywall note when the free limit of one created group is hit: joining stays free, and leaving (which deletes) your own group frees the slot",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الانضمام إلى مجموعات الآخرين مجاني دائمًا. وإذا غادرت المجموعة التي أنشأتها يمكنك إنشاء مجموعة جديدة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Připojit se ke skupinám ostatních je vždy zdarma. Když opustíte skupinu, kterou jste vytvořili, můžete založit novou."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det er altid gratis at deltage i andres grupper. Forlader du den gruppe, du selv har oprettet, kan du oprette en ny."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppen von anderen beizutreten bleibt kostenlos. Wenn du deine eigene Gruppe verlässt, kannst du eine neue erstellen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η συμμετοχή σε ομάδες άλλων είναι πάντα δωρεάν. Αν αποχωρήσετε από την ομάδα που φτιάξατε, μπορείτε να φτιάξετε νέα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joining groups others made is always free. Leave the group you made and you can make a new one."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joining groups others made is always free. Leave the group you made and you can make a new one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unirte a grupos de otras personas siempre es gratis. Si sales del grupo que creaste, puedes crear uno nuevo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muiden ryhmiin liittyminen on aina ilmaista. Kun poistut itse luomastasi ryhmästä, voit luoda uuden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejoindre les groupes des autres reste gratuit. Quittez le groupe que vous avez créé pour en créer un nouveau."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bergabung ke grup buatan orang lain selalu gratis. Keluar dari grup buatanmu, lalu kamu bisa membuat grup baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unirti ai gruppi creati da altri è sempre gratis. Se esci dal gruppo che hai creato, puoi crearne uno nuovo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほかの人が作ったグループへの参加はずっと無料です。自分で作ったグループを退出すると、新しいグループを作れます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 사람이 만든 그룹에 참여하는 건 계속 무료예요. 내가 만든 그룹에서 나가면 새 그룹을 만들 수 있어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det er alltid gratis å bli med i andres grupper. Forlater du gruppen du selv har laget, kan du lage en ny."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meedoen aan groepen van anderen blijft gratis. Verlaat je de groep die je zelf hebt gemaakt, dan kun je een nieuwe maken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dołączanie do grup innych osób jest zawsze bezpłatne. Gdy opuścisz utworzoną przez siebie grupę, możesz założyć nową."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrar em grupos de outras pessoas é sempre grátis. Se você sair do grupo que criou, pode criar um novo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вступать в чужие группы всегда можно бесплатно. Выйдите из созданной вами группы, и сможете создать новую."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det är alltid gratis att gå med i andras grupper. Lämnar du gruppen du själv har skapat kan du skapa en ny."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การเข้าร่วมกลุ่มที่คนอื่นสร้างใช้ฟรีเสมอ หากออกจากกลุ่มที่คุณสร้าง คุณจะสร้างกลุ่มใหม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başkalarının gruplarına katılmak her zaman ücretsiz. Kendi oluşturduğun gruptan ayrılırsan yeni bir grup oluşturabilirsin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tham gia nhóm người khác tạo luôn miễn phí. Rời nhóm bạn đã tạo thì bạn có thể tạo nhóm mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入别人创建的群组始终免费。退出自己创建的群组后，就可以再创建新群组。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入別人建立的群組始終免費。退出自己建立的群組後，就可以再建立新群組。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

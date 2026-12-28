@@ -11,6 +11,7 @@
 
 import SwiftUI
 import Combine
+import StoreKit
 import LeeoKit
 import RoutineCameraCore
 
@@ -226,11 +227,64 @@ final class SubscriptionManager: ObservableObject {
 extension View {
     /// 세끼 플러스 · 프로 페이월. lead 가 있으면 "방금 막힌 그 기능" 과 그 기능을 여는 등급을 앞세운다.
     func proPaywall(isPresented: Binding<Bool>, lead: ProFeature? = nil) -> some View {
-        // 머리말 없이 기능 그림을 넘겨 본다(LeeoKit `LeeoShowcasePaywall`). 고른 등급의 장만, 막힌 기능이 맨 앞.
-        leeoPaywallSheet(RoutineCameraSpec.self,
-                         isPresented: isPresented,
-                         leadFeature: lead,
-                         showcases: ProFeature.showcases(leading: lead))
+        sheet(isPresented: isPresented) { SekkiPaywall(lead: lead) }
+    }
+}
+
+/// 세끼 페이월. LeeoKit 페이월(머리말 없이 기능 그림을 넘겨 본다. 고른 등급의 장만, 막힌 기능이 맨 앞) 아래에
+/// 두 가지를 적는다: 한도에 막혔을 때 돈을 내지 않고 계속 쓰는 길, 그리고 받을 수 있는 첫 구독 할인.
+/// 페이월이 떴다는 기록(`paywallShown`, 이유 = 막힌 기능 키 · 없으면 "open")은 LeeoKit 이 남긴다. 여기서 또 남기지 않는다.
+struct SekkiPaywall: View {
+    var lead: ProFeature?
+
+    @ObservedObject private var subscription = SubscriptionManager.shared
+    @State private var introOffers: [String] = []
+
+    var body: some View {
+        LeeoPaywallView<RoutineCameraSpec>(leadFeature: lead, showcases: ProFeature.showcases(leading: lead))
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !notes.isEmpty {
+                    VStack(spacing: 4) {
+                        ForEach(notes, id: \.self) { Text($0) }
+                    }
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+                    .background(.bar)
+                }
+            }
+            .task { await loadIntroOffers() }
+    }
+
+    private var notes: [String] {
+        // 그룹은 지금 내가 만든 그룹 수로 센다(GroupsView). 내가 만든 그룹에서 나가면 그룹이 없어져 자리가 난다.
+        let freeWay = lead == .groupCreate && !subscription.isPro
+            ? [String(localized: "다른 사람이 만든 그룹에 참여하는 건 계속 무료예요. 내가 만든 그룹에서 나가면 새 그룹을 만들 수 있어요.",
+                      comment: "Paywall note when the free limit of one created group is hit: joining stays free, and leaving (which deletes) your own group frees the slot")]
+            : []
+        return freeWay + introOffers
+    }
+
+    /// 연 구독의 첫 구독 할인(먼저 내는 한 기간). App Store 가 그 할인을 주고 이 사람이 받을 수 있을 때만 적는다.
+    /// 값은 StoreKit 이 준 그대로다. 할인이 없으면 아무것도 보이지 않는다.
+    private func loadIntroOffers() async {
+        guard !subscription.isTopTier else { return }
+        let store = subscription.store
+        if store.products.isEmpty { await store.loadProducts() }
+        var found: [String] = []
+        for tier in RoutineCameraSpec.paywall?.gate.tiers ?? [] {
+            for product in store.products where tier.productIDs.contains(product.id) {
+                guard let info = product.subscription, info.subscriptionPeriod.unit == .year,
+                      let offer = info.introductoryOffer, offer.paymentMode == .payUpFront,
+                      await info.isEligibleForIntroOffer else { continue }
+                found.append("\(tier.name): " + String(format: LeeoLadderText.introFormat, offer.displayPrice))
+            }
+        }
+        introOffers = found
     }
 }
 
