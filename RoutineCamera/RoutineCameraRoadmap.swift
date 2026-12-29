@@ -34,6 +34,11 @@ extension RoutineCameraSpec {
         .init(id: "calories.total", status: .shipped("2026.50.3"),
               title: NSLocalizedString("적은 열량을 하루 합계로 봐요", comment: "Roadmap item: daily total of the calories the user noted by hand"),
               detail: NSLocalizedString("끼니마다 직접 적은 열량을 하루씩 더해 날짜 옆에 보여 줘요.", comment: "Roadmap item detail: daily total of the calories the user noted by hand")),
+        // 피드백 "自動計算卡路里" (2026-12-29) — 앱이 짐작하지 않는다. 같은 음식에 지난번 직접 적은 숫자를 다시 꺼낸다. 정식으로 낼 때 Pro
+        .init(id: "calories.recall", status: .building,
+              title: NSLocalizedString("지난번에 적은 열량을 다시 채워요", comment: "Roadmap item: prefill the calories the user typed last time for the same food"),
+              detail: NSLocalizedString("같은 음식을 다시 먹으면 지난번에 직접 적은 열량이 미리 채워져요. 맞으면 저장만 누르면 돼요.", comment: "Roadmap item detail: prefill the calories the user typed last time for the same food"),
+              preview: true),
         .init(id: "cutout", status: .building,
               title: NSLocalizedString("음식 사진을 스티커처럼 봐요", comment: "Plus feature title: food photo as a sticker"),
               detail: NSLocalizedString("사진을 탭하면 음식만 오려 흰 테두리를 두른 스티커로 바뀌어요. 다시 탭하면 원본이에요.", comment: "Plus feature detail: food photo as a sticker")),
