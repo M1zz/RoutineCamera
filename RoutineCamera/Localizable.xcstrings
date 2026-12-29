@@ -179251,6 +179251,471 @@
           }
         }
       }
+    },
+    "지난번 같은 음식에 적은 숫자예요. 맞으면 저장하세요." : {
+      "comment" : "Calorie note alert: the field is prefilled with the number the user typed last time for the same food",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا هو الرقم الذي دوّنته في المرة السابقة للطعام نفسه. إن كان مناسبًا فاحفظه."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tohle číslo máš z minula u stejného jídla. Pokud sedí, stačí uložit."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det er tallet, du noterede sidst for den samme mad. Passer det, så gem det."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Zahl hast du beim letzten Mal für das gleiche Essen notiert. Wenn sie passt, einfach sichern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτός είναι ο αριθμός που σημείωσες την προηγούμενη φορά για το ίδιο φαγητό. Αν ταιριάζει, αποθήκευσέ τον."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is the number you noted last time for the same food. Save it if it still fits."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is the number you noted last time for the same food. Save it if it still fits."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es el número que anotaste la última vez para esta misma comida. Si te sirve, guárdalo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämän luvun merkitsit viimeksi samalle ruoalle. Jos se sopii, tallenna."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est le chiffre que vous aviez noté la dernière fois pour le même plat. S’il convient, enregistrez-le."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ini angka yang kamu catat terakhir kali untuk makanan yang sama. Kalau masih cocok, simpan saja."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È il numero che avevi annotato l’ultima volta per lo stesso cibo. Se va bene, salvalo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ食べ物に前回メモした数字です。合っていればそのまま保存してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난번 같은 음식에 적은 숫자예요. 맞으면 저장하세요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dette er tallet du noterte sist for den samme maten. Passer det, er det bare å lagre."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit is het getal dat je de vorige keer voor hetzelfde eten hebt genoteerd. Klopt het nog, bewaar het dan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To liczba zapisana ostatnio przy tym samym jedzeniu. Jeśli pasuje, wystarczy zachować."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este é o número que você anotou da última vez para a mesma comida. Se servir, é só salvar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это число вы записали в прошлый раз для той же еды. Если подходит, сохраните."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det här är siffran du antecknade senast för samma mat. Stämmer den är det bara att spara."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นี่คือตัวเลขที่คุณจดไว้ครั้งก่อนสำหรับอาหารแบบเดียวกัน ถ้าใช้ได้ก็กดบันทึกได้เลย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu, aynı yemek için geçen sefer not ettiğin sayı. Uygunsa kaydet."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây là con số bạn đã ghi lần trước cho cùng món này. Nếu vẫn đúng thì lưu lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是你上次为同样的食物记下的数字，合适就直接保存。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是你上次為同樣的食物記下的數字，合適就直接儲存。"
+          }
+        }
+      }
+    },
+    "지난번에 적은 열량을 다시 채워요" : {
+      "comment" : "Roadmap item: prefill the calories the user typed last time for the same food",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استرجاع السعرات التي دوّنتها سابقًا"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doplní kalorie zapsané minule"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hent de kalorier, du noterede sidst"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt notierte Kalorien übernehmen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συμπλήρωση με τις θερμίδες που σημείωσες την προηγούμενη φορά"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring back calories you noted before"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring back calories you noted before"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recupera las calorías que ya anotaste"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viimeksi merkityt kalorit valmiiksi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retrouvez les calories déjà notées"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isi otomatis kalori yang pernah kamu catat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritrova le calorie già annotate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回メモしたカロリーを自動で入力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난번에 적은 열량을 다시 채워요"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hent kaloriene du noterte sist"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eerder genoteerde calorieën terughalen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podpowiadaj kalorie zapisane ostatnio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recupere as calorias que você já anotou"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подставлять калории из прошлой записи"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hämta kalorierna du antecknade senast"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เติมแคลอรีที่เคยจดไว้ให้อัตโนมัติ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçen sefer not ettiğin kalori hazır gelsin"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điền sẵn calo bạn đã ghi lần trước"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动带出上次记下的热量"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動帶出上次記下的熱量"
+          }
+        }
+      }
+    },
+    "같은 음식을 다시 먹으면 지난번에 직접 적은 열량이 미리 채워져요. 맞으면 저장만 누르면 돼요." : {
+      "comment" : "Roadmap item detail: prefill the calories the user typed last time for the same food",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عندما تتناول الطعام نفسه مرة أخرى، تجد السعرات التي دوّنتها بنفسك في المرة السابقة مكتوبة مسبقًا. إن كانت مناسبة فيكفي أن تحفظ."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Když si dáš stejné jídlo znovu, kalorie zapsané minule už budou vyplněné. Pokud sedí, stačí uložit."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du spiser det samme igen, er de kalorier, du selv noterede sidst, allerede udfyldt. Passer de, skal du bare gemme."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isst du das Gleiche noch einmal, stehen die Kalorien, die du beim letzten Mal selbst notiert hast, schon im Feld. Wenn sie passen, musst du nur sichern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Όταν τρως ξανά το ίδιο φαγητό, οι θερμίδες που σημείωσες την προηγούμενη φορά είναι ήδη συμπληρωμένες. Αν ταιριάζουν, αρκεί να αποθηκεύσεις."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you eat the same food again, the calories you typed last time are already filled in. If they still fit, just save."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you eat the same food again, the calories you typed last time are already filled in. If they still fit, just save."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando repites una comida, aparecen ya escritas las calorías que anotaste la última vez. Si te sirven, solo tienes que guardar."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun syöt samaa ruokaa uudelleen, viimeksi itse merkitsemäsi kalorit ovat jo valmiina kentässä. Jos ne sopivat, riittää että tallennat."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand vous remangez le même plat, les calories que vous aviez notées la dernière fois sont déjà saisies. Si elles conviennent, il suffit d’enregistrer."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saat kamu makan makanan yang sama lagi, kalori yang kamu catat sendiri terakhir kali sudah terisi. Kalau masih cocok, tinggal simpan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando mangi di nuovo lo stesso cibo, trovi già inserite le calorie che avevi annotato l’ultima volta. Se vanno bene, ti basta salvare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じものをまた食べたとき、前回自分でメモしたカロリーが入力された状態で開きます。合っていれば保存するだけです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 음식을 다시 먹으면 지난번에 직접 적은 열량이 미리 채워져요. 맞으면 저장만 누르면 돼요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du spiser det samme igjen, er kaloriene du selv noterte sist, allerede fylt inn. Passer de, er det bare å lagre."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eet je hetzelfde nog een keer, dan staan de calorieën die je de vorige keer zelf hebt genoteerd al ingevuld. Kloppen ze nog, dan hoef je alleen te bewaren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy jesz to samo ponownie, pole jest już wypełnione kaloriami zapisanymi ostatnim razem. Jeśli pasują, wystarczy zachować."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando você come a mesma coisa de novo, as calorias que anotou da última vez já aparecem preenchidas. Se servirem, é só salvar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда вы снова едите то же самое, поле уже заполнено числом, которое вы записали в прошлый раз. Если подходит, просто сохраните."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När du äter samma sak igen är kalorierna du själv antecknade senast redan ifyllda. Stämmer de är det bara att spara."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อกินอาหารแบบเดิมอีกครั้ง แคลอรีที่คุณจดเองครั้งก่อนจะถูกเติมไว้ให้แล้ว ถ้าใช้ได้ก็แค่กดบันทึก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aynı yemeği tekrar yediğinde, geçen sefer kendi yazdığın kalori alana önceden girilmiş olur. Uygunsa kaydetmen yeter."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi bạn ăn lại món cũ, số calo bạn tự ghi lần trước sẽ được điền sẵn. Nếu vẫn đúng, bạn chỉ cần lưu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再吃同样的食物时，会先填好你上次自己记下的热量，合适的话直接保存就行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再吃同樣的食物時，會先填好你上次自己記下的熱量，合適的話直接儲存就好。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"
