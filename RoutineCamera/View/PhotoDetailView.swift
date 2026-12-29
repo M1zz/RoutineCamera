@@ -166,7 +166,11 @@ struct PhotoDetailView: View {
                                     .scaledFont(size: 14, weight: .semibold)
                                     .foregroundColor(.secondary)
                                 Spacer()
-                                CalorieNoteButton(calories: record.calories) { calories in
+                                CalorieNoteButton(calories: record.calories, recall: {
+                                    // 미리 써 보기(calories.recall)를 켠 사람만. 정식으로 낼 때 Pro 에 둔다
+                                    LeeoPreview.isOn("calories.recall")
+                                        ? MealRecord.recalledCalories(for: record, in: mealStore.records) : nil
+                                }) { calories in
                                     mealStore.updateCalories(date: date, mealType: mealType, calories: calories)
                                 }
                             }

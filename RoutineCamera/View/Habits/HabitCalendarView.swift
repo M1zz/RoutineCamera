@@ -667,13 +667,18 @@ struct PortionPicker: View {
 /// 대략의 열량 적기 — 평소보다 열량이 높은 음식 · 간식을 먹었을 때만. 누르면 숫자를 적고, 비우면 지운다.
 struct CalorieNoteButton: View {
     let calories: Int?
+    /// 같은 음식에 지난번 직접 적은 열량 — 빈 칸을 열 때만 찾아 미리 채운다. 저장을 눌러야 기록된다
+    var recall: () -> Int? = { nil }
     let change: (Int?) -> Void
     @State private var editing = false
     @State private var input = ""
+    @State private var recalled = false
 
     var body: some View {
         Button {
-            input = calories.map(String.init) ?? ""
+            let remembered = calories == nil ? recall() : nil
+            input = (calories ?? remembered).map(String.init) ?? ""
+            recalled = remembered != nil
             editing = true
         } label: {
             Group {
@@ -701,7 +706,11 @@ struct CalorieNoteButton: View {
             }
             Button("취소", role: .cancel) {}
         } message: {
-            Text("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 적은 열량은 하루씩 더해 보여 주고, 목표는 세지 않아요.")
+            if recalled {
+                Text("지난번 같은 음식에 적은 숫자예요. 맞으면 저장하세요.", comment: "Calorie note alert: the field is prefilled with the number the user typed last time for the same food")
+            } else {
+                Text("평소보다 열량이 높은 음식이나 간식을 먹었을 때 대략 적어 둬요. 적은 열량은 하루씩 더해 보여 주고, 목표는 세지 않아요.")
+            }
         }
     }
 }

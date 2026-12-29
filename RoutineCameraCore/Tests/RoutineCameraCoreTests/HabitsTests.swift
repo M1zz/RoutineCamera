@@ -138,6 +138,29 @@ final class HabitsTests: XCTestCase {
         XCTAssertNil(HabitStats.calorieDayAverage(of: []))
     }
 
+    func testCalories_recallBringsBackWhatWasNotedForTheSameFood() {
+        func meal(_ offset: Int, _ foods: [String], _ calories: Int?) -> MealRecord {
+            MealRecord(date: day(offset), mealType: .lunch,
+                       visionAnalysis: VisionAnalysisData(foodItems: foods, extractedText: [], confidence: 1, analyzedDate: day(offset)),
+                       calories: calories)
+        }
+        let old = meal(-5, ["면", "고기"], 700)
+        let recent = meal(-2, ["고기", "면"], 650)      // 순서가 달라도 같은 음식
+        let other = meal(-1, ["면"], 400)               // 일부만 같으면 다른 음식
+        let unnoted = meal(-1, ["면", "고기"], nil)     // 적지 않은 끼니는 꺼낼 것이 없다
+        let today = meal(0, ["면", "고기"], nil)
+        let all = [old, recent, other, unnoted, today]
+
+        XCTAssertEqual(MealRecord.recalledCalories(for: today, in: all), 650)
+        XCTAssertEqual(MealRecord.recalledCalories(for: meal(0, ["면"], nil), in: all), 400)
+        // 적은 적이 없는 음식 · 알아본 음식이 없는 끼니는 숫자를 지어내지 않는다
+        XCTAssertNil(MealRecord.recalledCalories(for: meal(0, ["피자"], nil), in: all))
+        XCTAssertNil(MealRecord.recalledCalories(for: meal(0, [], nil), in: all + [meal(-1, [], 500)]))
+        XCTAssertNil(MealRecord.recalledCalories(for: MealRecord(date: day(0), mealType: .lunch), in: all))
+        // 자기 자신에게서 꺼내지 않는다
+        XCTAssertNil(MealRecord.recalledCalories(for: recent, in: [recent]))
+    }
+
     func testCalories_roundTripAndOldRecordsStayEmpty() throws {
         let record = MealRecord(date: day(0), mealType: .lunch, calories: 650)
         let decoded = try JSONDecoder().decode(MealRecord.self, from: JSONEncoder().encode(record))
