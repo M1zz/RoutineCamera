@@ -10,6 +10,7 @@
 
 import SwiftUI
 import RoutineCameraCore
+import LeeoKit
 
 struct MealDateTimeEditorView: View {
     @ObservedObject var mealStore: MealRecordStore
@@ -151,12 +152,14 @@ struct MealDateTimeEditorView: View {
                 Image(uiImage: preview)
                     .resizable()
                     .aspectRatio(contentMode: .fit)
+                    .transition(.leeoBlur)
             } else {
                 Color(.secondarySystemBackground)
                     .aspectRatio(1, contentMode: .fit)
-                    .overlay(ProgressView())
+                    .leeoSkeleton(true)
             }
         }
+        .animation(.easeOut(duration: 0.35), value: preview != nil)
         .frame(maxWidth: .infinity)
         .frame(maxHeight: 260)
         .clipShape(RoundedRectangle(cornerRadius: 12))

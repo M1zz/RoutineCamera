@@ -7,6 +7,7 @@
 
 import SwiftUI
 import RoutineCameraCore
+import LeeoKit
 import os
 
 struct FriendsView: View {
@@ -621,6 +622,7 @@ struct FriendWeekOverview: View {
                 Spacer()
                 Text("\(days.filter { !(allMeals[$0]?.isEmpty ?? true) }.count)일 기록")
                     .scaledFont(size: 17)
+                    .leeoRolling(days.filter { !(allMeals[$0]?.isEmpty ?? true) }.count)
                     .foregroundColor(.secondary)
             }
 

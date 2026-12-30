@@ -14,6 +14,7 @@
 
 import SwiftUI
 import RoutineCameraCore
+import LeeoKit
 
 // MARK: - 반응 고르기 줄
 
@@ -111,6 +112,7 @@ struct ReactionSummary: View {
                                 Text("\(group.count)")
                                     .scaledFont(size: 17, weight: .medium)
                                     .foregroundColor(.secondary)
+                                    .leeoRolling(group.count)
                             }
                         }
                         .padding(.horizontal, 10)
@@ -351,11 +353,9 @@ struct FriendFeedbackSection: View {
                     send(trimmedText)
                 } label: {
                     HStack {
-                        if isSubmitting {
-                            ProgressView()
-                                .progressViewStyle(CircularProgressViewStyle(tint: .white))
-                        } else {
-                            Image(systemName: "paperplane.fill")
+                        LeeoPhaseIcon(isSubmitting ? .loading : .idle, idle: "paperplane.fill")
+                            .tint(.white)
+                        if !isSubmitting {
                             Text("보내기")
                         }
                     }
@@ -366,6 +366,8 @@ struct FriendFeedbackSection: View {
                     .cornerRadius(12)
                 }
                 .disabled(trimmedText.isEmpty || isSubmitting)
+                // 보내기에 실패하면 살짝 흔든다
+                .leeoShake(trigger: sendError, when: sendError != nil)
             }
         }
         .task { await loadThread() }

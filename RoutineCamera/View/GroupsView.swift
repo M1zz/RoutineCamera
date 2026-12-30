@@ -7,6 +7,7 @@
 
 import SwiftUI
 import RoutineCameraCore
+import LeeoKit
 
 struct GroupsView: View {
     @ObservedObject var friendManager = FriendManager.shared
@@ -291,8 +292,7 @@ struct StatusOverlay: View {
 
     var body: some View {
         ZStack {
-            Color.black.opacity(0.25)
-                .ignoresSafeArea()
+            LeeoScrim(dim: 0.25)
 
             VStack(spacing: 12) {
                 ProgressView()
@@ -445,6 +445,8 @@ struct CreateGroupSheet: View {
             }
             .disabled(trimmedName.isEmpty || isWorking)
             .padding(.horizontal)
+            // 만들기에 실패하면 단추를 살짝 흔든다
+            .leeoShake(trigger: isRetry, when: isRetry)
 
             if isWorking {
                 Text("iCloud에 그룹을 등록하고 있어요. 잠시만 기다려주세요.")
@@ -629,6 +631,8 @@ struct JoinGroupSheet: View {
                 .cornerRadius(12)
                 .padding(.horizontal)
                 .disabled(isWorking)
+                // 코드가 틀렸거나 참여에 실패하면 입력 칸을 살짝 흔든다
+                .leeoShake(trigger: isRetry, when: isRetry)
                 .onChange(of: code) { _, _ in
                     if case .failed = phase { phase = .input }
                 }
