@@ -1,5 +1,157 @@
 # 릴리스 노트
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+같은 음식은 지난번 적은 열량이 미리 채워져요
+설정에서 먼저 켜 볼 수 있어요
+맞으면 저장만 누르면 돼요
+
+### App Store (English)
+
+Same food? Your last calories prefill
+Turn it on early in Settings
+If it looks right, just tap Save
+
+### App Store (en-GB)
+
+Same food? Your last calories prefill
+Turn it on early in Settings
+If it looks right, just tap Save
+
+### App Store (zh-Hans)
+
+相同食物会预先填入上次记下的热量
+可在设置中抢先开启
+没问题的话直接保存即可
+
+### App Store (zh-Hant)
+
+相同食物會預先填入上次記下的熱量
+可在設定中搶先開啟
+沒問題的話直接儲存即可
+
+### App Store (Japanese)
+
+同じ食べ物は前回のカロリーが入力されます
+設定から先に試せます
+合っていれば保存するだけです
+
+### App Store (Russian)
+
+То же блюдо: калории уже подставлены
+Включите заранее в Настройках
+Если всё верно, просто сохраните
+
+### App Store (Spanish)
+
+Mismo plato: calorías ya rellenadas
+Actívalo antes en Ajustes
+Si está bien, solo toca Guardar
+
+### App Store (German)
+
+Gleiches Essen: Kalorien schon da
+Vorab in den Einstellungen aktivieren
+Passt es, einfach sichern
+
+### App Store (French)
+
+Même plat : calories déjà remplies
+Activez-le en avance dans Réglages
+Si c'est juste, touchez Enregistrer
+
+### App Store (Italian)
+
+Stesso piatto: calorie già compilate
+Attivalo in anteprima in Impostazioni
+Se è giusto, tocca Salva
+
+### App Store (pt-BR)
+
+Mesmo prato: calorias já preenchidas
+Ative antes em Ajustes
+Se estiver certo, é só salvar
+
+### App Store (Thai)
+
+อาหารเดิม เติมแคลอรีครั้งก่อนให้เลย
+เปิดลองใช้ก่อนได้ในการตั้งค่า
+ถ้าถูกต้อง แค่กดบันทึก
+
+### App Store (Vietnamese)
+
+Cùng món ăn: calo lần trước điền sẵn
+Bật dùng thử sớm trong Cài đặt
+Nếu đúng, chỉ cần lưu
+
+### App Store (Czech)
+
+Stejné jídlo: kalorie už jsou vyplněné
+Zapněte si to předem v Nastavení
+Když to sedí, stačí uložit
+
+### App Store (Danish)
+
+Samme mad: kalorierne er udfyldt
+Slå det til på forhånd i Indstillinger
+Passer det, så tryk bare på Gem
+
+### App Store (Greek)
+
+Ίδιο φαγητό: θερμίδες ήδη συμπληρωμένες
+Δοκιμάστε το νωρίτερα από τις Ρυθμίσεις
+Αν είναι σωστό, απλώς αποθηκεύστε
+
+### App Store (Finnish)
+
+Sama ruoka: kalorit valmiiksi täytettynä
+Ota käyttöön etukäteen Asetuksissa
+Jos täsmää, tallenna vain
+
+### App Store (Indonesian)
+
+Makanan sama: kalori terisi otomatis
+Aktifkan lebih awal di Pengaturan
+Jika sudah benar, cukup simpan
+
+### App Store (Norwegian Bokmål)
+
+Samme mat: kaloriene er fylt ut
+Slå det på tidlig i Innstillinger
+Stemmer det, trykk bare Lagre
+
+### App Store (Dutch)
+
+Zelfde eten: calorieën al ingevuld
+Zet het alvast aan in Instellingen
+Klopt het, tik dan op Bewaar
+
+### App Store (Polish)
+
+To samo danie: kalorie już wpisane
+Włącz wcześniej w Ustawieniach
+Jeśli się zgadza, po prostu zapisz
+
+### App Store (Swedish)
+
+Samma mat: kalorierna är redan ifyllda
+Slå på det i förväg i Inställningar
+Stämmer det, tryck bara på Spara
+
+### App Store (Turkish)
+
+Aynı yemek: kaloriler hazır doldurulur
+Ayarlar'dan erkenden açabilirsiniz
+Doğruysa kaydetmeniz yeterli
+
+### App Store (Arabic)
+
+الطعام نفسه؟ تُملأ سعراتك السابقة
+فعّله مبكرًا من الإعدادات
+إن كانت صحيحة، اضغط حفظ فقط
+
 ## 2026.52.3
 
 ### 앱스토어 (한국어)
