@@ -312,6 +312,8 @@ struct FriendsView: View {
                     }
                 }
             }
+            // 피사계 심도: 친구 추가 · 친구 기록 · 그룹 · 계정 시트가 뜨면 목록이 뒤로 물러난다
+            .leeoDepth(showingAddFriend || selectedFriend != nil || showingGroups || showingAccountSettings)
             .sheet(isPresented: $showingAddFriend) {
                 AddFriendSheet { code in
                     try await friendManager.sendFriendRequest(code: code)
@@ -1086,6 +1088,8 @@ struct FriendMealsView: View {
                     loadError: loadError,
                     onRetry: loadInitialMeals
                 )
+                // 옆으로 돌리기: 음식 ↔ 운동은 같은 친구의 옆자리
+                .leeoPan(AlbumType.allCases.firstIndex(of: album) ?? 0)
             }
             .navigationTitle(friend.name)   // 음식/운동은 바로 아래 선택에 보인다 — 긴 이름이 잘리지 않게
             .navigationBarTitleDisplayMode(.inline)

@@ -9,6 +9,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import RoutineCameraCore
 
 struct HabitCalendarView: View {
@@ -53,6 +54,7 @@ struct HabitCalendarView: View {
             .padding(16)
         }
         .background(Color(.systemGroupedBackground))
+        .leeoDepth(selectedDay != nil)   // 피사계 심도: 고른 날의 시트가 앞, 달력이 뒤
         .navigationTitle(Text("달력", comment: "Title: habit calendar"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $selectedDay) { day in

@@ -9,6 +9,7 @@
 
 import SwiftUI
 import Combine
+import LeeoKit
 import RoutineCameraCore
 
 struct MomentsView: View {
@@ -39,6 +40,13 @@ struct MomentsView: View {
     private let clock = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
 
     private var isExercise: Bool { settingsManager.albumType == .exercise }
+
+    /// 오늘 챙기기로 한 끼니를 다 남겼는가 — 조명 변화(따뜻한 빛)에 쓴다
+    private var todayIsComplete: Bool {
+        let cared = settingsManager.caredMeals
+        guard !isExercise, !cared.isEmpty else { return false }
+        return cared.isSubset(of: mealStore.getMeals(for: now).values.filter(\.isComplete).map(\.mealType))
+    }
 
     // 고스트 셀이 떠 있는 구간: 식사 시각 1시간 전 ~ 2시간 후.
     // 지나가면 사라진다 — 기록 안 한 과거를 빈 칸으로 남겨 압박하지 않기 위함.
@@ -232,6 +240,7 @@ struct MomentsView: View {
                 }
             }
         }
+        .leeoWarmth(todayIsComplete)
         .onReceive(clock) { now = $0 }
         // 나갔다 돌아오면 멈춰 있던 시계를 바로 맞춘다 (버튼 · 고스트가 옛 시각으로 남지 않게)
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in now = Date() }
