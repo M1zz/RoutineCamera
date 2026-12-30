@@ -271,6 +271,7 @@ struct ContentView: View {
                 .frame(height: 6)
                 Text("\(recordedDays)/\(goalManager.goalDays)일")
                     .scaledFont(size: 17, weight: .medium)
+                    .leeoRolling(recordedDays)
                     .foregroundColor(.secondary)
                     .lineLimit(1)
             }

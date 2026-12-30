@@ -5,6 +5,7 @@
 
 import SwiftUI
 import RoutineCameraCore
+import LeeoKit
 import AVFoundation
 import Photos
 import os
@@ -247,6 +248,7 @@ struct MealPhotoView: View {
                     Spacer()
                     Text("\(unreadFeedbackCount)")
                         .font(.system(size: 11, weight: .bold))
+                        .leeoRolling(unreadFeedbackCount)
                         .foregroundColor(.onGochujang)
                         .frame(width: 22, height: 22)
                         .background(Color.solidOrange)

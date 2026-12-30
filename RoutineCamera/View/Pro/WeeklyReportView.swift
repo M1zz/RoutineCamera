@@ -8,6 +8,7 @@
 
 import SwiftUI
 import RoutineCameraCore
+import LeeoKit
 
 struct WeeklyReportView: View {
     @ObservedObject var mealStore: MealRecordStore
@@ -79,6 +80,7 @@ struct WeeklyReportView: View {
         VStack(spacing: 2) {
             Text("\(value)")
                 .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                .leeoRolling(value)
             Text(unit)
                 .font(.body)
                 .foregroundStyle(.secondary)

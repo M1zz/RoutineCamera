@@ -208,13 +208,9 @@ struct PhotoDetailView: View {
                                                 analyzeFoodWithVision()
                                             }) {
                                                 HStack(spacing: 4) {
-                                                    if analyzingFood {
-                                                        ProgressView()
-                                                            .scaleEffect(0.7)
-                                                    } else {
-                                                        Image(systemName: "arrow.clockwise")
-                                                            .scaledFont(size: 12)
-                                                    }
+                                                    LeeoPhaseIcon(analyzingFood ? .loading : .idle, idle: "arrow.clockwise")
+                                                        .controlSize(.small)
+                                                        .scaledFont(size: 12)
                                                     Text(analyzingFood ? "분석 중" : "다시 분석")
                                                         .scaledFont(size: 17)
                                                 }
@@ -247,12 +243,8 @@ struct PhotoDetailView: View {
                                     analyzeFoodWithVision()
                                 }) {
                                     HStack {
-                                        if analyzingFood {
-                                            ProgressView()
-                                                .scaleEffect(0.8)
-                                        } else {
-                                            Image(systemName: "sparkles")
-                                        }
+                                        LeeoPhaseIcon(analyzingFood ? .loading : .idle, idle: "sparkles")
+                                            .controlSize(.small)
                                         Text(buttonText)
                                     }
                                     .scaledFont(size: 17)
