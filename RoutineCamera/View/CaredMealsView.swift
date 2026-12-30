@@ -27,7 +27,7 @@ struct MealCareSelector: View {
                             .scaledFont(size: 22)
                             .foregroundColor(on ? meal.symbolColor : .secondary)
                         Text(meal.displayName)
-                            .font(.subheadline.weight(.medium))
+                            .font(.body.weight(.medium))
                             .foregroundColor(on ? .primary : .secondary)
                     }
                     .frame(maxWidth: .infinity)
@@ -64,9 +64,9 @@ struct CaredMealsPromptView: View {
                 MealCareSelector()
 
                 Text(settingsManager.caredMeals.isEmpty
-                     ? String(localized: "아무것도 안 골라도 괜찮아요 — 알림 없이 원할 때만 기록해요.", comment: "Cared meals prompt: nothing selected")
+                     ? String(localized: "아무것도 안 골라도 괜찮아요. 알림 없이 원할 때만 기록해요.", comment: "Cared meals prompt: nothing selected")
                      : String(localized: "\(caredSummary) 알림을 받아요. 언제든 설정에서 바꿀 수 있어요.", comment: "Cared meals prompt: reminders for the selected meals (list of meal names)"))
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)

@@ -80,7 +80,7 @@ struct WeeklyReportView: View {
             Text("\(value)")
                 .font(.system(.largeTitle, design: .rounded).weight(.bold))
             Text(unit)
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
@@ -118,10 +118,10 @@ struct WeeklyReportView: View {
     private func dayRow(_ day: Date, records: [MealRecord]) -> some View {
         HStack(spacing: 10) {
             Text(day.formatted(.dateTime.weekday(.abbreviated).day()))
-                .font(.subheadline.weight(.semibold))
-                .frame(width: 56, alignment: .leading)
+                .font(.body.weight(.semibold))
+                .frame(width: 76, alignment: .leading)
             if records.isEmpty {
-                Text("기록 없음").font(.subheadline).foregroundStyle(.tertiary)
+                Text("기록 없음").font(.body).foregroundStyle(.tertiary)
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {

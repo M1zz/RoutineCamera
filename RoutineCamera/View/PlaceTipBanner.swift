@@ -41,7 +41,7 @@ struct PlaceTipBanner: View {
                     .foregroundStyle(Color.accentColor)
                     .accessibilityHidden(true)
                 Text("어디서 먹었는지도 함께 남길 수 있어요", comment: "Tip banner: meals can also record where they were eaten")
-                    .font(.subheadline)
+                    .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 4)
                 Button {
@@ -49,7 +49,7 @@ struct PlaceTipBanner: View {
                     MealLocationProvider.shared.requestAuthorizationIfNeeded()
                 } label: {
                     Text("켜기", comment: "Tip banner button: turn the feature on")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
                         .foregroundStyle(.onGochujang)

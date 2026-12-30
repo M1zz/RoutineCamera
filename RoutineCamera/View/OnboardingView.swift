@@ -105,7 +105,7 @@ struct OnboardingView: View {
     private var dayCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(Date.now.formatted(.dateTime.month(.wide).day().weekday(.wide)))
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(.secondary)
             HStack(spacing: 10) {
                 ForEach(meals) { meal in
@@ -159,7 +159,7 @@ struct OnboardingView: View {
                     .overlay { if flashing == meal { Color.white } }
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                 Label(meal.displayName, systemImage: meal.symbolName)
-                    .font(.caption.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .labelStyle(.titleAndIcon)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -227,7 +227,7 @@ struct OnboardingView: View {
                     .foregroundStyle(.secondary)
                 if AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined {
                     Text("찍으려면 카메라를 쓰도록 허락해 주세요.", comment: "Onboarding last step: why the camera permission will be asked")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -255,7 +255,7 @@ struct OnboardingView: View {
                 }
                 .disabled(askingCamera)
                 Button(String(localized: "나중에")) { onFinish(.later) }
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
             } else {
                 primaryButton(String(localized: "다음", comment: "Onboarding: next step button")) {
                     withAnimation(reduceMotion ? nil : .spring(duration: 0.5)) { page = 1 }

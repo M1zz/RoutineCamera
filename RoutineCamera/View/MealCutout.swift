@@ -171,7 +171,7 @@ struct MealStickerTapPhoto: View {
             }
             if notFound {
                 Text("음식을 찾지 못했어요")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .padding(.horizontal, 14).padding(.vertical, 8)
                     .background(.ultraThinMaterial, in: Capsule())
                     .transition(.opacity)

@@ -49,10 +49,10 @@ struct WeightRow: View {
                 Image(systemName: "scalemass.fill")
                     .foregroundStyle(.tint)
                 Text("몸무게", comment: "Check-in row: body weight")
-                    .font(.subheadline)
+                    .font(.body)
                 Spacer(minLength: 4)
                 Text(kg.map(WeightUnit.current.text) ?? String(localized: "적기", comment: "Weight row: tap to enter today's weight"))
-                    .font(.subheadline.weight(kg == nil ? .regular : .semibold).monospacedDigit())
+                    .font(.body.weight(kg == nil ? .regular : .semibold).monospacedDigit())
                     .foregroundStyle(kg == nil ? .secondary : .primary)
             }
             .padding(.horizontal, 12)

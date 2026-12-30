@@ -293,7 +293,7 @@ struct WeeklyStatsView: View {
                 Text(SettingsManager.shared.albumType == .exercise
                      ? String(localized: "이번 주 \(stats.meals)번 기록했어요", comment: "Weekly stats: workouts logged this week")
                      : String(localized: "이번 주 \(stats.meals)끼 기록했어요", comment: "Weekly stats: meals logged this week"))
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -367,7 +367,7 @@ struct MonthlyStatsView: View {
                 Text(SettingsManager.shared.albumType == .exercise
                      ? String(localized: "이번 달 \(stats.meals)번 기록했어요", comment: "Monthly stats: workouts logged this month")
                      : String(localized: "이번 달 \(stats.meals)끼 기록했어요", comment: "Monthly stats: meals logged this month"))
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -516,7 +516,7 @@ struct StreakAndGoalView: View {
                             .minimumScaleFactor(0.5)
                     }
                     Text("현재 연속")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
                 .frame(maxWidth: .infinity)
@@ -538,7 +538,7 @@ struct StreakAndGoalView: View {
                             .minimumScaleFactor(0.5)
                     }
                     Text("기록한 날")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
                 .frame(maxWidth: .infinity)
@@ -550,7 +550,7 @@ struct StreakAndGoalView: View {
             // 회복 프레임: 끊겨도 자책 없이 다시 시작하도록 격려
             if let encouragement {
                 Text(encouragement)
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
@@ -588,7 +588,7 @@ struct AchievementsSectionView: View {
                     .fontWeight(.bold)
                 Spacer()
                 Text("\(unlockedCount)/\(achievementManager.achievements.count)")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.secondary)
             }
 
@@ -615,10 +615,10 @@ struct AchievementsSectionView: View {
                                 .font(.title2)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(achievement.title)
-                                    .font(.subheadline)
+                                    .font(.body)
                                     .fontWeight(.semibold)
                                 Text(achievement.description)
-                                    .font(.caption)
+                                    .font(.body)
                                     .foregroundColor(.secondary)
                             }
                             Spacer()
@@ -634,7 +634,7 @@ struct AchievementsSectionView: View {
                 showingAllAchievements = true
             }) {
                 Text("모든 업적 보기")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.accentColor)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
@@ -671,12 +671,12 @@ struct AllAchievementsView: View {
                                     .foregroundColor(achievement.isUnlocked ? .primary : .secondary)
 
                                 Text(achievement.description)
-                                    .font(.caption)
+                                    .font(.body)
                                     .foregroundColor(.secondary)
 
                                 if let date = achievement.unlockedDate {
                                     Text(date, style: .date)
-                                        .font(.caption2)
+                                        .font(.body)
                                         .foregroundColor(.greens)
                                 }
                             }
@@ -855,7 +855,7 @@ struct ComparisonDayView: View {
                 Text(title)
                     .font(.headline)
                 Text(dateFormatter.string(from: date))
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.secondary)
             }
 
@@ -877,7 +877,7 @@ struct ComparisonDayView: View {
                                     }
                                 } else {
                                     Text("기록 없음")
-                                        .font(.caption)
+                                        .font(.body)
                                         .foregroundColor(.secondary)
                                         .multilineTextAlignment(.center)
                                 }
@@ -885,7 +885,7 @@ struct ComparisonDayView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 12))
 
                         Text(mealType.displayName)
-                            .font(.caption)
+                            .font(.body)
                             .foregroundColor(.secondary)
                     }
                 }
@@ -927,13 +927,13 @@ struct ComparisonStatsView: View {
             HStack {
                 VStack(spacing: 8) {
                     Text("Before")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundColor(.secondary)
                     Text("\(getWeeklyRecordCount(from: beforeDate))")
                         .font(.title)
                         .fontWeight(.bold)
                     Text("기록")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
                 .frame(maxWidth: .infinity)
@@ -944,14 +944,14 @@ struct ComparisonStatsView: View {
 
                 VStack(spacing: 8) {
                     Text("After")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundColor(.secondary)
                     Text("\(getWeeklyRecordCount(from: afterDate))")
                         .font(.title)
                         .fontWeight(.bold)
                         .foregroundColor(.accentColor)
                     Text("기록")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
                 .frame(maxWidth: .infinity)
@@ -960,19 +960,19 @@ struct ComparisonStatsView: View {
             let difference = getWeeklyRecordCount(from: afterDate) - getWeeklyRecordCount(from: beforeDate)
             if difference > 0 {
                 Text("✨ \(difference)회 더 기록했어요!")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.greens)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 8)
             } else if difference < 0 {
                 Text("💪 조금만 더 힘내세요!")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.gochujang)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 8)
             } else {
                 Text("동일한 기록을 유지하고 있어요")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 8)
@@ -1090,10 +1090,10 @@ struct FoodConsumptionStatsView: View {
                         .font(.system(size: 48))
                         .foregroundColor(.secondary)
                     Text("분석된 음식 데이터가 없습니다")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundColor(.secondary)
                     Text("식사 사진을 촬영하고 분석하면\n먹은 음식들을 여기서 확인할 수 있어요")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                         .multilineTextAlignment(.center)
                 }
@@ -1102,10 +1102,10 @@ struct FoodConsumptionStatsView: View {
             } else {
                 VStack(spacing: 4) {
                     Text("총 \(totalMealsWithAnalysis)개 식사 분석됨")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                     Text("\(foodConsumption.count)가지 음식 섭취")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
@@ -1119,7 +1119,7 @@ struct FoodConsumptionStatsView: View {
                         HStack {
                             // 순위
                             Text("#\(index + 1)")
-                                .font(.caption)
+                                .font(.body)
                                 .fontWeight(.bold)
                                 // 메달 바탕 위 글자 — 바탕이 밝아지는 다크 모드에선 어두운 글자
                                 .foregroundColor(.onGochujang)
@@ -1134,7 +1134,7 @@ struct FoodConsumptionStatsView: View {
 
                             // 음식명
                             Text(item.food)
-                                .font(.subheadline)
+                                .font(.body)
                                 .lineLimit(1)
 
                             Spacer()
@@ -1142,7 +1142,7 @@ struct FoodConsumptionStatsView: View {
                             // 식사 횟수
                             // 숫자와 단위를 한 문구로 — 영어는 1 meal / 2 meals 로 단위가 숫자를 따라간다
                             Text("\(item.mealCount)끼")
-                                .font(.subheadline)
+                                .font(.body)
                                 .fontWeight(.bold)
                                 .foregroundColor(.accentColor)
                         }
@@ -1152,7 +1152,7 @@ struct FoodConsumptionStatsView: View {
 
                 if foodConsumption.count > 10 {
                     Text("외 \(foodConsumption.count - 10)가지 더 있음")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.top, 8)
@@ -1174,7 +1174,7 @@ struct ProBadge: View {
 
     var body: some View {
         Label(feature.tierName, systemImage: "crown.fill")
-            .font(.caption.weight(.semibold))
+            .font(.body.weight(.semibold))
             .foregroundColor(.gochujang)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
@@ -1200,7 +1200,7 @@ struct ProLockedStatsCard: View {
                     ProBadge(feature: feature)
                 }
                 Text(detail)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

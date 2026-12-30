@@ -146,7 +146,7 @@ struct HabitCalendarView: View {
             withAnimation(.snappy(duration: 0.2)) { filter = id }
         } label: {
             Text(label)
-                .font(.subheadline.weight(selected ? .semibold : .regular))
+                .font(.body.weight(selected ? .semibold : .regular))
                 .lineLimit(1)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 7)
@@ -381,12 +381,12 @@ struct HabitCalendarView: View {
                         Spacer()
                         ProBadge(feature: .habitHistory)
                     }
-                    .font(.subheadline)
+                    .font(.body)
                 }
                 .buttonStyle(.plain)
             } else if recordedDays == 0 && stampCounts.isEmpty && waterDays.isEmpty && caffeineDays.isEmpty && portions.isEmpty && calorieNotes == 0 && monthWeights.isEmpty {
                 Text("스탬프를 찍거나 물을 마실 때마다 여기에 모여요.", comment: "Calendar summary empty state")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
 
@@ -419,7 +419,7 @@ struct HabitCalendarView: View {
             if !portions.isEmpty {
                 Divider()
                 Text("먹은 양", comment: "Stat group: how much was eaten")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                 ForEach(MealPortion.allCases, id: \.self) { portion in
                     if let count = portions[portion] {
                         statRow(portion.tagTitle, value: String(localized: "\(count)끼", comment: "Number of meals"))
@@ -470,7 +470,7 @@ struct HabitCalendarView: View {
                 .fontWeight(.semibold)
                 .monospacedDigit()
         }
-        .font(.subheadline)
+        .font(.body)
         .accessibilityElement(children: .combine)
     }
 }
@@ -531,12 +531,12 @@ struct HabitDayView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
                             Text("이날 먹은 끼니", comment: "Section: meals on this day")
-                                .font(.subheadline.weight(.semibold))
+                                .font(.body.weight(.semibold))
                             Spacer()
                             // 직접 적은 열량의 하루 합계 — 홈 날짜 줄과 같은 숫자 (켠 사람만, 적은 날만)
                             if let calorieTotal {
                                 Label(MealRecord.caloriesLabel(calorieTotal), systemImage: "flame.fill")
-                                    .font(.caption.weight(.medium))
+                                    .font(.body.weight(.medium))
                                     .foregroundStyle(Color("OrangeText"))
                             }
                         }
@@ -647,7 +647,7 @@ struct PortionPicker: View {
                     change(selected ? nil : option)
                 } label: {
                     Text(option.title)
-                        .font(.subheadline.weight(selected ? .semibold : .regular))
+                        .font(.body.weight(selected ? .semibold : .regular))
                         .lineLimit(1)
                         .fixedSize()
                         .padding(.horizontal, 12)
@@ -688,7 +688,7 @@ struct CalorieNoteButton: View {
                     Image(systemName: "plus")
                 }
             }
-            .font(.subheadline.weight(calories == nil ? .regular : .semibold))
+            .font(.body.weight(calories == nil ? .regular : .semibold))
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
             .foregroundStyle(calories == nil ? Color.primary : Color.white)

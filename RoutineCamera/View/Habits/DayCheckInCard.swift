@@ -31,7 +31,7 @@ struct DayCheckInCard: View {
                 Text(Calendar.current.isDateInToday(date)
                      ? String(localized: "오늘 챙긴 것", comment: "Check-in card title for today")
                      : String(localized: "이날 챙긴 것", comment: "Check-in card title for a past day"))
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                 Spacer()
                 // 스탬프가 없을 때는 아래 "스탬프를 골라 보세요" 가 같은 시트를 연다
                 if !habits.stamps.isEmpty {
@@ -39,7 +39,7 @@ struct DayCheckInCard: View {
                         showingStampManager = true
                     } label: {
                         Text("스탬프 고르기", comment: "Button: choose which stamps to show")
-                            .font(.subheadline)
+                            .font(.body)
                     }
                     .buttonStyle(.borderless)
                 }
@@ -89,7 +89,7 @@ struct DayCheckInCard: View {
                 showingStampManager = true
             } label: {
                 Label(String(localized: "스탬프를 골라 보세요", comment: "Empty stamps: prompt to choose stamps"), systemImage: "plus.circle")
-                    .font(.subheadline)
+                    .font(.body)
             }
             .buttonStyle(.borderless)
         } else if wrapsStamps {
@@ -200,7 +200,7 @@ struct StampChip: View {
             HStack(spacing: 4) {
                 Text(stamp.symbol)
                 Text(stamp.displayName)
-                    .font(.subheadline.weight(isOn ? .semibold : .regular))
+                    .font(.body.weight(isOn ? .semibold : .regular))
                     .lineLimit(1)
                 if isOn {
                     Image(systemName: "checkmark")
@@ -281,13 +281,13 @@ struct CupCounter: View {
                 .foregroundStyle(color)
             if showsTitle {
                 Text(title)
-                    .font(.subheadline)
+                    .font(.body)
                     .lineLimit(1)
                     .fixedSize()
             }
             Spacer(minLength: 2)
             Text(String(localized: "\(count)잔", comment: "Number of cups/glasses"))
-                .font(.subheadline.weight(.semibold).monospacedDigit())
+                .font(.body.weight(.semibold).monospacedDigit())
                 .lineLimit(1)
                 .fixedSize()
                 .contentTransition(.numericText())

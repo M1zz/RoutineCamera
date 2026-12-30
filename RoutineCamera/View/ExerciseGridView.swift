@@ -93,7 +93,7 @@ struct ExerciseGridView: View {
                 Text("아직 운동 기록이 없어요")
                     .font(.title3.weight(.semibold))
                 Text("운동한 날 사진 한 장이면 충분해요.\n모아 보면 꾸준함이 한눈에 보여요.")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
             }

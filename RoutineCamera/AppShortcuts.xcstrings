@@ -493,13 +493,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I had ${meal} — note it in ${applicationName}"
+            "value" : "I had ${meal}, note it in ${applicationName}"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I had ${meal} — note it in ${applicationName}"
+            "value" : "I had ${meal}, note it in ${applicationName}"
           }
         },
         "es" : {

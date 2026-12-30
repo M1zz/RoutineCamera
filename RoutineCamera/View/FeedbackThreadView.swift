@@ -106,10 +106,10 @@ struct ReactionSummary: View {
                     ForEach(groups) { group in
                         HStack(spacing: 4) {
                             Text(group.emoji)
-                                .scaledFont(size: 15)
+                                .scaledFont(size: 17)
                             if group.count > 1 {
                                 Text("\(group.count)")
-                                    .scaledFont(size: 13, weight: .medium)
+                                    .scaledFont(size: 17, weight: .medium)
                                     .foregroundColor(.secondary)
                             }
                         }
@@ -147,10 +147,10 @@ private struct FeedbackBubble: View {
             HStack(spacing: 6) {
                 if isMine { Spacer(minLength: 0) }
                 (isMine ? Text("나") : Text(verbatim: feedback.authorNickname))
-                    .scaledFont(size: 13, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(isMine ? .greens : .accentColor)
                 Text(feedback.createdAt, style: .relative)
-                    .scaledFont(size: 11)
+                    .scaledFont(size: 17)
                     .foregroundColor(.secondary)
                 if !isMine && !feedback.isRead {
                     Circle()
@@ -161,7 +161,7 @@ private struct FeedbackBubble: View {
             }
 
             Text(feedback.content)
-                .scaledFont(size: 14)
+                .scaledFont(size: 17)
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: isMine ? .trailing : .leading)
                 .multilineTextAlignment(isMine ? .trailing : .leading)
@@ -209,19 +209,19 @@ struct FeedbackThreadView: View {
         VStack(alignment: .leading, spacing: 12) {
             if let errorMessage {
                 Label(errorMessage, systemImage: "exclamationmark.triangle")
-                    .scaledFont(size: 13)
+                    .scaledFont(size: 17)
                     .foregroundColor(.gochujang)
                     .fixedSize(horizontal: false, vertical: true)
             } else if isLoading && feedbacks.isEmpty {
                 HStack(spacing: 8) {
                     ProgressView().scaleEffect(0.7)
                     Text("불러오는 중…")
-                        .scaledFont(size: 13)
+                        .scaledFont(size: 17)
                         .foregroundColor(.secondary)
                 }
             } else if feedbacks.isEmpty {
                 Text(emptyText)
-                    .scaledFont(size: 14)
+                    .scaledFont(size: 17)
                     .foregroundColor(.secondary)
             } else {
                 if hasReactions {
@@ -291,7 +291,7 @@ struct FriendFeedbackSection: View {
             // 이모지 반응 — 누르면 바로 전송된다
             VStack(alignment: .leading, spacing: 6) {
                 Text("반응")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.secondary)
                 ReactionBar(mine: myReactions, isSending: isSubmitting) { emoji in
                     toggleReaction(emoji)
@@ -304,7 +304,7 @@ struct FriendFeedbackSection: View {
                 if !feedbacks.isEmpty {
                     HStack {
                         Text("남긴 응원")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundColor(.secondary)
                         Spacer()
                         if isLoadingThread {
@@ -327,7 +327,7 @@ struct FriendFeedbackSection: View {
             // 글로 남기기
             VStack(alignment: .leading, spacing: 8) {
                 Text("응원 남기기")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.secondary)
 
                 TextEditor(text: $feedbackText)
@@ -342,7 +342,7 @@ struct FriendFeedbackSection: View {
 
                 if let sendError {
                     Label(sendError, systemImage: "exclamationmark.triangle")
-                        .scaledFont(size: 13)
+                        .scaledFont(size: 17)
                         .foregroundColor(.gochujang)
                         .fixedSize(horizontal: false, vertical: true)
                 }

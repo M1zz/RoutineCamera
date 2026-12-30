@@ -121,7 +121,7 @@ struct PhotoDetailView: View {
                             // 실제 기록 시각 (잘리지 않게 고정 폭)
                             if let captured = record.capturedAt {
                                 Text(timeFormatter.string(from: captured))
-                                    .scaledFont(size: 15, weight: .medium)
+                                    .scaledFont(size: 17, weight: .medium)
                                     .foregroundColor(.secondary)
                                     .lineLimit(1)
                                     .fixedSize(horizontal: true, vertical: false)
@@ -141,7 +141,7 @@ struct PhotoDetailView: View {
                         if SettingsManager.shared.albumType == .diet {
                             // 글이 긴 언어는 한 줄에 못 든다 — 그때는 버튼 글자를 꺾지 않고 물음 아래로 내린다
                             let question = Text("얼마나 먹었나요", comment: "Label: how much of this meal was eaten")
-                                .scaledFont(size: 14, weight: .semibold)
+                                .scaledFont(size: 17, weight: .semibold)
                                 .foregroundColor(.secondary)
                             let picker = PortionPicker(portion: record.portion) { portion in
                                 mealStore.updatePortion(date: date, mealType: mealType, portion: portion)
@@ -163,7 +163,7 @@ struct PhotoDetailView: View {
                         if SettingsManager.shared.albumType == .diet, SettingsManager.shared.recordCalories {
                             HStack {
                                 Text("열량", comment: "Label: rough calories of this meal")
-                                    .scaledFont(size: 14, weight: .semibold)
+                                    .scaledFont(size: 17, weight: .semibold)
                                     .foregroundColor(.secondary)
                                 Spacer()
                                 CalorieNoteButton(calories: record.calories, recall: {
@@ -179,10 +179,10 @@ struct PhotoDetailView: View {
                         if let memo = record.memo, !memo.isEmpty {
                             VStack(alignment: .leading, spacing: 8) {
                                 Text("메모")
-                                    .scaledFont(size: 14, weight: .semibold)
+                                    .scaledFont(size: 17, weight: .semibold)
                                     .foregroundColor(.secondary)
                                 Text(memo)
-                                    .scaledFont(size: 16)
+                                    .scaledFont(size: 17)
                             }
                         }
 
@@ -192,14 +192,14 @@ struct PhotoDetailView: View {
                                 VStack(alignment: .leading, spacing: 8) {
                                     HStack {
                                         Text("식단 분석")
-                                            .scaledFont(size: 14, weight: .semibold)
+                                            .scaledFont(size: 17, weight: .semibold)
                                             .foregroundColor(.secondary)
                                         Spacer()
                                         // 되돌리기 · 다시 분석하기 (식전 사진만 — 기기 안에서 무료로 분석)
                                         if currentPage == 0 {
                                             Button(action: undoAnalysis) {
                                                 Label("되돌리기", systemImage: "arrow.uturn.backward")
-                                                    .scaledFont(size: 13)
+                                                    .scaledFont(size: 17)
                                                     .foregroundColor(.accentColor)
                                             }
                                             .disabled(analyzingFood)
@@ -216,7 +216,7 @@ struct PhotoDetailView: View {
                                                             .scaledFont(size: 12)
                                                     }
                                                     Text(analyzingFood ? "분석 중" : "다시 분석")
-                                                        .scaledFont(size: 13)
+                                                        .scaledFont(size: 17)
                                                 }
                                                 .foregroundColor(.accentColor)
                                             }
@@ -225,7 +225,7 @@ struct PhotoDetailView: View {
                                         // 식후 사진은 분석하지 않는다
                                         if currentPage == 1 {
                                             Text("(식후 사진)")
-                                                .font(.caption)
+                                                .font(.body)
                                                 .foregroundColor(.secondary)
                                         }
                                     }
@@ -255,14 +255,14 @@ struct PhotoDetailView: View {
                                         }
                                         Text(buttonText)
                                     }
-                                    .scaledFont(size: 16)
+                                    .scaledFont(size: 17)
                                     .foregroundColor(.accentColor)
                                 }
                                 .disabled(analyzingFood)
                             } else if currentPage == 1 {
                                 // 식후 사진 안내
                                 Text("식후 사진은 분석할 수 없습니다")
-                                    .scaledFont(size: 14)
+                                    .scaledFont(size: 17)
                                     .foregroundColor(.secondary)
                                     .padding(.vertical, 8)
                             }
@@ -282,10 +282,10 @@ struct PhotoDetailView: View {
                                         mealStore.updateHidePhotoCountBadge(date: date, mealType: mealType, hide: newValue)
                                     }
                                 ))
-                                .scaledFont(size: 16)
+                                .scaledFont(size: 17)
 
                                 Text("이 식사의 빨간색 1 알림을 표시하지 않습니다.")
-                                    .font(.caption)
+                                    .font(.body)
                                     .foregroundColor(.secondary)
                             }
                         }
@@ -298,7 +298,7 @@ struct PhotoDetailView: View {
                             VStack(alignment: .leading, spacing: 16) {
                                 HStack {
                                     Text("피드백")
-                                        .scaledFont(size: 14, weight: .semibold)
+                                        .scaledFont(size: 17, weight: .semibold)
                                         .foregroundColor(.secondary)
                                     Spacer()
                                     if isLoadingFeedbacks {
@@ -429,7 +429,7 @@ struct PhotoDetailView: View {
                     .scaledFont(size: 18)
                     .foregroundColor(.secondary)
                 Text("탭하여 사진 추가")
-                    .scaledFont(size: 14)
+                    .scaledFont(size: 17)
                     .foregroundColor(.accentColor)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -455,7 +455,7 @@ struct PhotoDetailView: View {
                     .scaledFont(size: 18)
                     .foregroundColor(.secondary)
                 Text("탭하여 식후 사진 추가")
-                    .scaledFont(size: 14)
+                    .scaledFont(size: 17)
                     .foregroundColor(.accentColor)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -471,14 +471,14 @@ struct PhotoDetailView: View {
                     .scaledFont(size: 18)
                     .foregroundColor(.secondary)
                 Text("탭하여 사진 추가")
-                    .scaledFont(size: 14)
+                    .scaledFont(size: 17)
                     .foregroundColor(.accentColor)
 
                 // 식후는 찍지 않고 이 식사를 마치고 싶을 때
                 if record.beforeImageData != nil {
                     Button(action: finishWithoutAfterPhoto) {
                         Label("식후 사진 없이 마치기", systemImage: "checkmark.circle")
-                            .scaledFont(size: 15, weight: .semibold)
+                            .scaledFont(size: 17, weight: .semibold)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 10)
                             .background(Capsule().fill(Color(.systemBackground)))

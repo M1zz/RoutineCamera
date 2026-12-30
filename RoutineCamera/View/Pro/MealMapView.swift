@@ -80,15 +80,15 @@ struct MealMapView: View {
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: "\(record.mealType.displayName) · \(record.sortDate.formatted(date: .abbreviated, time: .shortened))")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                 if let name = record.place?.name {
                     Label(name, systemImage: "mappin.and.ellipse")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
                 if let memo = record.memo, !memo.isEmpty {
                     Text(memo)
-                        .font(.caption)
+                        .font(.body)
                         .lineLimit(2)
                 }
             }

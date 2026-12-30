@@ -553,7 +553,7 @@ struct EmptyMealFeedbackSheet: View {
                         Image(systemName: "camera.fill")
                             .scaledFont(size: 14, weight: .semibold)
                         Text("지금 기록하기")
-                            .scaledFont(size: 16, weight: .semibold)
+                            .scaledFont(size: 17, weight: .semibold)
                     }
                     .foregroundColor(.onGochujang)
                     .frame(maxWidth: .infinity)

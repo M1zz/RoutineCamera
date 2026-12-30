@@ -54,7 +54,7 @@ struct FriendsView: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("친구에게 보이는 이름")
-                        .scaledFont(size: 12)
+                        .scaledFont(size: 17)
                         .foregroundColor(.secondary)
                     Text(settingsManager.displayNickname)
                         .scaledFont(size: 17, weight: .semibold)
@@ -65,7 +65,7 @@ struct FriendsView: View {
                 Spacer()
 
                 Text("변경")
-                    .scaledFont(size: 14, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .foregroundColor(.accentColor)
                 Image(systemName: "chevron.forward")
                     .scaledFont(size: 12, weight: .semibold)
@@ -89,7 +89,7 @@ struct FriendsView: View {
                     myNicknameRow
 
                     Text("내 친구 코드")
-                        .scaledFont(size: 14, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(.secondary)
 
                     HStack(spacing: 12) {
@@ -129,7 +129,7 @@ struct FriendsView: View {
                     if !friendManager.myUserCode.isEmpty {
                         ShareLink(item: FriendInvite.message(.init(kind: .friend, code: friendManager.myUserCode))) {
                             Label("친구 초대하기", systemImage: "square.and.arrow.up")
-                                .scaledFont(size: 15, weight: .semibold)
+                                .scaledFont(size: 17, weight: .semibold)
                                 .frame(maxWidth: Platform.isMac ? nil : .infinity)
                                 .padding(.horizontal, Platform.isMac ? 16 : 0)
                                 .padding(.vertical, Platform.isMac ? 6 : 10)
@@ -141,7 +141,7 @@ struct FriendsView: View {
 
                     if friendManager.myUserCode.isEmpty {
                         Text("친구 코드 생성 중...")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundColor(.secondary)
                     }
 
@@ -154,7 +154,7 @@ struct FriendsView: View {
 
                             VStack(alignment: .leading, spacing: 6) {
                                 Text(warning)
-                                    .font(.caption)
+                                    .font(.body)
                                     .foregroundColor(.primary)
                                     .fixedSize(horizontal: false, vertical: true)
 
@@ -163,7 +163,7 @@ struct FriendsView: View {
                                         await friendManager.verifyMyCodeRegistered()
                                     }
                                 }
-                                .font(.caption.weight(.semibold))
+                                .font(.body.weight(.semibold))
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -205,16 +205,16 @@ struct FriendsView: View {
 
                                 VStack(alignment: .leading, spacing: 6) {
                                     Text("친구 목록을 새로 고치지 못했어요")
-                                        .scaledFont(size: 14, weight: .semibold)
+                                        .scaledFont(size: 17, weight: .semibold)
                                     Text(error)
-                                        .font(.caption)
+                                        .font(.body)
                                         .foregroundColor(.secondary)
                                         .fixedSize(horizontal: false, vertical: true)
 
                                     Button("다시 시도") {
                                         _Concurrency.Task { await friendManager.refreshSocialGraph() }
                                     }
-                                    .font(.caption.weight(.semibold))
+                                    .font(.body.weight(.semibold))
                                 }
                             }
                             .padding(.vertical, 4)
@@ -226,7 +226,7 @@ struct FriendsView: View {
                             HStack(spacing: 10) {
                                 ProgressView()
                                 Text("친구 목록을 불러오는 중...")
-                                    .scaledFont(size: 14)
+                                    .scaledFont(size: 17)
                                     .foregroundColor(.secondary)
                             }
                             .padding(.vertical, 8)
@@ -389,17 +389,17 @@ struct FriendsView: View {
                 .accessibilityHidden(true)
 
             Text("아직 친구가 없어요")
-                .scaledFont(size: 16, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
                 .foregroundColor(.secondary)
 
             Text("친구 코드로 요청을 보내면\n상대가 수락한 뒤 서로의 기록을 볼 수 있어요")
-                .scaledFont(size: 13)
+                .scaledFont(size: 17)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
 
             Button(action: { showingAddFriend = true }) {
                 Label("친구 요청 보내기", systemImage: "person.badge.plus")
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(.onGochujang)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 10)
@@ -472,7 +472,7 @@ struct FriendsView: View {
                     HStack(spacing: 8) {
                         MealDotsView(recorded: Set((todayMeals[friend.id] ?? [:]).keys))
                         Text(friend.code)
-                            .scaledFont(size: 13, design: .monospaced)
+                            .scaledFont(size: 17, design: .monospaced)
                             .foregroundColor(.secondary)
                     }
                 }
@@ -617,10 +617,10 @@ struct FriendWeekOverview: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("최근 7일")
-                    .scaledFont(size: 14, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                 Spacer()
                 Text("\(days.filter { !(allMeals[$0]?.isEmpty ?? true) }.count)일 기록")
-                    .scaledFont(size: 12)
+                    .scaledFont(size: 17)
                     .foregroundColor(.secondary)
             }
 
@@ -707,9 +707,9 @@ struct FriendRequestRow: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(request.name)
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                 Text(request.code)
-                    .scaledFont(size: 13, design: .monospaced)
+                    .scaledFont(size: 17, design: .monospaced)
                     .foregroundColor(.secondary)
             }
 
@@ -719,7 +719,7 @@ struct FriendRequestRow: View {
                 HStack(spacing: 6) {
                     ProgressView()
                     Text(workingLabel)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
             } else {
@@ -739,7 +739,7 @@ struct FriendRequestRow: View {
 
         if let errorText {
             Label(errorText, systemImage: "exclamationmark.triangle.fill")
-                .font(.caption)
+                .font(.body)
                 .foregroundColor(.gochujang)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -784,9 +784,9 @@ struct PendingFriendRow: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(pending.name)
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                 Text(pending.isRejected ? "요청이 거절됐어요" : "수락 대기 중 · \(pending.code)")
-                    .scaledFont(size: 13)
+                    .scaledFont(size: 17)
                     .foregroundColor(pending.isRejected ? .red : .secondary)
             }
 
@@ -870,7 +870,7 @@ struct AddFriendSheet: View {
         ScrollView {
         VStack(spacing: 24) {
             Text("친구가 공유한 6자리 코드를 입력하세요.\n상대가 수락해야 서로의 기록을 볼 수 있어요.\n여러 명은 쉼표나 줄바꿈으로 구분해 한 번에 보낼 수 있습니다.")
-                .scaledFont(size: 14)
+                .scaledFont(size: 17)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
@@ -911,7 +911,7 @@ struct AddFriendSheet: View {
 
             if isWorking {
                 Text("iCloud에 요청을 등록하고 있어요. 잠시만 기다려주세요.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
             }
@@ -947,7 +947,7 @@ struct AddFriendSheet: View {
 
             if sent > 0 {
                 Text("상대가 수락하면 서로의 기록을 볼 수 있어요.\n보낸 요청은 친구 화면에서 확인할 수 있습니다.")
-                    .scaledFont(size: 14)
+                    .scaledFont(size: 17)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
@@ -958,7 +958,7 @@ struct AddFriendSheet: View {
                     VStack(alignment: .leading, spacing: 8) {
                         ForEach(failures, id: \.self) { failure in
                             Text(failure)
-                                .scaledFont(size: 13)
+                                .scaledFont(size: 17)
                                 .foregroundColor(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -989,7 +989,7 @@ struct AddFriendSheet: View {
                 Button("코드 다시 입력") {
                     phase = .input
                 }
-                .scaledFont(size: 15, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
             }
 
             Spacer()
@@ -1326,15 +1326,15 @@ struct TimelineView: View {
 
             if let loadError {
                 Text(loadError)
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                 Button("다시 시도", action: onRetry)
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
             } else {
                 Text(album == .exercise ? "아직 운동 기록이 없어요" : "아직 음식 기록이 없어요")
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(.secondary)
             }
         }
@@ -1350,18 +1350,18 @@ struct TimelineView: View {
                 HStack(spacing: 8) {
                     ProgressView()
                     Text("이전 기록 불러오는 중...")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
             } else if canLoadMore {
                 Button("이전 기록 더 보기") {
                     loadMorePastDates()
                 }
-                .scaledFont(size: 14, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
                 .onAppear { loadMorePastDates() }
             } else if !recordedDates.isEmpty {
                 Text("더 이상 기록이 없어요")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
             }
         }
@@ -1397,7 +1397,7 @@ struct NudgeTodayRow: View {
                 Text(album == .exercise
                      ? "\(friend.name)님이 오늘 아직 운동 기록이 없어요"
                      : "\(friend.name)님이 오늘 아직 음식 기록이 없어요")
-                    .scaledFont(size: 14, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
             }
@@ -1407,7 +1407,7 @@ struct NudgeTodayRow: View {
                     showingMealPicker = true
                 } label: {
                     Label("콕 찌르기", systemImage: "hand.point.right")
-                        .scaledFont(size: 14, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
                         .background(Capsule().fill(Color.gochujang.opacity(0.15)))
@@ -1417,7 +1417,7 @@ struct NudgeTodayRow: View {
 
                 if !pokedMeals.isEmpty {
                     Text("보냈어요")
-                        .scaledFont(size: 13)
+                        .scaledFont(size: 17)
                         .foregroundColor(.secondary)
                 }
 
@@ -1532,7 +1532,7 @@ struct FriendMealDetailView: View {
                 }
                 .padding(.vertical)
             }
-            .navigationTitle("\(mealType.displayName) - \(meal.date, style: .date)")
+            .navigationTitle("\(mealType.displayName) · \(meal.date, style: .date)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -1560,7 +1560,7 @@ struct FriendDailySectionView: View {
             // 날짜 구분선
             HStack {
                 Text(date, format: .dateTime.month().day().weekday(.wide))
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.secondary)
                 Spacer()
             }
@@ -1612,7 +1612,7 @@ struct FriendMealCard: View {
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .overlay(alignment: .topLeading) {
                 Text(label)
-                    .font(.caption.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundColor(.white)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
@@ -1638,7 +1638,7 @@ struct FriendMealCard: View {
                 // 식사 시간 (절대 잘리지 않게)
                 if let timeText = capturedTimeText {
                     Text(timeText)
-                        .scaledFont(size: 14, weight: .medium)
+                        .scaledFont(size: 17, weight: .medium)
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                         .fixedSize(horizontal: true, vertical: false)
@@ -1671,7 +1671,7 @@ struct FriendMealCard: View {
                             .font(.system(size: 40))
                             .foregroundColor(.gray)
                         Text("사진 없음")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundColor(.secondary)
                     }
                 }
@@ -1681,10 +1681,10 @@ struct FriendMealCard: View {
             if let memo = meal.memo, !memo.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("메모")
-                        .scaledFont(size: 12, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(.secondary)
                     Text(memo)
-                        .scaledFont(size: 14)
+                        .scaledFont(size: 17)
                         .foregroundColor(.primary)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1700,7 +1700,7 @@ struct FriendMealCard: View {
                         Image(systemName: "bubble.left.fill")
                         Text("응원 남기기")
                     }
-                    .scaledFont(size: 14, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(.onGochujang)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
@@ -1771,7 +1771,7 @@ struct AccountSettingsSheet: View {
                     }
                 } footer: {
                     Text("회원 탈퇴 시 모든 친구 관계 및 공유 데이터가 삭제되며 복구할 수 없습니다.")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
             }
@@ -1824,7 +1824,7 @@ struct ICloudRequiredView: View {
                     .scaledFont(size: 32, weight: .bold)
 
                 Text("친구와 식단을 공유하고\n서로의 식습관을 응원하세요")
-                    .scaledFont(size: 16)
+                    .scaledFont(size: 17)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
             }
@@ -1838,12 +1838,12 @@ struct ICloudRequiredView: View {
 
                 // 연결 문제와 로그인 안 됨을 구분한다 — 로그인한 사람에게 "로그인하세요" 라고 하지 않도록
                 Text(friendManager.accountCheckFailed ? "iCloud에 연결하지 못했어요" : "iCloud 로그인이 필요해요")
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
 
                 Text(friendManager.accountCheckFailed
                      ? "인터넷 연결을 확인한 뒤 다시 시도해 주세요"
                      : "설정 앱에서 iCloud에 로그인하면\n친구 추가 및 식단 공유 기능을 사용할 수 있습니다")
-                    .scaledFont(size: 13)
+                    .scaledFont(size: 17)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1852,10 +1852,10 @@ struct ICloudRequiredView: View {
 
             VStack(spacing: 16) {
                 Button("다시 시도") { friendManager.recheckAccount() }
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                 if !friendManager.accountCheckFailed, let url = URL(string: UIApplication.openSettingsURLString) {
                     Link("설정 열기", destination: url)
-                        .scaledFont(size: 16, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                 }
             }
             .padding(.bottom, 40)
@@ -1886,7 +1886,7 @@ struct QuickFeedbackView: View {
                         Text("\(friend.name)님의 \(mealType.displayName)")
                             .font(.headline)
                         Text(date, style: .date)
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundColor(.secondary)
                     }
                     .frame(maxWidth: .infinity)

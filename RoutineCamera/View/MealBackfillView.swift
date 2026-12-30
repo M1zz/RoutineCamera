@@ -18,7 +18,7 @@ struct MealBackfillView: View {
         Form {
             Section {
                 Text("평소에는 새로 쓰거나 고친 기록만 올라갑니다. 그래서 앱을 쓰기 시작하기 전이나 예전 버전에서 남긴 기록은 이 폰에만 있고, 친구 화면에서는 비어 보일 수 있어요.")
-                    .font(.callout)
+                    .font(.body)
                     .foregroundColor(.secondary)
             }
 
@@ -34,14 +34,14 @@ struct MealBackfillView: View {
                 if let estimate {
                     if estimate.dates == 0 {
                         Label("올릴 기록이 없어요. 이미 모두 공유된 상태입니다.", systemImage: "checkmark.circle")
-                            .font(.callout)
+                            .font(.body)
                             .foregroundColor(.secondary)
                     } else {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("\(estimate.dates)일 · 사진 \(estimate.photos)장")
-                                .scaledFont(size: 15, weight: .semibold)
+                                .scaledFont(size: 17, weight: .semibold)
                             Text("업로드 약 \(estimate.megabytes)MB 예상 · Wi-Fi에서 실행하는 걸 권합니다")
-                                .font(.caption)
+                                .font(.body)
                                 .foregroundColor(.secondary)
                         }
                     }
@@ -55,7 +55,7 @@ struct MealBackfillView: View {
                                      total: Double(max(backfill.total, 1)))
 
                         Text("\(backfill.processed) / \(backfill.total)일 처리 · 올림 \(backfill.uploaded) · 건너뜀 \(backfill.skipped)")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundColor(.secondary)
 
                         Button(role: .destructive) {
@@ -79,7 +79,7 @@ struct MealBackfillView: View {
 
                 if let summary = backfill.summary {
                     Text(summary)
-                        .font(.callout)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
             } footer: {
