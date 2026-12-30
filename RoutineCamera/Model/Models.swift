@@ -132,7 +132,9 @@ class MealRecordStore: ObservableObject {
     }
 
     // 위젯과 공유하기 위해 App Group 저장소 사용 (미등록 시 표준으로 폴백)
-    private let userDefaults = AppGroup.defaults
+    private let userDefaults: UserDefaults
+    /// 사진 파일을 두는 폴더 (앨범별 하위 폴더가 생긴다)
+    private let imageRoot: URL?
     private let dietRecordsKey = AppGroup.dietRecordsKey
     private let exerciseRecordsKey = AppGroup.exerciseRecordsKey
     private var cancellables = Set<AnyCancellable>()
@@ -173,7 +175,10 @@ class MealRecordStore: ObservableObject {
     private var uploadTimer: Timer?
     private let uploadDelaySeconds: TimeInterval = 5  // 5초 후 업로드
 
-    init() {
+    /// 앱은 기본값(App Group)을 쓴다. 테스트는 임시 저장소를 넘겨 진짜 기록을 건드리지 않는다.
+    init(defaults: UserDefaults = AppGroup.defaults, imageRoot: URL? = AppGroup.mealImageRoot) {
+        self.userDefaults = defaults
+        self.imageRoot = imageRoot
         migrateToAppGroupIfNeeded()
         loadRecords()
         // 어느 기록도 가리키지 않는 도장 원본 띠 정리 (메인 밖)
@@ -840,8 +845,8 @@ class MealRecordStore: ObservableObject {
 
     // MARK: - 사진 파일 보관
 
-    private lazy var dietImageStore: MealImageFileStore? = Self.makeImageStore(folder: "diet")
-    private lazy var exerciseImageStore: MealImageFileStore? = Self.makeImageStore(folder: "exercise")
+    private lazy var dietImageStore: MealImageFileStore? = makeImageStore(folder: "diet")
+    private lazy var exerciseImageStore: MealImageFileStore? = makeImageStore(folder: "exercise")
 
     /// 불러올 때 사진 바이트가 기록 안에 들어 있던 앨범 (파일로 옮겨야 함)
     private var albumsWithInlinePhotos: Set<AlbumType> = []
@@ -850,15 +855,8 @@ class MealRecordStore: ObservableObject {
     /// 화면엔 비어 보여도 지운 사진이 아니므로, 저장할 때 참조를 버리지 않고 파일도 지우지 않는다.
     private var unreadableImageFiles: [String: String] = [:]
 
-    private static func makeImageStore(folder: String) -> MealImageFileStore? {
-        let fileManager = FileManager.default
-        // 기록(UserDefaults)이 App Group 에 있으니 사진도 같은 곳에 둔다
-        guard let base = fileManager.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.identifier)
-                ?? fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return nil }
-        let directory = base
-            .appendingPathComponent("MealImages", isDirectory: true)
-            .appendingPathComponent(folder, isDirectory: true)
-        return MealImageFileStore(directory: directory)
+    private func makeImageStore(folder: String) -> MealImageFileStore? {
+        imageRoot.map { MealImageFileStore(directory: $0.appendingPathComponent(folder, isDirectory: true)) }
     }
 
     private func imageStore(for album: AlbumType) -> MealImageFileStore? {

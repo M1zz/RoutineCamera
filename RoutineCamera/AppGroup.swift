@@ -17,6 +17,14 @@ enum AppGroup {
         UserDefaults(suiteName: identifier) ?? .standard
     }
 
+    /// 식사 사진 폴더. 기록(UserDefaults)이 App Group 에 있으니 사진도 같은 곳에 둔다
+    static var mealImageRoot: URL? {
+        let fileManager = FileManager.default
+        let base = fileManager.containerURL(forSecurityApplicationGroupIdentifier: identifier)
+            ?? fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+        return base?.appendingPathComponent("MealImages", isDirectory: true)
+    }
+
     // 식단/운동 기록 저장 키 (MealRecordStore와 공유 — 위젯에서도 동일 키로 읽음)
     static let dietRecordsKey = "DietMealRecords"
     static let exerciseRecordsKey = "ExerciseMealRecords"

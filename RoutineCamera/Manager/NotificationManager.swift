@@ -112,7 +112,7 @@ class NotificationManager: ObservableObject {
     private static let legacyReminderIDs: Set<String> = ["breakfast-reminder", "lunch-reminder", "dinner-reminder"]
 
     /// 알림 다시 걸기를 한 줄로 세운다. 겹쳐 돌면 앞선 작업이 방금 지운 알림을 도로 걸 수 있다.
-    private var reminderRefreshTask: _Concurrency.Task<Void, Never>?
+    private(set) var reminderRefreshTask: _Concurrency.Task<Void, Never>?
 
     private init() {
         // 저장된 시간 불러오기 또는 기본값 설정
