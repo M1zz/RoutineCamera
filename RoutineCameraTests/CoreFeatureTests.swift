@@ -26,10 +26,16 @@ class CoreFeatureTestCase: XCTestCase {
     private var savedSignedIn = false
     private var savedUserId = ""
 
-    let today = Calendar.current.startOfDay(for: Date())
+    private(set) var today = Date()
 
     override func setUp() async throws {
         try await super.setUp()
+        // 자정 직전이면 넘기고 시작한다 — 시험 도중 날이 바뀌면 "오늘" 이 어제가 된다
+        let calendar = Calendar.current
+        let midnight = try XCTUnwrap(calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: Date())))
+        if midnight.timeIntervalSinceNow < 20 { try await Task.sleep(for: .seconds(midnight.timeIntervalSinceNow + 1)) }
+        today = calendar.startOfDay(for: Date())
+
         suiteName = "core-feature-tests-\(UUID().uuidString)"
         defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
         defaults.set(true, forKey: "migratedToAppGroup_v1")  // 옛 저장소에서 옮겨 올 것이 없다
