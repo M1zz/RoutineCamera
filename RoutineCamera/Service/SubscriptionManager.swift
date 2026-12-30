@@ -231,8 +231,8 @@ extension View {
     }
 }
 
-/// 세끼 페이월. LeeoKit 페이월(머리말 없이 기능 그림을 넘겨 본다. 고른 등급의 장만, 막힌 기능이 맨 앞) 아래에
-/// 두 가지를 적는다: 한도에 막혔을 때 돈을 내지 않고 계속 쓰는 길, 그리고 받을 수 있는 첫 구독 할인.
+/// 세끼 페이월. LeeoKit 페이월(머리말 없이 기능 그림을 넘겨 본다. 고른 등급의 장만, 막힌 기능이 맨 앞)의
+/// 요금 바로 위에 한도에 막혔을 때 돈을 내지 않고 계속 쓰는 길을, 바로 아래에 받을 수 있는 첫 구독 할인을 적는다.
 /// 페이월이 떴다는 기록(`paywallShown`, 이유 = 막힌 기능 키 · 없으면 "open")은 LeeoKit 이 남긴다. 여기서 또 남기지 않는다.
 struct SekkiPaywall: View {
     var lead: ProFeature?
@@ -241,37 +241,9 @@ struct SekkiPaywall: View {
     @State private var introOffers: [String] = []
 
     var body: some View {
-        LeeoPaywallView<RoutineCameraSpec>(leadFeature: lead, showcases: ProFeature.showcases(leading: lead))
-            // 돈을 내지 않는 길은 맨 위에, 본문 색으로. 맨 아래 옅은 글씨로는 눈에 띄지 않는다.
-            .safeAreaInset(edge: .top, spacing: 0) {
-                if let freeWay {
-                    Text(freeWay)
-                        .font(.body)
-                        .foregroundStyle(.primary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity)
-                        .padding(.horizontal, 20)
-                        .padding(.top, 10)
-                        .padding(.bottom, 4)
-                        .background(.bar)
-                }
-            }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                if !introOffers.isEmpty {
-                    VStack(spacing: 4) {
-                        ForEach(introOffers, id: \.self) { Text($0) }
-                    }
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity)
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 6)
-                    .background(.bar)
-                }
-            }
+        LeeoPaywallView<RoutineCameraSpec>(leadFeature: lead, showcases: ProFeature.showcases(leading: lead),
+                                           note: freeWay,
+                                           planNote: introOffers.isEmpty ? nil : introOffers.joined(separator: "\n"))
             .task { await loadIntroOffers() }
     }
 
