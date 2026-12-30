@@ -51,9 +51,9 @@ done
 echo "   $(grep -E '^[[:space:]]*MARKETING_VERSION' "$VERSION_XCCONFIG" | head -1 | tr -s ' ') · $(grep -E '^[[:space:]]*CURRENT_PROJECT_VERSION' "$VERSION_XCCONFIG" | head -1 | tr -s ' ')"
 
 # ── 2. 코어 로직 테스트 ─────────────────────────────────────────────────
-# 앱 타겟에는 테스트 타겟이 없다. 대신 로컬 SwiftPM 패키지 RoutineCameraCore 에
-# 테스트가 있고 앱이 그 패키지에 의존하므로, 거기를 돌리는 것이 지금 가진 유일한
-# 실제 테스트다. 앱 UI 계층은 이 게이트가 검증하지 못한다 — 3단계 빌드까지가 한계다.
+# 규칙 하나하나는 로컬 SwiftPM 패키지 RoutineCameraCore 의 테스트가 지킨다.
+# 앱까지 띄워 보는 핵심 기능 테스트(RoutineCameraTests)는 docs/core-features.json 을 읽어
+# DeployBar 가 따로 돌리므로 여기서 다시 하지 않는다.
 echo "🧪 [2/3] 코어 테스트 ($CORE_PACKAGE)"
 if [ -f "$CORE_PACKAGE/Package.swift" ]; then
   ( cd "$CORE_PACKAGE" && swift test )
@@ -100,4 +100,4 @@ xcodebuild build \
 
 echo ""
 echo "✅ 게이트 통과 — 배포 가능"
-echo "   (앱 타겟에는 테스트가 없어 코어 패키지 테스트 + Release 빌드까지만 확인했습니다)"
+echo "   (코어 테스트 + Release 빌드. 핵심 기능 테스트는 DeployBar 가 따로 돌립니다)"

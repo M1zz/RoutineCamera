@@ -33,6 +33,13 @@
 			remoteGlobalIDString = AA0100000000000000000A03;
 			remoteInfo = SekkiWidget;
 		};
+		AA0400000000000000000E0A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5857FA062EC244BF00A539D8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5857FA0D2EC244BF00A539D8;
+			remoteInfo = RoutineCamera;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -72,6 +79,7 @@
 		BF81BB040E0F422AA267F508 /* SekkiClip.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SekkiClip.entitlements; sourceTree = "<group>"; };
 		C7770ECCB58CB22F7B55C7C9 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		CBA34B5B86EBB5A2B494EAB3 /* SekkiClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SekkiClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0400000000000000000E02 /* RoutineCameraTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RoutineCameraTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -110,6 +118,11 @@
 			path = SekkiWidget;
 			sourceTree = "<group>";
 		};
+		AA0400000000000000000E01 /* RoutineCameraTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RoutineCameraTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -131,6 +144,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		EB3844698715CDA25C52265C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0400000000000000000E05 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -162,6 +182,7 @@
 				AA0300000000000000000C02 /* Config */,
 				5857FA102EC244BF00A539D8 /* RoutineCamera */,
 				AA0100000000000000000A01 /* SekkiWidget */,
+				AA0400000000000000000E01 /* RoutineCameraTests */,
 				5857FA0F2EC244BF00A539D8 /* Products */,
 				46FC5577085BA67270AB802D /* Frameworks */,
 				87DDCB5F9E615E5EB1539670 /* SekkiClip */,
@@ -174,6 +195,7 @@
 				5857FA0E2EC244BF00A539D8 /* RoutineCamera.app */,
 				AA0100000000000000000A02 /* SekkiWidget.appex */,
 				CBA34B5B86EBB5A2B494EAB3 /* SekkiClip.app */,
+				AA0400000000000000000E02 /* RoutineCameraTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -271,6 +293,26 @@
 			productReference = CBA34B5B86EBB5A2B494EAB3 /* SekkiClip.app */;
 			productType = "com.apple.product-type.application.on-demand-install-capable";
 		};
+		AA0400000000000000000E03 /* RoutineCameraTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0400000000000000000E0D /* Build configuration list for PBXNativeTarget "RoutineCameraTests" */;
+			buildPhases = (
+				AA0400000000000000000E04 /* Sources */,
+				AA0400000000000000000E05 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA0400000000000000000E09 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AA0400000000000000000E01 /* RoutineCameraTests */,
+			);
+			name = RoutineCameraTests;
+			productName = RoutineCameraTests;
+			productReference = AA0400000000000000000E02 /* RoutineCameraTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -289,6 +331,10 @@
 					};
 					B3E1E1910227F598CAF10D06 = {
 						CreatedOnToolsVersion = 26.0;
+					};
+					AA0400000000000000000E03 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 5857FA0D2EC244BF00A539D8;
 					};
 				};
 			};
@@ -337,6 +383,7 @@
 				5857FA0D2EC244BF00A539D8 /* RoutineCamera */,
 				AA0100000000000000000A03 /* SekkiWidget */,
 				B3E1E1910227F598CAF10D06 /* SekkiClip */,
+				AA0400000000000000000E03 /* RoutineCameraTests */,
 			);
 		};
 /* End PBXProject section */
@@ -391,6 +438,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA0400000000000000000E04 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -405,6 +459,11 @@
 			isa = PBXTargetDependency;
 			target = AA0100000000000000000A03 /* SekkiWidget */;
 			targetProxy = AA0100000000000000000A0A /* PBXContainerItemProxy */;
+		};
+		AA0400000000000000000E09 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5857FA0D2EC244BF00A539D8 /* RoutineCamera */;
+			targetProxy = AA0400000000000000000E0A /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -749,6 +808,42 @@
 			};
 			name = Debug;
 		};
+		AA0400000000000000000E0B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ysoup.RoutineCamera.Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RoutineCamera.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RoutineCamera";
+			};
+			name = Debug;
+		};
+		AA0400000000000000000E0C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ysoup.RoutineCamera.Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RoutineCamera.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RoutineCamera";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -784,6 +879,15 @@
 			buildConfigurations = (
 				AA0100000000000000000A0B /* Debug */,
 				AA0100000000000000000A0C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0400000000000000000E0D /* Build configuration list for PBXNativeTarget "RoutineCameraTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0400000000000000000E0B /* Debug */,
+				AA0400000000000000000E0C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

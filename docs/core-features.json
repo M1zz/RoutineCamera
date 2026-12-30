@@ -1,0 +1,46 @@
+{
+  "features": [
+    {
+      "id": "photo-log",
+      "test": "RoutineCameraTests/PhotoLogTests",
+      "title": "사진 한 장으로 끼니 남기기",
+      "steps": ["점심때 카메라를 열어 사진을 찍고 남긴다", "이어서 한 장을 더 찍어 남긴다"],
+      "expect": "첫 사진은 점심에, 다음 사진은 간식에 들어가고 둘 다 피드에 보인다"
+    },
+    {
+      "id": "keep-records",
+      "test": "RoutineCameraTests/KeepRecordsTests",
+      "title": "앱을 껐다 켜도 기록과 사진이 그대로",
+      "steps": ["식전 · 식후 사진과 메모를 남긴다", "앱을 완전히 껐다 다시 연다"],
+      "expect": "사진 · 메모 · 먹은 시각이 그대로이고, 지운 기록은 돌아오지 않는다"
+    },
+    {
+      "id": "widget-ate-all",
+      "test": "RoutineCameraTests/WidgetTests",
+      "title": "앱을 열지 않고 위젯에서 보고 다 먹음 누르기",
+      "steps": ["식전 사진을 남긴다", "홈 화면 위젯에서 '다 먹음' 을 누른다", "앱을 연다"],
+      "expect": "위젯에 오늘 기록이 보이고, 그 끼니가 사진은 그대로인 채 다 먹음으로 끝나 있다"
+    },
+    {
+      "id": "friend-share",
+      "test": "RoutineCameraTests/FriendShareTests",
+      "title": "남긴 기록이 친구에게 빠짐없이 가기",
+      "steps": ["기록을 남기고 바로 앱을 끈다", "앱을 다시 연다", "친구 폰에서 그날을 본다"],
+      "expect": "친구 폰에 그 기록이 보이고, 못 불러왔을 때는 '아직 기록이 없어요' 라고 하지 않는다"
+    },
+    {
+      "id": "streak",
+      "test": "RoutineCameraTests/StreakTests",
+      "title": "하루 한 끼면 이어지고 줄지 않는 기록",
+      "steps": ["하루에 한 끼만 며칠 남긴다", "하루를 거르고 다시 남긴다"],
+      "expect": "한 끼만 남겨도 연속이 이어지고, 거른 날이 있어도 누적 기록일은 줄지 않는다"
+    },
+    {
+      "id": "meal-reminder",
+      "test": "RoutineCameraTests/MealReminderTests",
+      "title": "챙길 끼니만 먹기 전에 알림",
+      "steps": ["설정에서 점심 · 저녁만 고른다", "오늘 점심을 남긴다"],
+      "expect": "오늘 점심 알림만 빠지고 저녁과 내일 점심 알림은 온다. 끄면 하나도 오지 않는다"
+    }
+  ]
+}

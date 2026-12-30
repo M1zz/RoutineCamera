@@ -1019,7 +1019,7 @@ extension FriendManager {
     }
 
     /// 받지 못한 기록인지. 서버에 원래 없는 것(unknownItem)은 "없음" 이라 실패가 아니다.
-    private static func failedToLoad(_ result: Result<CKRecord, Error>?) -> Bool {
+    static func failedToLoad(_ result: Result<CKRecord, Error>?) -> Bool {
         guard case .failure(let error)? = result else { return false }
         return (error as? CKError)?.code != .unknownItem
     }
