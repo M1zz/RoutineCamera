@@ -91,33 +91,49 @@ struct SekkiProvider: TimelineProvider {
     }
 }
 
-/// 끼니 하나 — 기록했으면 채운 체크, 안 했으면 빈 원
+/// 끼니 하나: 기록했으면 채운 체크, 안 했으면 빈 원. 이름은 본문 크기로 들어갈 때만 붙인다(→ MealCheckRow)
 private struct MealCheckMark: View {
     let meal: String
     let done: Bool
-    var compact = false
+    var showsName = true
 
     var body: some View {
-        if compact {
-            HStack(spacing: 2) {
-                Image(systemName: done ? "checkmark.circle.fill" : "circle")
+        VStack(spacing: 2) {
+            Image(systemName: done ? "checkmark.circle.fill" : "circle")
+                .font(.title3)
+                .foregroundStyle(done ? Color.green : Color.secondary.opacity(0.6))
+            if showsName {
                 Text(SekkiEntry.displayName(meal))
-            }
-            .font(.caption2)
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
-            .foregroundStyle(done ? .primary : .secondary)
-        } else {
-            VStack(spacing: 3) {
-                Image(systemName: done ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(done ? Color.green : Color.secondary.opacity(0.6))
-                Text(SekkiEntry.displayName(meal))
-                    .font(.caption2.weight(done ? .semibold : .regular))
+                    .font(.body.weight(done ? .semibold : .regular))
                     .foregroundStyle(done ? .primary : .secondary)
+                    .lineLimit(1)
+                    .fixedSize()
             }
-            .frame(maxWidth: .infinity)
         }
+        .frame(maxWidth: showsName ? nil : .infinity)
+    }
+}
+
+/// 아침 · 점심 · 저녁 체크 한 줄. 이름이 긴 언어나 끼니가 많을 때는 글자를 줄이지 않고 이름을 뺀다(순서가 끼니를 말한다).
+private struct MealCheckRow: View {
+    let entry: SekkiEntry
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 0) {
+                ForEach(entry.caredMeals, id: \.self) { meal in
+                    if meal != entry.caredMeals.first { Spacer(minLength: 6) }
+                    MealCheckMark(meal: meal, done: entry.recordedMeals.contains(meal))
+                }
+            }
+            HStack(spacing: 4) {
+                ForEach(entry.caredMeals, id: \.self) { meal in
+                    MealCheckMark(meal: meal, done: entry.recordedMeals.contains(meal), showsName: false)
+                }
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(entry.mealsAccessibilityLabel)
     }
 }
 
@@ -143,21 +159,29 @@ struct SekkiWidgetEntryView: View {
 
         case .accessoryRectangular:
             // 잠금화면 직사각 — 상태 + 다 먹음 버튼
+            // 글자를 줄이지 않는다. 체크에는 끼니 이름을 붙이지 않는다(남은 끼니는 상태 글이 말한다).
+            // 상태 글이 길어 체크와 함께 들어가지 않는 언어에서는 체크를 빼고 글을 세 줄까지 쓴다
             HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(entry.shortLabel)
-                        .font(.headline)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                    HStack(spacing: 6) {
-                        ForEach(entry.caredMeals, id: \.self) { meal in
-                            MealCheckMark(meal: meal, done: entry.recordedMeals.contains(meal), compact: true)
+                ViewThatFits(in: .vertical) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(entry.shortLabel)
+                            .font(.headline)
+                            .fixedSize(horizontal: false, vertical: true)
+                        HStack(spacing: 6) {
+                            ForEach(entry.caredMeals, id: \.self) { meal in
+                                Image(systemName: entry.recordedMeals.contains(meal) ? "checkmark.circle.fill" : "circle")
+                                    .font(.body)
+                                    .foregroundStyle(entry.recordedMeals.contains(meal) ? .primary : .secondary)
+                            }
                         }
                     }
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(entry.mealsAccessibilityLabel)
+                    Text(entry.shortLabel)
+                        .font(.headline)
+                        .lineLimit(3)
                 }
-                Spacer()
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(entry.shortLabel + ", " + entry.mealsAccessibilityLabel)
+                Spacer(minLength: 4)
                 Button(intent: LogAteAllWidgetIntent()) {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.title2)
@@ -167,47 +191,81 @@ struct SekkiWidgetEntryView: View {
             }
 
         default: // systemSmall (홈 화면)
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 6) {
-                    Image(systemName: entry.isEating ? "hourglass" : "fork.knife")
-                        .foregroundStyle(entry.isEating ? .orange : .secondary)
-                    Text(entry.inProgressMeal.map { String(localized: "\(SekkiEntry.displayName($0)) 먹는 중", comment: "Widget: currently eating this meal; argument is the meal name") }
-                         ?? String(localized: "오늘 식사", comment: "Widget title: today's meals"))
-                        .font(.headline)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                    Spacer(minLength: 0)
-                    if entry.snackCount > 0 {
-                        Text("간식 \(entry.snackCount)")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
+            let title = entry.inProgressMeal.map { String(localized: "\(SekkiEntry.displayName($0)) 먹는 중", comment: "Widget: currently eating this meal; argument is the meal name") }
+                ?? String(localized: "오늘 식사", comment: "Widget title: today's meals")
+            // 제목이 두 줄로 접혀도 들어가면 그대로, 가장 작은 위젯처럼 모자라면 한 줄로
+            ViewThatFits(in: .vertical) {
+                smallBody(title, titleLines: 2)
+                smallBody(title, titleLines: 1)
+            }
+        }
+    }
+
+    private func smallBody(_ title: String, titleLines: Int) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            // 제목이 주인공. 간식 수는 자리가 남을 때만, 긴 언어는 그림도 뺀다
+            ViewThatFits(in: .horizontal) {
+                if entry.snackCount > 0 {
+                    smallHeader(title, showsIcon: true, showsSnack: true)
                 }
-                // 아침·점심·저녁 — 챙긴 끼니는 체크, 아직 기록 안 한 끼니는 빈 원
-                HStack(spacing: 4) {
-                    ForEach(entry.caredMeals, id: \.self) { meal in
-                        MealCheckMark(meal: meal, done: entry.recordedMeals.contains(meal))
-                    }
+                smallHeader(title, showsIcon: true, showsSnack: false)
+                smallHeader(title, showsIcon: false, showsSnack: false, lines: titleLines)
+            }
+            // 아침·점심·저녁 — 챙긴 끼니는 체크, 아직 기록 안 한 끼니는 빈 원
+            MealCheckRow(entry: entry)
+            Spacer(minLength: 0)
+            Button(intent: LogAteAllWidgetIntent()) {
+                // 글이 긴 언어에서는 그림을 빼고, 그래도 길면 그림만 둔다
+                ViewThatFits(in: .horizontal) {
+                    ateAllLabel(showsIcon: true, showsText: true)
+                    ateAllLabel(showsIcon: false, showsText: true)
+                    ateAllLabel(showsIcon: true, showsText: false)
                 }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(entry.mealsAccessibilityLabel)
+                .font(.body)
+                .padding(.vertical, 6)
+                .padding(.horizontal, 10)
+                .frame(maxWidth: .infinity)
+                .background(Color.green.opacity(0.2))
+                .foregroundStyle(.green)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("다 먹음 기록")
+        }
+    }
+
+    private func ateAllLabel(showsIcon: Bool, showsText: Bool) -> some View {
+        HStack(spacing: 6) {
+            if showsIcon {
+                Image(systemName: "checkmark.circle.fill")
+            }
+            if showsText {
+                Text("다 먹음")
+                    .fontWeight(.semibold)
+                    .lineLimit(1)
+                    .fixedSize()
                 Spacer(minLength: 0)
-                Button(intent: LogAteAllWidgetIntent()) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "checkmark.circle.fill")
-                        Text("다 먹음")
-                            .fontWeight(.semibold)
-                        Spacer()
-                    }
-                    .padding(.vertical, 8)
-                    .padding(.horizontal, 10)
-                    .frame(maxWidth: .infinity)
-                    .background(Color.green.opacity(0.2))
-                    .foregroundStyle(.green)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("다 먹음 기록")
+            }
+        }
+    }
+
+    private func smallHeader(_ title: String, showsIcon: Bool, showsSnack: Bool, lines: Int = 1) -> some View {
+        HStack(spacing: 6) {
+            if showsIcon {
+                Image(systemName: entry.isEating ? "hourglass" : "fork.knife")
+                    .foregroundStyle(entry.isEating ? .orange : .secondary)
+            }
+            Text(title)
+                .font(.headline)
+                .lineLimit(lines)
+                .fixedSize(horizontal: false, vertical: lines > 1)
+            Spacer(minLength: 0)
+            if showsSnack {
+                Text("간식 \(entry.snackCount)")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .fixedSize()
             }
         }
     }
@@ -226,8 +284,8 @@ struct SekkiWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: SekkiProvider()) { entry in
             SekkiWidgetEntryView(entry: entry)
-                // 작은 위젯에서 아주 큰 글씨면 '다 먹음' 버튼이 밀려 잘린다 — 위젯 안 글씨는 여기까지만 키운다
-                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                // 자리가 정해진 위젯이라 글자가 더 커지면 '다 먹음' 버튼이 밀려 잘린다. 모든 글을 본문 크기 이상으로 두고 기본 크기에 묶는다
+                .dynamicTypeSize(.large)
                 .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("세끼")
