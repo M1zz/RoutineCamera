@@ -242,10 +242,25 @@ struct SekkiPaywall: View {
 
     var body: some View {
         LeeoPaywallView<RoutineCameraSpec>(leadFeature: lead, showcases: ProFeature.showcases(leading: lead))
+            // 돈을 내지 않는 길은 맨 위에, 본문 색으로. 맨 아래 옅은 글씨로는 눈에 띄지 않는다.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if let freeWay {
+                    Text(freeWay)
+                        .font(.body)
+                        .foregroundStyle(.primary)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 20)
+                        .padding(.top, 10)
+                        .padding(.bottom, 4)
+                        .background(.bar)
+                }
+            }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if !notes.isEmpty {
+                if !introOffers.isEmpty {
                     VStack(spacing: 4) {
-                        ForEach(notes, id: \.self) { Text($0) }
+                        ForEach(introOffers, id: \.self) { Text($0) }
                     }
                     .font(.body)
                     .foregroundStyle(.secondary)
@@ -253,20 +268,20 @@ struct SekkiPaywall: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity)
                     .padding(.horizontal, 20)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, 6)
                     .background(.bar)
                 }
             }
             .task { await loadIntroOffers() }
     }
 
-    private var notes: [String] {
-        // 그룹은 지금 내가 만든 그룹 수로 센다(GroupsView). 내가 만든 그룹에서 나가면 그룹이 없어져 자리가 난다.
-        let freeWay = lead == .groupCreate && !subscription.isPro
-            ? [String(localized: "다른 사람이 만든 그룹에 참여하는 건 계속 무료예요. 내가 만든 그룹에서 나가면 새 그룹을 만들 수 있어요.",
-                      comment: "Paywall note when the free limit of one created group is hit: joining stays free, and leaving (which deletes) your own group frees the slot")]
-            : []
-        return freeWay + introOffers
+    /// 한도에 막혔을 때 돈을 내지 않고 계속 쓰는 길.
+    /// 그룹은 지금 내가 만든 그룹 수로 센다(GroupsView). 내가 만든 그룹에서 나가면 그룹이 없어져 자리가 난다.
+    private var freeWay: String? {
+        lead == .groupCreate && !subscription.isPro
+            ? String(localized: "다른 사람이 만든 그룹에 참여하는 건 계속 무료예요. 내가 만든 그룹에서 나가면 새 그룹을 만들 수 있어요.",
+                     comment: "Paywall note when the free limit of one created group is hit: joining stays free, and leaving (which deletes) your own group frees the slot")
+            : nil
     }
 
     /// 연 구독의 첫 구독 할인(먼저 내는 한 기간). App Store 가 그 할인을 주고 이 사람이 받을 수 있을 때만 적는다.
