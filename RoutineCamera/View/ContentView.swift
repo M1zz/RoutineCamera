@@ -266,6 +266,8 @@ struct ContentView: View {
                         Capsule().fill(Color(.systemGray5)).frame(height: 6)
                         Capsule().fill(achieved ? Color.greens : Color.accentColor)
                             .frame(width: geo.size.width * CGFloat(progress), height: 6)
+                            // 슬로 모션: 목표에 닿는 마지막 한 칸만 느리게 찬다
+                            .animation(achieved ? .leeoSlowFinish : nil, value: progress)
                     }
                 }
                 .frame(height: 6)

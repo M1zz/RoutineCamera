@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 import RoutineCameraCore
 
 struct StatisticsView: View {
@@ -95,16 +96,20 @@ struct StatisticsView: View {
     /// 아이폰: 위에서 아래로 한 줄
     private var phoneColumn: some View {
         VStack(spacing: 16) {
-            StreakAndGoalView(mealStore: mealStore)
-            AchievementsSectionView()
-            beforeAfterCard
-            paceCard
-            weightCard
-            WeeklyStatsView(mealStore: mealStore)
-            MonthlyStatsView(mealStore: mealStore)
-            mealTypeCard
-            foodCard
-            proToolsCard
+            // 컷의 호흡: 쌓인 숫자 → 배지 → 나머지 순서로 드러난다
+            StreakAndGoalView(mealStore: mealStore).leeoStagger(0)
+            AchievementsSectionView().leeoStagger(1)
+            Group {
+                beforeAfterCard
+                paceCard
+                weightCard
+                WeeklyStatsView(mealStore: mealStore)
+                MonthlyStatsView(mealStore: mealStore)
+                mealTypeCard
+                foodCard
+                proToolsCard
+            }
+            .leeoStagger(2)
         }
     }
 
@@ -799,6 +804,8 @@ struct BeforeAfterComparisonView: View {
 
                     let beforeDate = Calendar.current.date(byAdding: .day, value: -selectedPeriod.daysAgo, to: Date())!
                     let todayDate = Date()
+                    // 옆으로 돌리기: 기간을 바꾸면 바뀌는 것(그날 · 비교 숫자)만 그 차례 쪽에서 들어온다
+                    let periodIndex = ComparisonPeriod.allCases.firstIndex(of: selectedPeriod) ?? 0
 
                     // Before
                     ComparisonDayView(
@@ -806,6 +813,7 @@ struct BeforeAfterComparisonView: View {
                         date: beforeDate,
                         meals: getMealsForDate(beforeDate)
                     )
+                    .leeoPan(periodIndex)
 
                     // After (오늘)
                     ComparisonDayView(
@@ -820,6 +828,7 @@ struct BeforeAfterComparisonView: View {
                         beforeDate: beforeDate,
                         afterDate: todayDate
                     )
+                    .leeoPan(periodIndex)
                 }
                 .padding(.vertical)
             }
