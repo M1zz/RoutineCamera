@@ -152,7 +152,7 @@ struct MealPhotoGrid<Header: View>: View {
             Text(monthLabel(month))
                 .font(.headline)
             (isExercise ? Text("· \(count)회") : Text("· \(count)개"))
-                .font(.subheadline)
+                .font(.body)
                 .foregroundColor(.secondary)
             Spacer()
         }

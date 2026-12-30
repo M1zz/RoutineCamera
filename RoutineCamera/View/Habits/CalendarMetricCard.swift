@@ -40,7 +40,7 @@ struct CalendarMetricCard: View {
                 (metric == .weight
                  ? Text("몸무게를 적으면 여기에 흐름이 그려져요.", comment: "Weight trend card: empty state")
                  : Text("열량을 적으면 여기에 흐름이 그려져요.", comment: "Calendar calorie chart: empty state"))
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
@@ -69,7 +69,7 @@ struct CalendarMetricCard: View {
                     let shown = unit.display(abs(change)) * (change < 0 ? -1 : 1)
                     Text(shown.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always(includingZero: false)))
                          + " " + unit.symbol)
-                        .font(.subheadline.monospacedDigit())
+                        .font(.body.monospacedDigit())
                         .foregroundStyle(.secondary)
                         .accessibilityLabel(change < 0
                             ? String(localized: "\(unit.text(abs(change))) 줄었어요", comment: "VoiceOver: weight went down by an amount over the selected range")
@@ -81,7 +81,7 @@ struct CalendarMetricCard: View {
                 Text(MealRecord.caloriesLabel(average))
                     .font(.title2.weight(.semibold).monospacedDigit())
                 Text("열량 (적은 날 평균)", comment: "Stat: average of the daily calorie totals on days the user noted calories")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
             .accessibilityElement(children: .combine)

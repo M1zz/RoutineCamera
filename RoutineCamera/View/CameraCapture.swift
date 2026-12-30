@@ -426,7 +426,7 @@ private struct CameraPermissionNotice: View {
                 .foregroundColor(.white)
 
             Text("설정에서 카메라를 켜면 바로 찍을 수 있어요.\n사진앨범에서 고르거나 사진 없이 기록할 수도 있어요.")
-                .scaledFont(size: 14)
+                .scaledFont(size: 17)
                 .foregroundColor(.white.opacity(0.75))
                 .multilineTextAlignment(.center)
 
@@ -436,7 +436,7 @@ private struct CameraPermissionNotice: View {
                 }
             } label: {
                 Text("설정 열기")
-                    .scaledFont(size: 16, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(.onGochujang)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 10)

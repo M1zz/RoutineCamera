@@ -69,7 +69,7 @@ struct WeightTrendCard: View {
             if points.isEmpty {
                 Text("몸무게를 적으면 여기에 흐름이 그려져요.",
                      comment: "Weight trend card: empty state")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
@@ -96,7 +96,7 @@ struct WeightTrendCard: View {
                 let shown = unit.display(abs(change)) * (change < 0 ? -1 : 1)
                 Text(shown.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always(includingZero: false)))
                      + " " + unit.symbol)
-                    .font(.subheadline.monospacedDigit())
+                    .font(.body.monospacedDigit())
                     .foregroundStyle(.secondary)
                     .accessibilityLabel(change < 0
                         ? String(localized: "\(unit.text(abs(change))) 줄었어요", comment: "VoiceOver: weight went down by an amount over the selected range")
@@ -152,7 +152,7 @@ struct WeightTrendCard: View {
             Label(String(localized: "운동한 날", comment: "Chart legend: days with a workout"), systemImage: "figure.run")
                 .foregroundStyle(.green)
         }
-        .font(.caption)
+        .font(.body)
         .labelStyle(.titleAndIcon)
     }
 }

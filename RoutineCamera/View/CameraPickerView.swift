@@ -172,7 +172,7 @@ struct CameraPickerView: View {
                                 .scaledFont(size: 24)
                                 .accessibilityHidden(true)
                             Text("카메라")
-                                .scaledFont(size: 12)
+                                .scaledFont(size: 17)
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
@@ -190,7 +190,7 @@ struct CameraPickerView: View {
                                 .scaledFont(size: 24)
                                 .accessibilityHidden(true)
                             Text("사진앨범")
-                                .scaledFont(size: 12)
+                                .scaledFont(size: 17)
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
@@ -348,7 +348,7 @@ struct CameraPickerView: View {
                     .scaledFont(size: 12, weight: .semibold)
                     .foregroundColor(.secondary)
             }
-            .scaledFont(size: 15, weight: .semibold)
+            .scaledFont(size: 17, weight: .semibold)
             .foregroundColor(.primary)
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
@@ -433,10 +433,10 @@ struct CameraPickerView: View {
                     .scaledFont(size: 20)
                     .foregroundColor(target == nil && !selected ? .secondary : type.symbolColor)
                 Text(title)
-                    .scaledFont(size: 14, weight: selected ? .bold : .regular)
+                    .scaledFont(size: 17, weight: selected ? .bold : .regular)
                 if target == nil && !selected {
                     Text("기록됨")
-                        .scaledFont(size: 11)
+                        .scaledFont(size: 17)
                         .foregroundColor(.secondary)
                 }
             }
@@ -493,7 +493,7 @@ struct CameraPickerView: View {
             Image(systemName: systemImage)
                 .scaledFont(size: 16, weight: .semibold)
             Text(title)
-                .scaledFont(size: 16, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
         }
         .foregroundColor(.accentColor)
         .frame(maxWidth: .infinity)

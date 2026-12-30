@@ -98,7 +98,7 @@ struct StampManagerView: View {
                         .foregroundStyle(.secondary)
                 }
                 Text(stamp.kind.title)
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(stamp.kind.color)
             }
         }

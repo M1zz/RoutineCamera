@@ -270,7 +270,7 @@ struct ContentView: View {
                 }
                 .frame(height: 6)
                 Text("\(recordedDays)/\(goalManager.goalDays)일")
-                    .scaledFont(size: 12, weight: .medium)
+                    .scaledFont(size: 17, weight: .medium)
                     .foregroundColor(.secondary)
                     .lineLimit(1)
             }
@@ -558,7 +558,7 @@ struct ContentView: View {
                                     Image(systemName: "arrow.up")
                                         .scaledFont(size: 13, weight: .semibold)
                                     Text("오늘")
-                                        .scaledFont(size: 15, weight: .semibold)
+                                        .scaledFont(size: 17, weight: .semibold)
                                 }
                                 .foregroundColor(.onGochujang)
                                 .padding(.horizontal, 14)
@@ -840,7 +840,7 @@ struct RecordNowBanner: View {
                 Image(systemName: "camera.fill")
                     .scaledFont(size: 14, weight: .semibold)
                 Text("\(mealType.displayName) 기록할 시간이에요")
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .lineLimit(2)
                     .minimumScaleFactor(0.8)
                 Spacer()

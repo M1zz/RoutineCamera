@@ -114,7 +114,7 @@ struct GroupsView: View {
             VStack(spacing: 12) {
                 ProgressView()
                 Text("그룹 목록을 불러오는 중...")
-                    .font(.callout)
+                    .font(.body)
                     .foregroundColor(.secondary)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -143,7 +143,7 @@ struct GroupsView: View {
                 .scaledFont(size: 17, weight: .semibold)
 
             Text(message)
-                .scaledFont(size: 14)
+                .scaledFont(size: 17)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
@@ -151,7 +151,7 @@ struct GroupsView: View {
             Button("다시 시도") {
                 _Concurrency.Task { await friendManager.loadMyGroups() }
             }
-            .scaledFont(size: 15, weight: .semibold)
+            .scaledFont(size: 17, weight: .semibold)
             .padding(.top, 4)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -163,7 +163,7 @@ struct GroupsView: View {
                 .foregroundColor(.gochujang)
                 .accessibilityHidden(true)
             Text(text)
-                .font(.caption)
+                .font(.body)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer()
         }
@@ -188,7 +188,7 @@ struct GroupsView: View {
                     startCreatingGroup()
                 } label: {
                     Label("그룹 만들기", systemImage: "plus.circle")
-                        .scaledFont(size: 15, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(.onGochujang)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 12)
@@ -200,7 +200,7 @@ struct GroupsView: View {
                     showingJoin = true
                 } label: {
                     Label("코드로 참여", systemImage: "person.badge.key")
-                        .scaledFont(size: 15, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                         .foregroundColor(.accentColor)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 12)
@@ -232,12 +232,12 @@ struct GroupsView: View {
 
                             HStack(spacing: 6) {
                                 Text(group.inviteCode)
-                                    .scaledFont(size: 13, design: .monospaced)
+                                    .scaledFont(size: 17, design: .monospaced)
                                     .foregroundColor(.secondary)
 
                                 if group.ownerId == friendManager.myUserId {
                                     Text("방장")
-                                        .scaledFont(size: 11, weight: .semibold)
+                                        .scaledFont(size: 17, weight: .semibold)
                                         .foregroundColor(.purple)
                                         .padding(.horizontal, 6)
                                         .padding(.vertical, 2)
@@ -246,7 +246,7 @@ struct GroupsView: View {
                                 }
 
                                 Label(group.visibility.title, systemImage: group.visibility.symbolName)
-                                    .scaledFont(size: 11, weight: .semibold)
+                                    .scaledFont(size: 17, weight: .semibold)
                                     .foregroundColor(.secondary)
                                     .labelStyle(.titleAndIcon)
                             }
@@ -297,7 +297,7 @@ struct StatusOverlay: View {
             VStack(spacing: 12) {
                 ProgressView()
                 Text(text)
-                    .font(.callout)
+                    .font(.body)
                     .foregroundColor(.primary)
             }
             .padding(24)
@@ -373,7 +373,7 @@ struct CreateGroupSheet: View {
     private var inputContent: some View {
         VStack(spacing: 24) {
             Text("그룹을 만들면 6자리 초대 코드가 생겨요.\n코드를 받은 사람은 누구나 참여할 수 있습니다.")
-                .scaledFont(size: 14)
+                .scaledFont(size: 17)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.top, 16)
@@ -395,7 +395,7 @@ struct CreateGroupSheet: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("서로에게 보여줄 범위")
-                    .scaledFont(size: 13, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(.secondary)
 
                 Picker("공개 범위", selection: $visibility) {
@@ -407,19 +407,19 @@ struct CreateGroupSheet: View {
                 .disabled(isWorking)
 
                 Text(visibility.summary)
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text("나중에 방장이 언제든 바꿀 수 있어요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundColor(.secondary)
             }
             .padding(.horizontal)
 
             if case .failed(let message) = phase {
                 Label(message, systemImage: "exclamationmark.triangle.fill")
-                    .scaledFont(size: 13)
+                    .scaledFont(size: 17)
                     .foregroundColor(.gochujang)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -448,7 +448,7 @@ struct CreateGroupSheet: View {
 
             if isWorking {
                 Text("iCloud에 그룹을 등록하고 있어요. 잠시만 기다려주세요.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
             }
 
@@ -473,7 +473,7 @@ struct CreateGroupSheet: View {
 
             VStack(spacing: 8) {
                 Text("초대 코드")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
 
                 HStack(spacing: 10) {
@@ -495,14 +495,14 @@ struct CreateGroupSheet: View {
 
             ShareLink(item: FriendInvite.message(.init(kind: .group, code: group.inviteCode))) {
                 Label("그룹에 초대하기", systemImage: "square.and.arrow.up")
-                    .scaledFont(size: 15, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
             }
 
             VStack(spacing: 4) {
                 Label(group.visibility.title, systemImage: group.visibility.symbolName)
-                    .scaledFont(size: 13, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                 Text("이 코드를 공유하면 상대가 그룹에 참여할 수 있어요.")
-                    .scaledFont(size: 13)
+                    .scaledFont(size: 17)
                     .foregroundColor(.secondary)
             }
             .multilineTextAlignment(.center)
@@ -608,7 +608,7 @@ struct JoinGroupSheet: View {
                     .foregroundColor(.purple)
 
                 Text("공유받은 6자리 그룹 코드를 입력하세요.")
-                    .scaledFont(size: 14)
+                    .scaledFont(size: 17)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
             }
@@ -635,7 +635,7 @@ struct JoinGroupSheet: View {
 
             if case .failed(let message) = phase {
                 Label(message, systemImage: "exclamationmark.triangle.fill")
-                    .scaledFont(size: 13)
+                    .scaledFont(size: 17)
                     .foregroundColor(.gochujang)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -664,7 +664,7 @@ struct JoinGroupSheet: View {
 
             if isWorking {
                 Text("코드를 확인하고 그룹에 등록하고 있어요. 잠시만 기다려주세요.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
             }
 
@@ -688,7 +688,7 @@ struct JoinGroupSheet: View {
                 .multilineTextAlignment(.center)
 
             Text("이제 그룹 화면에서 멤버들의 기록을 볼 수 있어요.")
-                .scaledFont(size: 14)
+                .scaledFont(size: 17)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
 
@@ -859,9 +859,9 @@ struct GroupFeedView: View {
 
                 VStack(spacing: 2) {
                     Text(date, format: .dateTime.month().day().weekday(.wide))
-                        .scaledFont(size: 16, weight: .semibold)
+                        .scaledFont(size: 17, weight: .semibold)
                     Text("기록 \(recordedCount)명 · 멤버 \(members.count)명")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary)
                 }
 
@@ -880,7 +880,7 @@ struct GroupFeedView: View {
 
             HStack(spacing: 8) {
                 Label(current.visibility.title, systemImage: current.visibility.symbolName)
-                    .scaledFont(size: 12, weight: .semibold)
+                    .scaledFont(size: 17, weight: .semibold)
                     .foregroundColor(.purple)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
@@ -888,7 +888,7 @@ struct GroupFeedView: View {
                     .cornerRadius(6)
 
                 Text(current.inviteCode)
-                    .scaledFont(size: 14, weight: .bold, design: .monospaced)
+                    .scaledFont(size: 17, weight: .bold, design: .monospaced)
 
                 Button {
                     UIPasteboard.general.string = current.inviteCode
@@ -910,7 +910,7 @@ struct GroupFeedView: View {
                         date = Calendar.current.startOfDay(for: Date())
                         _Concurrency.Task { await loadDay() }
                     }
-                    .font(.caption.weight(.semibold))
+                    .font(.body.weight(.semibold))
                 }
             }
             .padding(.horizontal)
@@ -926,7 +926,7 @@ struct GroupFeedView: View {
             VStack(spacing: 8) {
                 ProgressView()
                 Text("불러오는 중...")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -938,7 +938,7 @@ struct GroupFeedView: View {
                     .accessibilityHidden(true)
 
                 Text(loadError)
-                    .font(.callout)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
@@ -946,7 +946,7 @@ struct GroupFeedView: View {
                 Button("다시 시도") {
                     _Concurrency.Task { await loadMembers() }
                 }
-                .scaledFont(size: 15, weight: .semibold)
+                .scaledFont(size: 17, weight: .semibold)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if members.isEmpty {
@@ -983,7 +983,7 @@ struct GroupFeedView: View {
                 memberGrid
 
                 Text("이 그룹은 기록 여부만 공유합니다. 사진과 메모는 서로 보이지 않아요.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
@@ -1009,7 +1009,7 @@ struct GroupFeedView: View {
                             .foregroundColor(.gray)
                             .accessibilityHidden(true)
                         Text("이 날은 아무도 기록하지 않았어요")
-                            .scaledFont(size: 15, weight: .semibold)
+                            .scaledFont(size: 17, weight: .semibold)
                             .foregroundColor(.secondary)
                     }
                     .padding(.vertical, 40)

@@ -22,7 +22,7 @@ struct FoodTagsView: View {
             FlowLayout(spacing: 6) {
                 ForEach(tagsToShow, id: \.self) { item in
                     Text(item)
-                        .scaledFont(size: 14)
+                        .scaledFont(size: 17)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
                         .background(Color.accentColor.opacity(0.15))
@@ -34,7 +34,7 @@ struct FoodTagsView: View {
             // 설명 (있을 경우)
             if let desc = description, !desc.isEmpty {
                 Text(desc)
-                    .scaledFont(size: 14)
+                    .scaledFont(size: 17)
                     .foregroundColor(.secondary)
                     .lineLimit(showFullAnalysis ? nil : 2)
             }
@@ -48,7 +48,7 @@ struct FoodTagsView: View {
                 }) {
                     HStack(spacing: 4) {
                         Text(showFullAnalysis ? "접기" : "전체보기")
-                            .scaledFont(size: 13)
+                            .scaledFont(size: 17)
                         Image(systemName: showFullAnalysis ? "chevron.up" : "chevron.down")
                             .scaledFont(size: 11)
                     }

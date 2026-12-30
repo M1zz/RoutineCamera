@@ -386,7 +386,7 @@ struct MomentsView: View {
             Color.clear.frame(width: Self.macDayWidth, height: 1)
             ForEach(Self.macMeals + [.snack1], id: \.self) { meal in
                 Label(meal.displayName, systemImage: meal.symbolName)
-                    .font(.subheadline.weight(.bold))
+                    .font(.body.weight(.bold))
                     .foregroundColor(meal.symbolColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -443,7 +443,7 @@ struct MomentsView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                 HStack(spacing: 6) {
                     if let t = record.capturedAt {
-                        Text(timeLabel(t)).font(.caption).foregroundColor(.secondary)
+                        Text(timeLabel(t)).font(.body).foregroundColor(.secondary)
                     }
                     if let portion = record.portion, portion != .all {
                         tag(LocalizedStringKey(portion.tagTitle), system: "chart.pie.fill", color: .purple)
@@ -485,7 +485,7 @@ struct MomentsView: View {
                 .foregroundColor(.primary)
                 .textCase(nil)
             Text("· \(count)개")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundColor(.secondary)
                 .textCase(nil)
             Spacer()
@@ -521,12 +521,12 @@ struct MomentsView: View {
                             .scaledFont(size: 13)
                             .foregroundColor(isExercise ? .greens : record.mealType.symbolColor)
                         Text(isExercise ? AlbumType.exercise.displayName : record.mealType.displayName)
-                            .font(.subheadline.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundColor(.primary)
                     }
                     if let t = record.capturedAt {
                         Text(timeLabel(t))
-                            .font(hidesSnackLabel ? .subheadline.weight(.semibold) : .caption)
+                            .font(hidesSnackLabel ? .body.weight(.semibold) : .body)
                             .foregroundColor(hidesSnackLabel ? .primary : .secondary)
                     }
                 }
@@ -606,10 +606,10 @@ struct MomentsView: View {
                         .scaledFont(size: 13)
                         .foregroundColor(meal.symbolColor.opacity(0.6))
                     Text(meal.displayName)
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundColor(.secondary)
                     Text(timeLabel(at))
-                        .font(.caption)
+                        .font(.body)
                         .foregroundColor(.secondary.opacity(0.7))
                 }
                 Spacer(minLength: 0)
@@ -647,7 +647,7 @@ struct MomentsView: View {
             Image(systemName: system)
                 .scaledFont(size: 10)
             Text(text)
-                .scaledFont(size: 11, weight: .medium)
+                .scaledFont(size: 17, weight: .medium)
         }
         .foregroundColor(color)
         .padding(.horizontal, 7)
@@ -674,7 +674,7 @@ struct MomentsView: View {
                 (isExercise
                      ? Text("운동한 순간을 사진으로 툭 남겨보세요.\n채워야 할 칸은 없어요.")
                      : Text("먹은 순간을 사진으로 툭 남겨보세요.\n채워야 할 칸은 없어요."))
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
             }
