@@ -4,7 +4,9 @@
 
 ### 앱스토어 (한국어)
 
-작던 글자를 키워 더 읽기 편해졌어요
+요금제 화면에서 단추가 요금을 가리지 않아요
+그룹에 무료로 참여하는 방법을 먼저 알려 드려요
+앱과 위젯의 글자가 더 커졌어요
 
 ### App Store (Arabic)
 
@@ -12,11 +14,15 @@
 
 ### App Store (en)
 
-Small text is now larger, easier to read
+Buttons no longer cover prices on the plans page
+See first how to join groups for free
+Larger text in the app and widgets
 
 ### App Store (en-GB)
 
-Small text is now larger, easier to read
+Buttons no longer cover prices on the plans page
+See first how to join groups for free
+Larger text in the app and widgets
 
 ### App Store (zh-Hans)
 
