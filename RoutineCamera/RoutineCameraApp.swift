@@ -21,6 +21,8 @@ struct RoutineCameraApp: App {
     init() {
         // 사용량 기록 · 크래시 진단 · 익명 사용 통계. 실패해도 앱 동작에는 영향이 없다.
         LeeoKit.bootstrap(RoutineCameraSpec.self)
+        // 3D 장면 셋: 팁 감사 · 등급 승급 · 베타 초대 (LeeoKit 4.8). 나머지 순간은 예전 화면 그대로다.
+        LeeoStageSwitch.scenes = [.tipThanks, .gradeUp, .betaWelcome]
         // 세끼 프로 — 시작할 때 스토어를 띄워 구독 권한과 갱신(환불·만료·다른 기기 구매)을 계속 따라간다
         _ = SubscriptionManager.shared
         // 앱 잠금 문구의 생체 인증 이름 — 잠금 화면이 메인에서 시스템에 묻지 않게 미리
